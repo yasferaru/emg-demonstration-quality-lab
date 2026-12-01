@@ -13,9 +13,12 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from emgqlab.paths import REPO_ROOT, RESULTS_CURATION, RESULTS_FUSION  # noqa: E402
+from emgqlab.paths import REPO_ROOT, RESULTS_CURATION, RESULTS_DIR, RESULTS_FUSION  # noqa: E402
+
+AS = RESULTS_DIR / "actionsense"
 
 OUT = REPO_ROOT / "docs" / "figures"
 
@@ -131,11 +134,94 @@ def forceband_figure() -> None:
     plt.close(fig)
 
 
+def actionsense_sync_figure() -> None:
+    ev = pd.read_csv(AS / "sync_events.csv")
+    subs = sorted(ev["subject"].unique())
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    for ax, (col, title, color) in zip(axes, [("emg_minus_tactile_ms", "EMG burst onset − tactile contact onset", BLUE),
+                                              ("motion_minus_tactile_ms", "Hand-motion onset − tactile contact onset", ORANGE)]):
+        data = [ev.loc[ev.subject == s, col].dropna().to_numpy() for s in subs]
+        horiz = {"orientation": "horizontal"} if tuple(int(x) for x in matplotlib.__version__.split(".")[:2]) >= (3, 10) else {"vert": False}
+        ax.boxplot(data, widths=0.5, showfliers=False, medianprops={"color": INK}, **horiz)
+        for i, d in enumerate(data):
+            ax.scatter(d, i + 1 + (np.random.default_rng(i).random(len(d)) - 0.5) * 0.3, s=8, color=color, alpha=0.6, lw=0)
+            ax.annotate(f"n={len(d)}", (1.0, i + 1), xycoords=("axes fraction", "data"), xytext=(4, 0),
+                        textcoords="offset points", va="center", fontsize=8, color=INK2)
+        ax.axvline(0, color=INK2, lw=1, ls="--")
+        ax.axvspan(-1500, 500, color=GRID, alpha=0.35, zorder=0)
+        ax.set_yticks(range(1, len(subs) + 1), subs)
+        ax.set_xlabel("lag, ms (negative = earlier than contact)")
+        ax.set_title(title, loc="left", fontsize=10, color=INK)
+        ax.grid(axis="y", visible=False)
+    fig.suptitle("ActionSense: onset lags around each detected grasp (right hand). Onsets are searched in −1500…+500 ms\n"
+                 "(shaded), so points piled at +500 are edge hits, not a lag mode.", x=0.01, ha="left", fontsize=10, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "actionsense_sync_lags.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def actionsense_tactile_figure() -> None:
+    b = pd.read_csv(AS / "tactile_artifact_benchmark.csv")
+    b = b[(b.heldout_subject == "MEAN_LOSO") & (b.hand == "right")]
+    arts = ["dead_line", "stuck_saturated", "crosstalk", "baseline_drift", "dropout_freeze"]
+    dets = [("QualityScorer_EMG_only", "EMG-only quality scorer", INK2), ("Tactile_Integrity", "Tactile detector", ORANGE),
+            ("QualityScorer_EMG+Tactile", "Scorer with tactile branch", BLUE)]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
+    w = 0.26
+    for ax, sev in zip(axes, ["mild", "moderate", "severe"]):
+        for i, (d, label, color) in enumerate(dets):
+            ys = [float(b[(b.detector == d) & (b.artifact == a) & (b.severity == sev)]["auroc"].iloc[0]) for a in arts]
+            ax.bar(np.arange(len(arts)) + (i - 1) * (w + 0.02), ys, width=w, color=color, label=label)
+        ax.axhline(0.5, color=INK2, lw=1, ls="--")
+        ax.set_xticks(range(len(arts)), [a.replace("_", "\n") for a in arts], fontsize=8)
+        ax.set_ylim(0, 1.05)
+        ax.set_title(f"{sev} severity", loc="left", fontsize=10, color=INK)
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("AUROC (held-out subject, mean)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.98))
+    fig.suptitle("ActionSense: injected tactile-glove faults, leave-one-subject-out", x=0.01, y=1.06, ha="left", fontsize=11, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "actionsense_tactile_auroc.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def actionsense_lead_figure() -> None:
+    c = pd.read_csv(AS / "emg_lead_curve.csv")
+    fig, ax = plt.subplots(figsize=(6.6, 3.8))
+    ref = c[(c.features == "TactileNow_reference") & (c.heldout_subject == "MEAN_LOSO")].sort_values("lead_ms")
+    if len(ref):
+        ax.plot(ref.lead_ms, ref.contact_auroc, color=INK2, lw=1.5, ls="--", marker="s", ms=4,
+                label="Current tactile pressure (persistence reference)")
+    for feat, label, color in [("EMG", "EMG features", BLUE), ("MotionOnly", "Hand-motion features (Xsens)", ORANGE)]:
+        per = c[(c.features == feat) & (c.heldout_subject != "MEAN_LOSO")]
+        for s, g in per.groupby("heldout_subject"):
+            ax.plot(g.lead_ms, g.contact_auroc, color=color, lw=0.8, alpha=0.35)
+        m = c[(c.features == feat) & (c.heldout_subject == "MEAN_LOSO")].sort_values("lead_ms")
+        ax.plot(m.lead_ms, m.contact_auroc, color=color, lw=2.2, marker="o", ms=5, mec="white", label=f"{label} (mean)")
+    ax.axhline(0.5, color=INK2, lw=1, ls="--")
+    ax.annotate("chance", (1500, 0.5), xytext=(0, 3), textcoords="offset points", fontsize=8, color=INK2, ha="right")
+    ax.set_xlabel("Prediction horizon: contact at t + lead, features up to t (ms)")
+    ax.set_ylabel("Contact AUROC (held-out subject)")
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    ax.set_title("ActionSense: predicting tactile contact at t + lead from EMG up to t\n"
+                 "(grips last seconds, so the flat curves mostly reflect contact persisting)", loc="left", fontsize=10, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "actionsense_emg_lead.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     curation_figure()
     fusion_figure()
     forceband_figure()
+    if (AS / "sync_events.csv").is_file():
+        actionsense_sync_figure()
+    if (AS / "tactile_artifact_benchmark.csv").is_file():
+        actionsense_tactile_figure()
+    if (AS / "emg_lead_curve.csv").is_file():
+        actionsense_lead_figure()
     print(f"wrote {', '.join(p.name for p in sorted(OUT.glob('*.png')))} to {OUT.relative_to(REPO_ROOT)}")
 
 
