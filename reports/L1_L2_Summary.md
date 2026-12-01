@@ -27,13 +27,13 @@ All L1 and L2 neural sequence models were trained **strictly from scratch** insi
 
 | Method | Source / Family | Params | Epochs | MAE | RMSE | Pearson `r` | `R²` | Fit (s) | Infer (s) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `training_median` | D5 baseline | — | — | **`0.04318`** | `0.07381` | 0.967 | 0.935 | 0.01 | — |
-| `D1_D4_D6_D7_fused_ridge` | D6–D7 baseline | — | — | **`0.04334`** | `0.07323` | 0.968 | 0.936 | 0.87 | — |
-| `random_forest (D1-D4)` | D5 baseline | — | — | **`0.04335`** | `0.07314` | 0.968 | 0.936 | 0.08 | — |
-| `L2a_CausalEMGTCN` | L1–L2 (`L2a_causal_tcn`) | 148,580 | 10.5 | **`0.04469`** | `0.07477` | 0.967 | 0.933 | 7.33 | 0.008 |
-| `L2b_CausalEMG_LSTM` | L1–L2 (`L2b_causal_rnn`) | 132,116 | 17.8 | **`0.04565`** | `0.07589` | 0.966 | 0.932 | 8.54 | 0.007 |
-| `L2b_CausalEMG_GRU` | L1–L2 (`L2b_causal_rnn`) | 122,708 | 16.2 | **`0.04646`** | `0.07676` | 0.965 | 0.931 | 8.40 | 0.007 |
-| `L1_CausalSpectrogramTransformer` | L1–L2 (`L1_spectrogram_transformer`) | 52,196 | 18.8 | **`0.04730`** | `0.07590` | 0.966 | 0.932 | 3.20 | 0.005 |
+| `training_median` | D5 baseline | — | — | `0.04318` | `0.07381` | 0.967 | 0.935 | 0.01 | — |
+| `D1_D4_D6_D7_fused_ridge` | D6–D7 baseline | — | — | `0.04334` | `0.07323` | 0.968 | 0.936 | 0.87 | — |
+| `random_forest (D1-D4)` | D5 baseline | — | — | `0.04335` | `0.07314` | 0.968 | 0.936 | 0.08 | — |
+| `L2a_CausalEMGTCN` | L1–L2 (`L2a_causal_tcn`) | 148,580 | 10.5 | `0.04469` | `0.07477` | 0.967 | 0.933 | 7.33 | 0.008 |
+| `L2b_CausalEMG_LSTM` | L1–L2 (`L2b_causal_rnn`) | 132,116 | 17.8 | `0.04565` | `0.07589` | 0.966 | 0.932 | 8.54 | 0.007 |
+| `L2b_CausalEMG_GRU` | L1–L2 (`L2b_causal_rnn`) | 122,708 | 16.2 | `0.04646` | `0.07676` | 0.965 | 0.931 | 8.40 | 0.007 |
+| `L1_CausalSpectrogramTransformer` | L1–L2 (`L1_spectrogram_transformer`) | 52,196 | 18.8 | `0.04730` | `0.07590` | 0.966 | 0.932 | 3.20 | 0.005 |
 
 > **Correction (per-DoF R²).** The `R²` and Pearson `r` columns above pool all 20 joints together, so between-joint
 > differences in mean angle dominate: a constant training-median predictor already scores pooled `R² = 0.935`.

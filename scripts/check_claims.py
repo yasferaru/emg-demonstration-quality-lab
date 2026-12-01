@@ -252,7 +252,7 @@ README_NON_RESULTS = {
     "8059", "3.11", "60",                       # port, Python version, "60 seconds"
     "10", "25", "40", "50",                      # budgets / corruption share (experiment settings)
     "2", "8", "19", "20", "21",                  # subject ids/counts, joint count, model count
-    "155", "15",                                 # test counts: verified by scripts/run_tests.sh, not a results table
+    "156", "15",                                 # test counts: verified by scripts/run_tests.sh, not a results table
 }
 
 

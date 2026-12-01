@@ -57,12 +57,12 @@ All models and decompositions were fit strictly inside training folds (`zero_val
 
 | Method | Family | Readout | Dim | MAE | RMSE | Pearson `r` | `R²` | Fit (s) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| `D1_D4_D6_D7_fused_ridge` | `D6+D7_fused` | `ridge_inner_cv` | 421 | **`0.04334`** | `0.07323` | 0.968 | 0.936 | 0.87 |
-| `D1_D4_baseline_ridge` | `D1-D4_baseline` | `ridge_inner_cv` | 348 | **`0.04345`** | `0.07332` | 0.968 | 0.936 | 0.07 |
-| `D6_biomechanics_hill_ridge` | `D6_alone` | `ridge_hill` | 45 | **`0.04384`** | `0.07357` | 0.968 | 0.936 | 0.67 |
-| `D6_D7_combined_ridge` | `D6+D7` | `ridge_inner_cv` | 73 | **`0.04387`** | `0.07376` | 0.967 | 0.935 | 0.82 |
-| `D7_motor_unit_bss_ridge` | `D7_alone` | `ridge_inner_cv` | 28 | **`0.04470`** | `0.07505` | 0.966 | 0.933 | 0.15 |
-| `D1_D4_D6_D7_fused_hgb` | `D6+D7_fused` | `hist_gradient_boosting` | 421 | **`0.04657`** | `0.07595` | 0.966 | 0.932 | 4.24 |
+| `D1_D4_D6_D7_fused_ridge` | `D6+D7_fused` | `ridge_inner_cv` | 421 | `0.04334` | `0.07323` | 0.968 | 0.936 | 0.87 |
+| `D1_D4_baseline_ridge` | `D1-D4_baseline` | `ridge_inner_cv` | 348 | `0.04345` | `0.07332` | 0.968 | 0.936 | 0.07 |
+| `D6_biomechanics_hill_ridge` | `D6_alone` | `ridge_hill` | 45 | `0.04384` | `0.07357` | 0.968 | 0.936 | 0.67 |
+| `D6_D7_combined_ridge` | `D6+D7` | `ridge_inner_cv` | 73 | `0.04387` | `0.07376` | 0.967 | 0.935 | 0.82 |
+| `D7_motor_unit_bss_ridge` | `D7_alone` | `ridge_inner_cv` | 28 | `0.04470` | `0.07505` | 0.966 | 0.933 | 0.15 |
+| `D1_D4_D6_D7_fused_hgb` | `D6+D7_fused` | `hist_gradient_boosting` | 421 | `0.04657` | `0.07595` | 0.966 | 0.932 | 4.24 |
 
 > **Correction (per-DoF R²).** The `R²` and Pearson `r` columns above pool all 20 joints together, so between-joint
 > differences in mean angle dominate: a constant training-median predictor already scores pooled `R² = 0.935`.

@@ -42,7 +42,7 @@ python scripts/check_claims.py         # recomputes every number in this README
 ```
 
 No dataset download is needed: the app falls back to synthetic EMG, and all tables in `results/` are committed.
-155 tests run without datasets; 8 more run when the datasets are mounted (`EMG_DATA_ROOT`, see `src/emgqlab/paths.py`).
+156 tests run without datasets; 8 more run when the non-redistributable inputs are present (7 need the raw datasets via `EMG_DATA_ROOT`, see `src/emgqlab/paths.py`; 1 needs the private evaluation-reserve manifest).
 15 further checks only apply to the original development workspace and are always skipped here.
 
 <!-- TODO: record the demo and save it as docs/figures/demo.gif -->
