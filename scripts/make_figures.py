@@ -19,6 +19,8 @@ import pandas as pd  # noqa: E402
 from emgqlab.paths import REPO_ROOT, RESULTS_CURATION, RESULTS_DIR, RESULTS_FUSION  # noqa: E402
 
 AS = RESULTS_DIR / "actionsense"
+GEN = RESULTS_DIR / "generalization"
+GLOVES = ("ActionSense", "OpenTouch", "EgoTouch")
 
 OUT = REPO_ROOT / "docs" / "figures"
 
@@ -211,6 +213,118 @@ def actionsense_lead_figure() -> None:
     plt.close(fig)
 
 
+def gen_crossglove_figure() -> None:
+    c = pd.read_csv(GEN / "crossglove_tactile_auroc.csv")
+    m = c.groupby(["mode", "train_glove", "test_glove"]).auroc.mean()
+    modes = [("zero_shot", "Zero-shot"), ("rescaled_40", "Source detector, rescaled\non 40 clean target windows"),
+             ("retrained_40_target_only", "Retrained on 40 clean\ntarget windows only")]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.2))
+    from matplotlib.colors import LinearSegmentedColormap
+
+    cmap = LinearSegmentedColormap.from_list("rb", ["#ec4647", "#f5f5f5", "#257de0"])
+    for ax, (mode, title) in zip(axes, modes):
+        M = np.full((3, 3), np.nan)
+        for i, src in enumerate(GLOVES):
+            for j, tgt in enumerate(GLOVES):
+                key = ("in_glove", src, tgt) if src == tgt else (mode, src, tgt)
+                M[i, j] = m.get(key, np.nan)
+        ax.imshow(M, cmap=cmap, vmin=0.0, vmax=1.0)
+        for i in range(3):
+            for j in range(3):
+                ax.text(j, i, f"{M[i, j]:.2f}" + ("\n(in-glove)" if i == j else ""), ha="center", va="center", fontsize=9, color=INK)
+        ax.set_xticks(range(3), GLOVES, fontsize=8.5); ax.set_yticks(range(3), GLOVES, fontsize=8.5)
+        ax.set_xlabel("tested on"); ax.set_title(title, loc="left", fontsize=9.5, color=INK)
+        ax.grid(False)
+    axes[0].set_ylabel("detector trained on")
+    fig.suptitle("Tactile fault detection across gloves (AUROC, mean over 6 faults x 3 severities; 0.5 = chance)",
+                 x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "generalization_crossglove.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def gen_sync_figure() -> None:
+    ev = pd.read_csv(GEN / "sync_events.csv")
+    series = [("ActionSense", "pose_minus_tactile_ms", "ActionSense: Xsens hand motion"),
+              ("OpenTouch", "video_minus_tactile_ms", "OpenTouch: video motion"), ("OpenTouch", "pose_minus_tactile_ms", "OpenTouch: hand pose"),
+              ("EgoTouch", "video_minus_tactile_ms", "EgoTouch: video motion"), ("EgoTouch", "pose_minus_tactile_ms", "EgoTouch: hand pose (WiLoR)")]
+    data = [ev.loc[ev.dataset == d, c].dropna().to_numpy() for d, c, _ in series]
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    horiz = {"orientation": "horizontal"} if tuple(int(x) for x in matplotlib.__version__.split(".")[:2]) >= (3, 10) else {"vert": False}
+    ax.boxplot(data, widths=0.5, showfliers=False, medianprops={"color": INK}, **horiz)
+    for i, d in enumerate(data):
+        ax.annotate(f"median {np.median(d):+.0f} ms, n={len(d)}", (1.0, i + 1), xycoords=("axes fraction", "data"), xytext=(4, 0),
+                    textcoords="offset points", va="center", fontsize=8, color=INK2)
+    ax.axvspan(-1500, 500, color=GRID, alpha=0.35, zorder=0)
+    ax.axvline(0, color=INK2, lw=1, ls="--")
+    ax.set_yticks(range(1, len(series) + 1), [s[2] for s in series], fontsize=8.5)
+    ax.set_xlabel("motion onset − tactile contact onset, ms (negative = motion first)")
+    ax.set_title("Motion vs touch onset per grasp (search window shaded)", loc="left", fontsize=10.5, color=INK)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(OUT / "generalization_sync_lags.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def gen_misses_figure() -> None:
+    v = pd.read_csv(GEN / "video_vs_touch.csv")
+    v = v[v.fold == "MEAN_OVER_FOLDS"]
+    models = [("VideoPose_only", "Video + pose only", ORANGE), ("TactileHistory_only", "Tactile history only (up to t − 0.5 s)", INK2),
+              ("VideoPose+TactileHistory", "Both", BLUE)]
+    slices = [("all", "contact_auroc", "All frames"), ("static_low_motion", "contact_auroc", "Static, low motion"),
+              ("occluded_or_hand_not_detected", "contact_auroc", "Hand occluded /\nnot detected"),
+              ("light_vs_firm_same_object", "pressure_rank_auroc", "Firm vs light grip,\nsame object")]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True)
+    w = 0.26
+    for ax, ds in zip(axes, ("OpenTouch", "EgoTouch")):
+        for i, (m, label, color) in enumerate(models):
+            ys = [float(v[(v.dataset == ds) & (v.model == m) & (v.slice == sl) & (v.metric == me)].value.iloc[0]) for sl, me, _ in slices]
+            xs = np.arange(len(slices)) + (i - 1) * (w + 0.02)
+            ax.bar(xs, ys, width=w, color=color, label=label)
+            for x, y in zip(xs, ys):
+                ax.annotate(f"{y:.2f}", (x, y), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=7, color=INK)
+        ax.axhline(0.5, color=INK2, lw=1, ls="--")
+        ax.set_xticks(range(len(slices)), [s[2] for s in slices], fontsize=8)
+        ax.set_ylim(0, 1.08); ax.set_title(ds, loc="left", fontsize=10.5, color=INK); ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("AUROC (held-out)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 1.02))
+    fig.suptitle("What egocentric video misses about touch", x=0.01, y=1.09, ha="left", fontsize=11, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "generalization_video_misses.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def gen_fusion_figure() -> None:
+    f = pd.read_csv(GEN / "missing_emg_fusion.csv")
+    def get(ds, model, emg, held):
+        r = f[(f.eval_dataset == ds) & (f.model == model) & (f.emg == emg) & (f.heldout == held)]
+        return float(r.contact_auroc_t_plus_500ms.iloc[0])
+    settings = [("ActionSense", "present", "MEAN_LOSO", "ActionSense\nEMG present"), ("ActionSense", "removed (simulated)", "MEAN_LOSO", "ActionSense\nEMG removed"),
+                ("OpenTouch", "absent (no sensor)", "all (zero-shot dataset)", "OpenTouch\nno EMG sensor"), ("EgoTouch", "absent (no sensor)", "test_seen", "EgoTouch\nno EMG sensor")]
+    pers = {"ActionSense": ("MEAN_LOSO", "n/a"), "OpenTouch": ("all", None), "EgoTouch": ("test_seen", None)}
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    w = 0.36
+    for i, (model, label, color) in enumerate([("EarlyConcat_TCN", "Early concatenation (TCN)", ORANGE), ("L3_GatedFusion", "Gated fusion, EMG as gated auxiliary (L3)", BLUE)]):
+        ys = [get(ds, model, emg, held) for ds, emg, held, _ in settings]
+        xs = np.arange(len(settings)) + (i - 0.5) * (w + 0.03)
+        ax.bar(xs, ys, width=w, color=color, label=label)
+        for x, y in zip(xs, ys):
+            ax.annotate(f"{y:.2f}", (x, y), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=8, color=INK)
+    for k, (ds, _, _, _) in enumerate(settings):
+        held = pers[ds][0]
+        p = f[(f.eval_dataset == ds) & (f.model == "Persistence (contact now)") & (f.heldout == held)].contact_auroc_t_plus_500ms.iloc[0]
+        ax.plot([k - 0.45, k + 0.45], [p, p], color=INK2, lw=1.4, ls="--", label="Persistence (contact now)" if k == 0 else None)
+    ax.set_xticks(range(len(settings)), [s[3] for s in settings], fontsize=8.5)
+    ax.set_ylim(0.5, 1.02); ax.set_ylabel("contact AUROC, t + 500 ms")
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    ax.set_title("Trained on ActionSense (EMG + tactile + hand motion); EMG truly absent on OpenTouch / EgoTouch", loc="left", fontsize=10, color=INK)
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    fig.savefig(OUT / "generalization_missing_emg.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     curation_figure()
@@ -222,6 +336,10 @@ def main() -> None:
         actionsense_tactile_figure()
     if (AS / "emg_lead_curve.csv").is_file():
         actionsense_lead_figure()
+    for name, fn in [("crossglove_tactile_auroc.csv", gen_crossglove_figure), ("sync_events.csv", gen_sync_figure),
+                     ("video_vs_touch.csv", gen_misses_figure), ("missing_emg_fusion.csv", gen_fusion_figure)]:
+        if (GEN / name).is_file():
+            fn()
     print(f"wrote {', '.join(p.name for p in sorted(OUT.glob('*.png')))} to {OUT.relative_to(REPO_ROOT)}")
 
 

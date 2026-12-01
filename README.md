@@ -33,6 +33,11 @@ On ActionSense (5 subjects wearing Myo armbands and tactile gloves, kitchen task
 
 ![EMG predicts tactile contact](docs/figures/actionsense_emg_lead.png)
 
+**5. A tactile quality gate does not transfer to a new glove, but a short clean recording fixes most of it.**
+Across three different gloves (ActionSense thread matrix, OpenTouch FPC glove, EgoTouch pressure glove), a tactile fault detector reaches AUROC 0.840 on the glove it was trained on but 0.491 on a new glove, about chance. Retraining it on 40 clean windows from the new glove brings it back to 0.755. Details, sync audit, what egocentric video misses, and the missing-EMG fusion test: [reports/tactile_video_generalization.md](reports/tactile_video_generalization.md).
+
+![Cross-glove tactile fault detection](docs/figures/generalization_crossglove.png)
+
 Also in [docs/RESULTS.md](docs/RESULTS.md): the quality scorer detects injected faults with AUROC 0.964 on NinaPro DB5, 0.868 on ForceBand and 0.715 on HySER cross-subject data, and quarantining low-quality windows beats random abstention (risk–coverage area 32.92 vs 37.98 on ForceBand, 0.2556 vs 0.3463 on DB5). A flow-matching decoder (L6) has 26.3% lower MAE than the naive baseline on HySER cross-subject force, and 27.3% lower than the best train-only conditioned linear decoder (0.03549 V).
 
 ## Quickstart in 60 seconds
@@ -76,7 +81,7 @@ flowchart LR
 
 ## Limitations
 
-- **Public datasets only.** No data from our own collection rig yet. Tactile-glove results come from ActionSense (5 subjects, ~6 Hz gloves, Myo EMG) and egocentric video was not used (world-camera timing only); see the report's limitations.
+- **Public datasets only.** No data from our own collection rig yet. Tactile-glove results come from ActionSense (5 subjects, ~6 Hz gloves, Myo EMG), OpenTouch and the EgoTouch Workbench scene (tactile + egocentric video, no EMG); see each report's limitations.
 - **Negative result on emg2pose.** No method beat a constant training-median predictor on our emg2pose protocol (MAE 0.04318 vs 0.04334 for the best model). Its R² looked like 0.935 only because it was pooled across 20 joints; per joint it is −0.530 for the median and at best −0.483 across all 21 models. See [RESULTS §2](docs/RESULTS.md#2-decoder-benchmark).
 - **Small subject counts.** HySER uses 8 training and 2 development subjects; NinaPro and ForceBand results come from one subject or recording split into blocks.
 - **Development splits.** All numbers are on development splits unless stated. HySER subjects 19–20 and a held-out evaluation reserve were never touched.

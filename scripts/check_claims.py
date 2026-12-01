@@ -21,6 +21,7 @@ from emgqlab.paths import REPO_ROOT
 
 README = REPO_ROOT / "README.md"
 TRIMODAL = REPO_ROOT / "reports" / "actionsense_trimodal.md"
+GENERAL = REPO_ROOT / "reports" / "tactile_video_generalization.md"
 RESULTS = REPO_ROOT / "docs" / "RESULTS.md"
 CLAIMS_MD = REPO_ROOT / "docs" / "CLAIMS.md"
 
@@ -37,6 +38,7 @@ INT = "results/quality/Artifact_Detection_And_Intervention_Benchmark.csv"
 FUS = "results/fusion/Modality_Ablations.csv"
 CUR = "results/curation/Data_Selection_Benchmark.csv"
 AS = "results/actionsense/"
+GV = "results/generalization/"
 
 
 @lru_cache(maxsize=None)
@@ -336,6 +338,97 @@ def build_trimodal() -> None:
         C(shown, cm.loc[key, col], fm, AS + "curation.csv", f"MEAN_LOSO, {key}", col, T)
 
 
+
+def build_generalization() -> None:
+    """Numbers in reports/tactile_video_generalization.md (and the README finding)."""
+    G, BG = ("GENERAL",), ("README", "GENERAL")
+    av = _table(GV + "modality_availability.csv").set_index("dataset")
+    for ds, ep, cr in [("ActionSense", "299", "19.3%"), ("OpenTouch", "2,958", "31.0%"), ("EgoTouch", "308", "40.1%")]:
+        C(ep, av.loc[ds, "episodes"], comma(0), GV + "modality_availability.csv", f"dataset={ds}", "episodes", G)
+        C(cr, av.loc[ds, "contact_frame_rate"], pct(1), GV + "modality_availability.csv", f"dataset={ds}", "contact_frame_rate", G)
+    reg = _table(GV + "canonical_region_activity.csv").set_index(["dataset", "region"]).share_of_contact_frames_active
+    for ds, r, shown in [("OpenTouch", "thumb", "91.2%"), ("OpenTouch", "index", "88.9%"), ("OpenTouch", "little", "2.6%"), ("EgoTouch", "palm", "94.2%")]:
+        C(shown, reg.loc[(ds, r)], pct(1), GV + "canonical_region_activity.csv", f"dataset={ds}, region={r}", "share_of_contact_frames_active", G)
+    cv = _table(GV + "contact_rule_validation.csv")
+    C("0.414", cv.loc[cv.dataset == "OpenTouch", "f1_vs_annotation"].iloc[0], f(3), GV + "contact_rule_validation.csv", "dataset=OpenTouch", "f1_vs_annotation", G)
+
+    cg = _table(GV + "crossglove_tactile_auroc.csv")
+    per = cg.groupby(["mode", "train_glove", "test_glove"]).auroc.mean().reset_index()
+    for mode, mean_s, lo_s, hi_s, docs in [("in_glove", "0.840", "0.784", "0.927", BG), ("zero_shot", "0.491", "0.259", "0.734", BG),
+                                           ("rescaled_40", "0.489", "0.361", "0.566", G), ("retrained_40_target_only", "0.755", "0.689", "0.881", BG)]:
+        v = per[per["mode"] == mode].auroc
+        src = GV + "crossglove_tactile_auroc.csv"
+        C(mean_s, v.mean(), f(3), src, f"mode={mode}, per direction mean over faults x severities", "mean over directions", docs)
+        C(lo_s, v.min(), f(3), src, f"mode={mode}", "min over directions", G)
+        C(hi_s, v.max(), f(3), src, f"mode={mode}", "max over directions", G)
+    ig = cg[cg["mode"] == "in_glove"].groupby(["test_glove", "artifact"]).auroc.mean()
+    for (g, a), shown in [(("ActionSense", "dead_line"), "1.000"), (("OpenTouch", "dead_cluster"), "0.566"), (("OpenTouch", "stuck_saturated"), "0.418")]:
+        C(shown, ig.loc[(g, a)], f(3), GV + "crossglove_tactile_auroc.csv", f"in_glove, glove={g}, artifact={a}", "mean auroc over severities", G)
+    C("300", cg.n_windows.max(), f(0), GV + "crossglove_tactile_auroc.csv", "all rows", "max n_windows", G)
+
+    ss = _table(GV + "sync_summary.csv").set_index(["dataset", "lag"])
+    for ds, lag, vals, docs in [("ActionSense", "pose_minus_tactile_ms", ("−318", "−472", "−158"), G),
+                                ("OpenTouch", "video_minus_tactile_ms", ("+67", "33", "100"), G), ("OpenTouch", "pose_minus_tactile_ms", ("+133", "100", "167"), G),
+                                ("EgoTouch", "video_minus_tactile_ms", ("+267", "217", "267"), G), ("EgoTouch", "pose_minus_tactile_ms", ("+367", "367", "400"), G)]:
+        r = ss.loc[(ds, lag)]
+        sgn = (lambda v: (f"+{v:.0f}" if v > 0 else f"{v:.0f}".replace("-", "−"))) if vals[0][0] in "+−" else f(0)
+        C(vals[0], r.median_ms, sgn, GV + "sync_summary.csv", f"dataset={ds}, lag={lag}", "median_ms", docs)
+        C(vals[1], r.ci95_low_ms, f(0), GV + "sync_summary.csv", f"dataset={ds}, lag={lag}", "ci95_low_ms", G)
+        C(vals[2], r.ci95_high_ms, f(0), GV + "sync_summary.csv", f"dataset={ds}, lag={lag}", "ci95_high_ms", G)
+    se = _table(GV + "sync_events.csv")
+    for ds, nflag, nev in [("ActionSense", "0", "833"), ("OpenTouch", "31", "2,918"), ("EgoTouch", "339", "2,107")]:
+        g = se[se.dataset == ds]
+        C(nflag, g.flag_abnormal_lag.sum(), f(0), GV + "sync_events.csv", f"dataset={ds}", "sum flag_abnormal_lag", G)
+        C(nev, len(g), comma(0), GV + "sync_events.csv", f"dataset={ds}", "row count", G)
+
+    vt = _table(GV + "video_vs_touch.csv")
+    vm = vt[vt.fold == "MEAN_OVER_FOLDS"].set_index(["dataset", "model", "slice", "metric"]).value
+    models = ("VideoPose_only", "TactileHistory_only", "VideoPose+TactileHistory")
+    table = {"OpenTouch": {"all": ("0.793", "0.854", "0.924"), "static_low_motion": ("0.749", "0.855", "0.921"),
+                           "occluded_or_hand_not_detected": ("0.761", "0.877", "0.938"), "light_vs_firm_same_object": ("0.612", "0.712", "0.724"),
+                           "mae": ("0.533", "0.484", "0.335"), "naive_mae": "0.726"},
+             "EgoTouch": {"all": ("0.740", "0.918", "0.930"), "static_low_motion": ("0.630", "0.914", "0.924"),
+                          "occluded_or_hand_not_detected": ("0.713", "0.945", "0.954"), "light_vs_firm_same_object": ("0.519", "0.516", "0.560"),
+                          "mae": ("0.558", "0.317", "0.300"), "naive_mae": "0.689"}}
+    for ds, rows in table.items():
+        for sl, vals in rows.items():
+            if sl == "naive_mae":
+                C(vals, vm.loc[(ds, "Naive_prior", "all", "log_pressure_mae")], f(3), GV + "video_vs_touch.csv", f"{ds}, Naive_prior, all", "log_pressure_mae", G)
+                continue
+            for m, shown in zip(models, vals):
+                key = (ds, m, "all", "log_pressure_mae") if sl == "mae" else (ds, m, sl, "pressure_rank_auroc" if sl.startswith("light") else "contact_auroc")
+                docs = G
+                C(shown, vm.loc[key], f(3), GV + "video_vs_touch.csv", f"MEAN_OVER_FOLDS, {key}", "value", docs)
+
+    fu = _table(GV + "missing_emg_fusion.csv")
+    def fv(ds, model, emg, held):
+        r = fu[(fu.eval_dataset == ds) & (fu.model == model) & (fu.heldout == held) & ((fu.emg == emg) if emg else True)]
+        return float(r.contact_auroc_t_plus_500ms.iloc[0])
+    for shown, args, docs in [("0.945", ("ActionSense", "EarlyConcat_TCN", "present", "MEAN_LOSO"), G), ("0.933", ("ActionSense", "L3_GatedFusion", "present", "MEAN_LOSO"), G),
+                              ("0.935", ("ActionSense", "EarlyConcat_TCN", "removed (simulated)", "MEAN_LOSO"), G), ("0.958", ("ActionSense", "L3_GatedFusion", "removed (simulated)", "MEAN_LOSO"), G),
+                              ("0.865", ("ActionSense", "Persistence (contact now)", None, "MEAN_LOSO"), G),
+                              ("0.740", ("OpenTouch", "EarlyConcat_TCN", "absent (no sensor)", "all (zero-shot dataset)"), G),
+                              ("0.819", ("OpenTouch", "L3_GatedFusion", "absent (no sensor)", "all (zero-shot dataset)"), G),
+                              ("0.756", ("OpenTouch", "Persistence (contact now)", None, "all"), G),
+                              ("0.896", ("EgoTouch", "EarlyConcat_TCN", "absent (no sensor)", "test_seen"), G),
+                              ("0.848", ("EgoTouch", "L3_GatedFusion", "absent (no sensor)", "test_seen"), G),
+                              ("0.828", ("EgoTouch", "Persistence (contact now)", None, "test_seen"), G)]:
+        C(shown, fv(*args), f(3), GV + "missing_emg_fusion.csv", ", ".join(str(a) for a in args), "contact_auroc_t_plus_500ms", docs)
+
+    from sklearn.metrics import roc_auc_score
+    eq = _table(GV + "episode_quality.csv"); eq = eq[eq.regime != "clean_pool"]
+    for ds, shown in [("ActionSense", "1.000"), ("OpenTouch", "0.994"), ("EgoTouch", "0.875")]:
+        g = eq[eq.dataset == ds]
+        C(shown, roc_auc_score(g.injected_fault != "none", -g.episode_quality), f(3), GV + "episode_quality.csv", f"corrupted pool, dataset={ds}", "AUROC(fault, -episode_quality)", G)
+    g = eq[eq.dataset == "OpenTouch"]
+    C("0.610", roc_auc_score(g.injected_fault != "none", -g.tactile_quality.fillna(1)), f(3), GV + "episode_quality.csv", "corrupted pool, OpenTouch", "AUROC(fault, -tactile_quality)", G)
+    cu = _table(GV + "curation.csv").set_index(["regime", "scenario", "test_dataset", "budget_fraction", "strategy"]).contact_auroc
+    for key, shown in [(("clean_pool", "heldout_ActionSense", "ActionSense", 1.0, "Random_Uniform"), "0.293"),
+                       (("clean_pool", "mix_all", "OpenTouch", 1.0, "Random_Uniform"), "0.781"),
+                       (("corrupted_pool_40pct", "mix_all", "OpenTouch", 1.0, "Random_Uniform"), "0.785")]:
+        C(shown, cu.loc[key], f(3), GV + "curation.csv", str(key), "contact_auroc", G)
+
+
 # Numbers in README.md that are not results (ports, versions, counts of things in the repo).
 README_NON_RESULTS = {
     "8059", "3.11", "60",                       # port, Python version, "60 seconds"
@@ -345,6 +438,10 @@ README_NON_RESULTS = {
     "1.5", "5",                                  # ActionSense prediction horizon (s), subject count (registered in the report)
 }
 # Numbers in reports/actionsense_trimodal.md that are settings or definitions, not results.
+GENERAL_NON_RESULTS = {
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "16", "17", "21", "32", "40", "50", "88.51", "9.64",
+    "169", "500", "1500", "3.5", "0.5", "0.500", "2D", "3", "95",
+}
 TRIMODAL_NON_RESULTS = {
     "0", "1", "2", "3", "4", "6", "8", "9", "10", "15", "17", "20", "32", "40", "50", "83", "100", "120", "167",
     "300", "500", "1500", "2,500", "3.5", "5", "1",
@@ -355,8 +452,11 @@ def main() -> int:
     build()
     if (REPO_ROOT / AS / "sync_audit.csv").is_file():
         build_trimodal()
+    if (REPO_ROOT / GV / "sync_summary.csv").is_file():
+        build_generalization()
     texts = {"README": README.read_text(), "RESULTS": RESULTS.read_text(),
-             "TRIMODAL": TRIMODAL.read_text() if TRIMODAL.is_file() else ""}
+             "TRIMODAL": TRIMODAL.read_text() if TRIMODAL.is_file() else "",
+             "GENERAL": GENERAL.read_text() if GENERAL.is_file() else ""}
     bad = []
     for c in CLAIMS:
         got = c.fmt(c.value)
@@ -368,13 +468,13 @@ def main() -> int:
     for text, holds, how in CHECKS:
         if not holds:
             bad.append(f"statement false: {text} ({how})")
-    for doc, nonres in (("README", README_NON_RESULTS), ("TRIMODAL", TRIMODAL_NON_RESULTS)):
+    for doc, nonres in (("README", README_NON_RESULTS), ("TRIMODAL", TRIMODAL_NON_RESULTS), ("GENERAL", GENERAL_NON_RESULTS)):
         if not texts[doc]:
             continue
         doc_claims = {c.shown for c in CLAIMS if doc in c.docs}
         body = re.sub(r"```.*?```", "", texts[doc], flags=re.S)
         body = re.sub(r"\(([^)]*\.(?:md|png|gif|svg|yml|csv)|https?://[^)]*)\)", "", body)
-        body = re.sub(r"`[^`]*`", "", body) if doc == "TRIMODAL" else body
+        body = re.sub(r"`[^`]*`", "", body) if doc in ("TRIMODAL", "GENERAL") else body
         body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
         body = re.sub(r"\b[DL][1-7](?:[–-][DL]?[1-7])?\b", "", body)
         body = re.sub(r"\bDB\d+|\b\d+\.\d+\.\d+\b|EMG-1|\bS\d\d\b|32×32|\bint8\b|8-bit", "", body)  # names, versions, ids
@@ -388,7 +488,8 @@ def main() -> int:
 
     lines = ["# Claims", "",
              "Every number quoted in [`README.md`](../README.md), [`RESULTS.md`](RESULTS.md) and",
-             "[`reports/actionsense_trimodal.md`](../reports/actionsense_trimodal.md), where it comes from,",
+             "[`reports/actionsense_trimodal.md`](../reports/actionsense_trimodal.md) and",
+             "[`reports/tactile_video_generalization.md`](../reports/tactile_video_generalization.md), where it comes from,",
              "and the value recomputed from that file. Generated by `python scripts/check_claims.py`,",
              "which fails if any shown value no longer matches its source. Percentages follow the",
              "convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-better metrics.", "",
