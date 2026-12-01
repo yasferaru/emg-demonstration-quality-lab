@@ -1,0 +1,1233 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "P01",
+      "description": "Verify historic prefix, unresolved exclusions, encoding metadata and exposure reserve",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 historical verification",
+        "acquisition command log"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Historical_Artifact_Provenance_Resolution.csv",
+        "output/task_05_methods/Dataset_Encoding_Registry.json",
+        "output/task_05_methods/Future_Evaluation_Reserve_Manifest.json"
+      ],
+      "acceptance_criteria": "Assertions verify historical digest and unknown exposure policy",
+      "verification_command": [
+        "python3",
+        "output/task_05_methods/verify_outputs.py"
+      ],
+      "command": [
+        "python3",
+        "output/task_05_methods/verify_outputs.py"
+      ],
+      "execution_status_note": "",
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "exit_status": 0,
+        "runtime_seconds": 0.03281904198229313,
+        "stdout": "output/task_05_methods/runner_logs/P01_1.stdout",
+        "stderr": "output/task_05_methods/runner_logs/P01_1.stderr",
+        "missing_outputs": [],
+        "utc": "2026-11-29T20:32:23.798671+00:00"
+      }
+    },
+    {
+      "id": "T01",
+      "description": "Test dataset encoding and signal utilities",
+      "dependencies": [],
+      "required_inputs": [
+        "signal_methods.py"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/test_signal_methods.py"
+      ],
+      "acceptance_criteria": "Six automated assertions pass",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods/",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods/",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "execution_status_note": "",
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "exit_status": 0,
+        "runtime_seconds": 0.39891220798017457,
+        "stdout": "output/task_05_methods/runner_logs/T01_1.stdout",
+        "stderr": "output/task_05_methods/runner_logs/T01_1.stderr",
+        "missing_outputs": [],
+        "utc": "2026-11-29T20:32:24.198857+00:00"
+      }
+    },
+    {
+      "id": "E01",
+      "description": "Run hash-verified exposed-development HySER preprocessing comparison",
+      "dependencies": [
+        "P01",
+        "T01"
+      ],
+      "required_inputs": [
+        "Task 04 input hashes",
+        "HySER derived train and validation"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Benchmark_Results.csv",
+        "output/task_05_methods/Computational_Profile.csv",
+        "output/task_05_methods/Preprocessing_Comparison.csv",
+        "output/task_05_methods/Distribution_Shift_Benchmark.csv",
+        "output/task_05_methods/Extrapolation_Diagnostics.csv",
+        "output/task_05_methods/benchmark_manifest.json"
+      ],
+      "acceptance_criteria": "Hash checks, split assertions, six actual fits and metrics execute",
+      "verification_command": [
+        "python3",
+        "output/task_05_methods/run_development_benchmark.py"
+      ],
+      "command": [
+        "python3",
+        "output/task_05_methods/run_development_benchmark.py"
+      ],
+      "execution_status_note": "",
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "exit_status": 0,
+        "runtime_seconds": 1.204063999990467,
+        "stdout": "output/task_05_methods/runner_logs/E01_1.stdout",
+        "stderr": "output/task_05_methods/runner_logs/E01_1.stderr",
+        "missing_outputs": [],
+        "utc": "2026-11-29T20:32:25.403832+00:00"
+      }
+    },
+    {
+      "id": "P02",
+      "description": "Investigate unresolved four mismatches and missing file using manifests, deposits and history",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "P03",
+      "description": "Reconcile all acquisition, audit, checkpoint and participant exposure; allocate fresh reserves",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "M01",
+      "description": "Create complete method-dataset-task compatibility and input privilege matrices",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D01",
+      "description": "Complete and evaluate D1 integrity checks on appropriate raw data",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D02",
+      "description": "Complete and evaluate D2 feature extraction and thresholds",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D03",
+      "description": "Complete and evaluate D3 spectral, STFT and wavelet methods",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D04",
+      "description": "Implement and evaluate D4 spatial consistency and reconstruction with geometry",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D05",
+      "description": "Implement and benchmark D5 classical force and classification methods with validation selection",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D06",
+      "description": "Implement and validate identifiable biomechanics components and document calibration limits",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "D07",
+      "description": "Investigate published HD-EMG motor-unit decomposition and reference evidence",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "L01",
+      "description": "Investigate and implement ForceBand official and reproduced transformer variants",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "L02",
+      "description": "Investigate and implement compatible emg2pose temporal and recurrent models",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "L03",
+      "description": "Investigate EgoEMG and test permitted fusion components",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "L04",
+      "description": "Implement masked reconstruction, transfer, fine-tuning and missing-channel comparisons",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "L05",
+      "description": "Implement population pretraining, zero-shot and personalization comparisons",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "L06",
+      "description": "Implement force-aware flow components and assess eligible trajectory and simulation data",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "B01",
+      "description": "Complete dataset adapters, tasks, split management, model registry and reproducible training framework",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "B02",
+      "description": "Complete shift diagnostics, OOD, uncertainty, abstention and physiological information retention analysis",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "B03",
+      "description": "Run eligible real-data experiments and validation comparisons with complete profiles",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "B04",
+      "description": "Freeze and run independently eligible fresh evaluation where established",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "R01",
+      "description": "Produce complete registries, reports, figures, experiment logs, checkpoints and handoff",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "V01",
+      "description": "Verify all original and amended requirements and provenance preservation",
+      "dependencies": [],
+      "required_inputs": [],
+      "expected_output_files": [],
+      "acceptance_criteria": "Requires substantive implementation, evidence and review; no command registered yet",
+      "verification_command": null,
+      "command": null,
+      "execution_status_note": "",
+      "status": "PENDING",
+      "attempt_count": 0,
+      "max_attempts": 2,
+      "blocker_details": "",
+      "evidence_of_completion": null
+    },
+    {
+      "id": "05A_PROVENANCE",
+      "description": "Verify historical command-log prefix and quarantine unresolved exceptions",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 exposure and provenance",
+        "dataset register and acquisition manifests"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Historical_Artifact_Provenance_Resolution.csv",
+        "output/task_05_methods/verify_outputs.py"
+      ],
+      "acceptance_criteria": "Outputs reviewed; conservative unknowns remain explicit; tests passed",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-29T20:37:43.471482+00:00",
+        "test_log": "output/task_05_methods/task_05a_tests.log",
+        "sha256": {
+          "Historical_Artifact_Provenance_Resolution.csv": "d6776afeffae4aa4f25e57e576e409be1eb8d907303b207bf07c9ef8c02d75e3",
+          "verify_outputs.py": "f609963dc055907d6d0b68f403808e0324fdf12bd47676e2ac82d46b86b2cb6a"
+        }
+      }
+    },
+    {
+      "id": "05A_MATRIX",
+      "description": "Build conservative dataset-branch-method eligibility matrix from existing evidence",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 exposure and provenance",
+        "dataset register and acquisition manifests"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Method_Eligibility_Matrix.csv",
+        "output/task_05_methods/build_05a.py"
+      ],
+      "acceptance_criteria": "Outputs reviewed; conservative unknowns remain explicit; tests passed",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-29T20:37:43.471482+00:00",
+        "test_log": "output/task_05_methods/task_05a_tests.log",
+        "sha256": {
+          "Method_Eligibility_Matrix.csv": "b3bea850e43ca8f81281b5bd110a591bee889228b6ac26a7862f2e3ced9c58ac",
+          "build_05a.py": "f70a52b4ce2e0693f75fd00b25539df296115e80d4a13bc9098148f91b15e2ef"
+        }
+      }
+    },
+    {
+      "id": "05A_EXPOSURE",
+      "description": "Reconcile existing exposure ledger and acquisition-scope evidence with unknowns disclosed",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 exposure and provenance",
+        "dataset register and acquisition manifests"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Dataset_Exposure_Ledger.csv",
+        "output/task_05_methods/Task_05A_Handoff.md"
+      ],
+      "acceptance_criteria": "Outputs reviewed; conservative unknowns remain explicit; tests passed",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-29T20:37:43.471482+00:00",
+        "test_log": "output/task_05_methods/task_05a_tests.log",
+        "sha256": {
+          "Dataset_Exposure_Ledger.csv": "ecb35a70cc0923d414357badc879a124f05f2034f45904d041df7e42d22c6243",
+          "Task_05A_Handoff.md": "472b89295996e76f29b280f9cc305f6918235892cc0db1e7da99d9b391dc8a59"
+        }
+      }
+    },
+    {
+      "id": "05A_RESERVE",
+      "description": "Protect candidate evaluation pools and document unresolved independence",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 exposure and provenance",
+        "dataset register and acquisition manifests"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Future_Evaluation_Reserve_Manifest.json"
+      ],
+      "acceptance_criteria": "Outputs reviewed; conservative unknowns remain explicit; tests passed",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-29T20:37:43.471482+00:00",
+        "test_log": "output/task_05_methods/task_05a_tests.log",
+        "sha256": {
+          "Future_Evaluation_Reserve_Manifest.json": "5997aa05a8a7629d71340f37c4d18f80ba36ad841dc260bba3541972feb62a96"
+        }
+      }
+    },
+    {
+      "id": "05A_SPLIT",
+      "description": "Audit historical manifest hashes and implement participant, session, parent and derivative checks",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 exposure and provenance",
+        "dataset register and acquisition manifests"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/Split_Validation_Report.json",
+        "output/task_05_methods/split_validation.py",
+        "output/task_05_methods/test_split_eligibility.py"
+      ],
+      "acceptance_criteria": "Outputs reviewed; conservative unknowns remain explicit; tests passed",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-29T20:37:43.471482+00:00",
+        "test_log": "output/task_05_methods/task_05a_tests.log",
+        "sha256": {
+          "Split_Validation_Report.json": "3391cbcf363c3233bc4b0f228f78274ed3645563425ad8e74b37949f2d7d08bf",
+          "split_validation.py": "07e8515d5f02662403a540f13b4a6774eec45c26070bdd9a4971a2cfe3602522",
+          "test_split_eligibility.py": "ab5a8f35c63ab241edd1d7ab842e74bc44525751f849c2f89a4708c95d836ece"
+        }
+      }
+    },
+    {
+      "id": "05A_TESTS",
+      "description": "Run automated signal, split and eligibility tests",
+      "dependencies": [],
+      "required_inputs": [
+        "Task 04 exposure and provenance",
+        "dataset register and acquisition manifests"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/task_05a_tests.log"
+      ],
+      "acceptance_criteria": "Outputs reviewed; conservative unknowns remain explicit; tests passed",
+      "verification_command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "output/task_05_methods",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-29T20:37:43.471482+00:00",
+        "test_log": "output/task_05_methods/task_05a_tests.log",
+        "sha256": {
+          "task_05a_tests.log": "3b4bd25725ee6159d4c1d73a2450c0071b7d77caf435f1b4ba72e2e0f04d2a19"
+        }
+      }
+    },
+    {
+      "id": "05B_PARTIAL",
+      "description": "Implement bounded readers and verify five sample branches; complete remaining branches before declaring Task 05B complete",
+      "dependencies": [],
+      "required_inputs": [
+        "registered datasets and Task 05A exposure controls"
+      ],
+      "expected_output_files": [
+        "output/task_05_methods/dataset_adapters.py",
+        "output/task_05_methods/Dataset_Encoding_Registry.json",
+        "output/task_05_methods/Adapter_Compatibility_Matrix.csv",
+        "output/task_05_methods/Real_Data_Reader_Verification.csv",
+        "output/task_05_methods/test_adapters.py",
+        "output/task_05_methods/Task_05B_Handoff.md",
+        "output/task_05_methods/task_05b_tests.log"
+      ],
+      "acceptance_criteria": "All eligible branches have adapters and real-data reader verification",
+      "verification_command": [
+        "python3",
+        "output/task_05_methods/verify_readers.py"
+      ],
+      "command": null,
+      "status": "VERIFIED_COMPLETE_WITH_SOURCE_LIMITATIONS",
+      "attempt_count": 3,
+      "blocker_details": "EgoEMG/Kaiwu recorded access failures; DB6 eye/video sample or format unavailable in checked archive; see final gate.",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T14:13:59.745273+00:00",
+        "final_verification": "output/task_05_methods/Task_05B_Final_Verification.json",
+        "handoff": "output/task_05_methods/Task_05B_Handoff.md"
+      }
+    },
+    {
+      "id": "05B2",
+      "description": "Bounded timestamp integrity and synchronization diagnostics for EMG-1, neuromotor and accessible additional branches",
+      "dependencies": [
+        "05B_PARTIAL"
+      ],
+      "required_inputs": [
+        "training timestamp fields and pinned official clock documentation",
+        "task 05B.1 source and reserve evidence"
+      ],
+      "expected_output_files": [
+        "output/task_05b2/timestamp_integrity.py",
+        "output/task_05b2/Timestamp_Semantics_Registry.json",
+        "output/task_05b2/Timestamp_Integrity_Results.csv",
+        "output/task_05b2/Synchronization_Limitations.csv",
+        "output/task_05b2/figures/emg1_host_device_steps.png",
+        "output/task_05b2/figures/neuromotor_plateaus.png",
+        "output/task_05b2/Task_05B2_Handoff.md"
+      ],
+      "acceptance_criteria": "Bounded train-only data, source-aware clock semantics, synthetic and regression tests, exposure ledger and preservation check; unresolved sync explicitly recorded",
+      "verification_command": [
+        "python3",
+        "output/task_05b2/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE_WITH_UNCERTAINTIES",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T13:45:10.757406+00:00",
+        "audit": "output/task_05b2/Completion_Audit.json",
+        "test_results": "output/task_05b2/Test_Results.json",
+        "preservation": "output/task_05_methods/Task_05B1_Preservation_Results.json"
+      }
+    },
+    {
+      "id": "05B3",
+      "description": "Final Task 05B adapter and signal-interpretation acceptance and integration",
+      "dependencies": [
+        "05B_PARTIAL",
+        "05B2"
+      ],
+      "status": "VERIFIED_COMPLETE_WITH_SOURCE_LIMITATIONS",
+      "expected_output_files": [
+        "output/task_05_methods/Task_05B_Final_Verification.json",
+        "output/task_05_methods/Task_05B_Handoff.md",
+        "output/task_05_methods/final_audit/Reader_Record_Evidence.csv"
+      ],
+      "verification_command": [
+        "python3",
+        "output/task_05_methods/verify_05b_final.py"
+      ],
+      "evidence_of_completion": {
+        "utc": "2026-11-30T14:13:59.745273+00:00",
+        "gate": "output/task_05_methods/Task_05B_Final_Verification.json",
+        "regression": "output/task_05_methods/Task_05B1_Regression_Results.json",
+        "additional": "output/task_05_methods/Task_05B3_Additional_Execution.json"
+      }
+    },
+    {
+      "id": "05C",
+      "description": "Distribution shift, extrapolation diagnostics, zero-leakage conditioning benchmark, and HySER Ridge reconciliation on permitted training/dev splits only",
+      "dependencies": [
+        "05B3"
+      ],
+      "required_inputs": [
+        "HySER permitted train (01-08) and dev validation (17-18) derived features and frozen model.npz",
+        "Task 04 raw validation scan summaries and preservation snapshot",
+        "Task 05B verified local training recordings"
+      ],
+      "expected_output_files": [
+        "output/task_05c/hyser_data.py",
+        "output/task_05c/ridge_reconciliation.py",
+        "output/task_05c/shift_diagnostics.py",
+        "output/task_05c/conditioning_benchmark.py",
+        "output/task_05c/test_task_05c.py",
+        "output/task_05c/verify_completion.py",
+        "output/task_05c/Ridge_Reconciliation.csv",
+        "output/task_05c/Ridge_Reconciliation.md",
+        "output/task_05c/Shift_Diagnostics_Summary.csv",
+        "output/task_05c/HySER_Shift_Error_Correlation.csv",
+        "output/task_05c/Rail_vs_Burst_Diagnostics.csv",
+        "output/task_05c/Conditioning_Shift_Benchmark.csv",
+        "output/task_05c/Task_05C_Handoff.md",
+        "output/task_05c/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Exact deterministic Ridge reconciliation, cross-dataset shift & rail-vs-burst diagnostics, zero-leakage conditioning benchmark, 92/92 tests (78 existing 05B + 14 new 05C) passing, and non-destructive preservation of 637 Task 04 snapshot files, 15 training samples, and reserve manifest SHA-256",
+      "verification_command": [
+        "python3",
+        "output/task_05c/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T17:46:00.000000+00:00",
+        "gate": "output/task_05c/Completion_Gate.json",
+        "handoff": "output/task_05c/Task_05C_Handoff.md",
+        "tests_passed": 92
+      }
+    },
+    {
+      "id": "05D",
+      "description": "Mathematical methods D1-D4 (signal integrity, time-domain, spectral, and spatial features) verified across 12 permitted training datasets and integrated with Task 05C conditioned pipeline",
+      "dependencies": [
+        "05C"
+      ],
+      "required_inputs": [
+        "Permitted training recordings across 12 verified Task 05B datasets",
+        "HySER permitted train (01-08) and dev validation (17-18) derived features and smoke WFDB",
+        "Task 05C zero-leakage conditioned Ridge pipeline"
+      ],
+      "expected_output_files": [
+        "output/task_05d/__init__.py",
+        "output/task_05d/d1_signal_integrity.py",
+        "output/task_05d/d2_time_domain.py",
+        "output/task_05d/d3_spectral.py",
+        "output/task_05d/d4_spatial.py",
+        "output/task_05d/run_d1_d4_evaluation.py",
+        "output/task_05d/test_task_05d.py",
+        "output/task_05d/verify_completion.py",
+        "output/task_05d/D1_Synthetic_Corruption_Sensitivity.csv",
+        "output/task_05d/D1_D4_Dataset_Verification.csv",
+        "output/task_05d/D1_D4_HySER_Dev_Summary.csv",
+        "output/task_05d/Task_05D_Handoff.md",
+        "output/task_05d/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Vectorized deterministic D1-D4 modules, 9/9 monotonic D1 fault sensitivity, exact D2 MAV/RMS match (<1e-14), 13/13 dataset branch verification with 0 unexpected NaNs, HySER LOPO/dev integration with zero leakage, 107/107 tests (92 existing + 15 new) passing, and full preservation",
+      "verification_command": [
+        "python3",
+        "output/task_05d/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T18:26:00.000000+00:00",
+        "gate": "output/task_05d/Completion_Gate.json",
+        "handoff": "output/task_05d/Task_05D_Handoff.md",
+        "tests_passed": 107
+      }
+    },
+    {
+      "id": "05E",
+      "description": "Mathematical method D5 (classical regressors, causal temporal lag models, and causal discrete gesture classifiers under matched input privileges) across 6 permitted training/dev datasets",
+      "dependencies": [
+        "05D"
+      ],
+      "required_inputs": [
+        "Task 05C conditioning pipeline and HySER permitted train/dev splits",
+        "Task 05D D1-D4 feature extractors",
+        "Permitted training recordings for ForceBand, Generic Neuromotor Wrist, emg2pose, NinaPro DB5, and NinaPro DB2"
+      ],
+      "expected_output_files": [
+        "output/task_05e/__init__.py",
+        "output/task_05e/d5_regressors.py",
+        "output/task_05e/d5_temporal_classifiers.py",
+        "output/task_05e/run_d5_benchmark.py",
+        "output/task_05e/test_task_05e.py",
+        "output/task_05e/verify_completion.py",
+        "output/task_05e/D5_Classical_Benchmark.csv",
+        "output/task_05e/D5_Model_Comparison_Summary.md",
+        "output/task_05e/Task_05E_Handoff.md",
+        "output/task_05e/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Matched input privileges, zero validation leakage, strict causal lag/smoother boundary checks, 6-dataset classical & causal temporal benchmark, 117/117 tests (107 existing + 10 new) passing, and full non-destructive preservation",
+      "verification_command": [
+        "python3",
+        "output/task_05e/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T19:00:00.000000+00:00",
+        "gate": "output/task_05e/Completion_Gate.json",
+        "handoff": "output/task_05e/Task_05E_Handoff.md",
+        "tests_passed": 117
+      }
+    },
+    {
+      "id": "05F",
+      "description": "Mathematical methods D6-D7 (biomechanical Hill-type activation dynamics and convolutive/spatial FastICA motor-unit BSS under matched input privileges) verified across 9 branches / 8 datasets and benchmarked across 5 permitted training/dev protocols",
+      "dependencies": [
+        "05E"
+      ],
+      "required_inputs": [
+        "Task 05C conditioning pipeline and HySER permitted train/dev splits",
+        "Task 05D D1-D4 feature extractors and Task 05E classical regressors/classifiers",
+        "Permitted training recordings across HySER, GRABMyo, ForceBand, emg2pose, EMG-1, putEMG, NinaPro DB2, and NinaPro DB5"
+      ],
+      "expected_output_files": [
+        "output/task_05f/__init__.py",
+        "output/task_05f/d6_biomechanics.py",
+        "output/task_05f/d7_motor_unit.py",
+        "output/task_05f/run_d6_d7_benchmark.py",
+        "output/task_05f/test_task_05f.py",
+        "output/task_05f/verify_completion.py",
+        "output/task_05f/D6_D7_Dataset_Verification.csv",
+        "output/task_05f/D6_D7_Benchmark.csv",
+        "output/task_05f/D6_D7_Summary.md",
+        "output/task_05f/Task_05F_Handoff.md",
+        "output/task_05f/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Causal bounded Hill-type D6 activation dynamics and regularized convolutive FastICA D7 motor-unit BSS with explicit identifiability disclaimers, 9/9 dataset branch verification with 0 unexpected NaNs, synthetic 3-MU recovery verification, 5-protocol permitted benchmark, 128/128 tests (117 existing + 11 new) passing, and full non-destructive preservation",
+      "verification_command": [
+        "python3",
+        "output/task_05f/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T20:22:00.000000+00:00",
+        "gate": "output/task_05f/Completion_Gate.json",
+        "handoff": "output/task_05f/Task_05F_Handoff.md",
+        "tests_passed": 128
+      }
+    },
+    {
+      "id": "05G",
+      "description": "Learned methods L1-L2 (strictly causal EMG2Force Spectrogram Transformer, Causal Dilated TCN, and Causal Unidirectional GRU/LSTM trained from scratch under matched input privileges) across ForceBand, emg2pose, and HySER 2.0.0 permitted training/dev splits",
+      "dependencies": [
+        "05F"
+      ],
+      "required_inputs": [
+        "Task 05C conditioning pipeline and HySER permitted train/dev splits",
+        "Task 05E/05F permitted benchmark baselines",
+        "ForceBand and emg2pose reference code/checkpoint provenance audits and permitted training recordings"
+      ],
+      "expected_output_files": [
+        "output/task_05g/__init__.py",
+        "output/task_05g/l1_spectrogram_transformer.py",
+        "output/task_05g/l2_tcn_rnn.py",
+        "output/task_05g/run_l1_l2_benchmark.py",
+        "output/task_05g/test_task_05g.py",
+        "output/task_05g/verify_completion.py",
+        "output/task_05g/L1_L2_Benchmark.csv",
+        "output/task_05g/L1_L2_Summary.md",
+        "output/task_05g/Task_05G_Handoff.md",
+        "output/task_05g/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Exact mathematical causality (forward max_diff == 0.0 and autograd max_future_grad == 0.0) for L1, L2a TCN, and L2b GRU/LSTM, exact trial-boundary resets, zero validation leakage, deterministic reproducibility, explicit checkpoint provenance honesty, 4-protocol permitted benchmark vs Task 05E/05F baselines, 137/137 tests (128 existing + 9 new) passing, and full non-destructive preservation",
+      "verification_command": [
+        "python3",
+        "output/task_05g/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T20:56:00.000000+00:00",
+        "gate": "output/task_05g/Completion_Gate.json",
+        "handoff": "output/task_05g/Task_05G_Handoff.md",
+        "tests_passed": 137
+      }
+    },
+    {
+      "id": "05H",
+      "description": "Learned methods L3-L4 (Causal EMGFormer Residual Multimodal Fusion across 5 verified accessible multimodal datasets and TinyMyo Masked EMG Autoencoder + Causal Transfer & Anomaly Scoring) strictly on permitted training/dev splits with EgoEMG/Kaiwu access-blocker compliance",
+      "dependencies": [
+        "05G"
+      ],
+      "required_inputs": [
+        "EgoEMG and TinyMyo local reference snapshots",
+        "Task 05B verified accessible multimodal streams (ForceBand RGB, putEMG 576p RGB & depth archive, NinaPro DB5/DB2 Glove+IMU, EMG-1 8ch-mocap MCAP+IMU+supplement)",
+        "Task 05C HySER conditioning pipeline and permitted train/dev splits"
+      ],
+      "expected_output_files": [
+        "output/task_05h/__init__.py",
+        "output/task_05h/l3_emgformer_fusion.py",
+        "output/task_05h/l4_tinymyo_masked.py",
+        "output/task_05h/run_l3_l4_benchmark.py",
+        "output/task_05h/test_task_05h.py",
+        "output/task_05h/verify_completion.py",
+        "output/task_05h/L3_L4_Benchmark.csv",
+        "output/task_05h/L3_L4_Summary.md",
+        "output/task_05h/Task_05H_Handoff.md",
+        "output/task_05h/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Exact temporal causality (max_diff == 0.0 and max_future_grad == 0.0) for L3 & L4, clean missing/NaN-modality zero-gate fallback for L3, zero validation leakage during L4 masked pretraining, strong L4 anomaly detection AUROC, access-blocker & estimated-pose provenance honesty, 145/145 tests (137 existing + 8 new) passing, and full non-destructive preservation of Tasks 04 through 05G",
+      "verification_command": [
+        "python3",
+        "output/task_05h/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T21:55:00.000000+00:00",
+        "gate": "output/task_05h/Completion_Gate.json",
+        "handoff": "output/task_05h/Task_05H_Handoff.md",
+        "tests_passed": 145
+      }
+    },
+    {
+      "id": "05I",
+      "description": "Learned methods L5-L6 (Causal Neuromotor Population Backbone with FiLM+LoRA Few-Shot Personalization and Causal Force-Aware Optimal-Transport Conditional Flow Matching with ODE Uncertainty Calibration) strictly on permitted training/dev splits",
+      "dependencies": [
+        "05H"
+      ],
+      "required_inputs": [
+        "Meta generic-neuromotor reference snapshot and permitted wrist training recordings",
+        "Task 05C HySER conditioning pipeline and permitted train/dev splits",
+        "ForceBand, emg2pose, and NinaPro DB5 permitted training recordings"
+      ],
+      "expected_output_files": [
+        "output/task_05i/__init__.py",
+        "output/task_05i/l5_neuromotor_personalization.py",
+        "output/task_05i/l6_force_flow_matching.py",
+        "output/task_05i/run_l5_l6_benchmark.py",
+        "output/task_05i/test_task_05i.py",
+        "output/task_05i/verify_completion.py",
+        "output/task_05i/L5_L6_Benchmark.csv",
+        "output/task_05i/L5_L6_Summary.md",
+        "output/task_05i/Task_05I_Handoff.md",
+        "output/task_05i/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Exact temporal causality (max_diff == 0.0 and max_future_grad == 0.0) for L5 & L6, zero-shot identity equivalence, frozen backbone & strict calibration/evaluation trial disjointness for L5, exact deterministic Euler/Heun ODE sampling & positive uncertainty correlation for L6, 152/152 tests (145 existing + 7 new) passing, and full non-destructive preservation of Tasks 04 through 05H",
+      "verification_command": [
+        "python3",
+        "output/task_05i/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-11-30T23:03:00.000000+00:00",
+        "gate": "output/task_05i/Completion_Gate.json",
+        "handoff": "output/task_05i/Task_05I_Handoff.md",
+        "tests_passed": 152
+      }
+    },
+    {
+      "id": "05J_05K_05L",
+      "description": "Unified 13-family benchmark infrastructure (05J), comprehensive cross-method real-data synthesis & live 13-family verification (05K), and final Task 05 closure with 10-suite regression gate (05L)",
+      "dependencies": [
+        "05I"
+      ],
+      "required_inputs": [
+        "All verified Task 05A-05I modules, handoffs, benchmark CSVs, and Completion_Gate.json hashes",
+        "Permitted training/development recordings for live 13-family cross-method verification"
+      ],
+      "expected_output_files": [
+        "output/task_05_closure/__init__.py",
+        "output/task_05_closure/schema_validator.py",
+        "output/task_05_closure/unified_benchmark_harness.py",
+        "output/task_05_closure/run_unified_05k_synthesis.py",
+        "output/task_05_closure/test_task_05_closure.py",
+        "output/task_05_closure/verify_completion.py",
+        "output/task_05_closure/Task_05_Unified_Benchmark_Master.csv",
+        "output/task_05_closure/Task_05_Protocol_Leaderboards.csv",
+        "output/task_05_closure/Live_Cross_Method_Verification.csv",
+        "output/task_05_closure/Task_05_Comprehensive_Scientific_Report.md",
+        "output/task_05_closure/Task_05_Final_Handoff.md",
+        "output/task_05_closure/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "All 13 families (D1-D7, L1-L6) registered and live-verified, fail-closed 24-column schema compliance across 324 master rows and 14 live rows, zero confirmation/reserve exposure, 158/158 tests passing across all 10 suites, and 100% non-destructive preservation of Tasks 04 through 05I",
+      "verification_command": [
+        "python3",
+        "output/task_05_closure/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-12-01T00:19:00.000000+00:00",
+        "gate": "output/task_05_closure/Completion_Gate.json",
+        "handoff": "output/task_05_closure/Task_05_Final_Handoff.md",
+        "tests_passed": 158
+      }
+    },
+    {
+      "id": "06_ARTIFACTS",
+      "description": "Realistic controlled & natural artifact detection, structured annotation, and closed-loop causal intervention pipeline across permitted datasets",
+      "dependencies": [
+        "05J_05K_05L"
+      ],
+      "required_inputs": [
+        "Task 05 verified D1, 05C-OOD, D7, L3, L4, and L6 modules",
+        "Permitted training/dev splits of ForceBand, NinaPro DB5, HySER 2.0.0 (01-08 & 17-18), putEMG, EMG-1 (3ch-ego & 8ch-mocap), and Generic Neuromotor Wrist"
+      ],
+      "expected_output_files": [
+        "output/task_06_artifacts/__init__.py",
+        "output/task_06_artifacts/controlled_artifact_injector.py",
+        "output/task_06_artifacts/artifact_detector_suite.py",
+        "output/task_06_artifacts/artifact_intervention.py",
+        "output/task_06_artifacts/run_task_06_benchmark.py",
+        "output/task_06_artifacts/test_task_06.py",
+        "output/task_06_artifacts/verify_completion.py",
+        "output/task_06_artifacts/Controlled_Artifact_Detection_Benchmark.csv",
+        "output/task_06_artifacts/Natural_Candidate_Anomaly_Audit.csv",
+        "output/task_06_artifacts/Artifact_Detection_And_Intervention_Benchmark.csv",
+        "output/task_06_artifacts/Risk_Coverage_Curves.csv",
+        "output/task_06_artifacts/Sample_Recording_Annotations.json",
+        "output/task_06_artifacts/Sample_Recording_Annotations.csv",
+        "output/task_06_artifacts/Task_06_Scientific_Summary.md",
+        "output/task_06_artifacts/Task_06_Handoff.md",
+        "output/task_06_artifacts/Completion_Gate.json"
+      ],
+      "acceptance_criteria": "Exact GT alignment of 5 controlled artifact families, strict causality & zero validation leakage across 6-detector OOF-calibrated ensemble and Interventions A/B/C, honest separation of synthetic GT vs natural unverified candidates, 164/164 tests passing across all 11 suites, and 100% non-destructive preservation of Tasks 04 through 05_closure",
+      "verification_command": [
+        "python3",
+        "output/task_06_artifacts/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-12-01T00:54:00.000000+00:00",
+        "gate": "output/task_06_artifacts/Completion_Gate.json",
+        "handoff": "output/task_06_artifacts/Task_06_Handoff.md",
+        "tests_passed": 164
+      }
+    },
+    {
+      "id": "07_MODALITY_ABLATIONS",
+      "description": "Matched modality-utility ablations (EMG-only, Aux-only, Early Concat, L3 Gated Residual) and 7-condition noise/dropout/Task-06-repair stress matrix across 5 multimodal datasets",
+      "dependencies": [
+        "06_ARTIFACTS"
+      ],
+      "expected_output_files": [
+        "output/task_07_modality_ablations/modality_ablation_runner.py",
+        "output/task_07_modality_ablations/Task_07_Modality_Ablations.csv",
+        "output/task_07_modality_ablations/Task_07_Modality_Summary.md",
+        "output/task_07_modality_ablations/test_task_07.py",
+        "output/task_07_modality_ablations/verify_completion.py",
+        "output/task_07_modality_ablations/Task_07_Handoff.md",
+        "output/task_07_modality_ablations/Completion_Gate.json"
+      ],
+      "verification_command": [
+        "python3",
+        "output/task_07_modality_ablations/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-12-01T01:05:30.000000+00:00",
+        "gate": "output/task_07_modality_ablations/Completion_Gate.json",
+        "handoff": "output/task_07_modality_ablations/Task_07_Handoff.md",
+        "tests_passed": 168
+      }
+    },
+    {
+      "id": "08_DATA_SELECTION",
+      "description": "Training-data selection under matched budgets (10%-100%) comparing 8 quality/diversity/random strategies across clean and 40%-corrupted pools",
+      "dependencies": [
+        "07_MODALITY_ABLATIONS"
+      ],
+      "expected_output_files": [
+        "output/task_08_data_selection/data_selection_benchmark.py",
+        "output/task_08_data_selection/Task_08_Data_Selection_Benchmark.csv",
+        "output/task_08_data_selection/Task_08_Data_Selection_Summary.md",
+        "output/task_08_data_selection/test_task_08.py",
+        "output/task_08_data_selection/verify_completion.py",
+        "output/task_08_data_selection/Task_08_Handoff.md",
+        "output/task_08_data_selection/Completion_Gate.json"
+      ],
+      "verification_command": [
+        "python3",
+        "output/task_08_data_selection/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-12-01T01:20:30.000000+00:00",
+        "gate": "output/task_08_data_selection/Completion_Gate.json",
+        "handoff": "output/task_08_data_selection/Task_08_Handoff.md",
+        "tests_passed": 172
+      }
+    },
+    {
+      "id": "09_INTERACTIVE_APP",
+      "description": "Complete scientifically grounded local interactive Flask workbench (4 tabs: overview ledger, live artifact inspector & repair, 13-family benchmark explorer, modality & data-selection lab) + final project-wide closure gate",
+      "dependencies": [
+        "08_DATA_SELECTION"
+      ],
+      "expected_output_files": [
+        "output/task_09_app/data_loader.py",
+        "output/task_09_app/live_inference.py",
+        "output/task_09_app/app.py",
+        "output/task_09_app/README_RUN_APP.md",
+        "output/task_09_app/test_task_09.py",
+        "output/task_09_app/verify_completion.py",
+        "output/task_09_app/Task_09_Final_Report.md",
+        "output/task_09_app/Completion_Gate.json"
+      ],
+      "verification_command": [
+        "python3",
+        "output/task_09_app/verify_completion.py"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "attempt_count": 1,
+      "blocker_details": "",
+      "evidence_of_completion": {
+        "utc": "2026-12-01T11:12:00.000000+00:00",
+        "gate": "output/task_09_app/Completion_Gate.json",
+        "final_report": "output/task_09_app/Task_09_Final_Report.md",
+        "tests_passed": 177
+      }
+    }
+  ]
+}

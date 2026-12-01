@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T14:14:59.934526+00:00",
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "dataset_ids": 16,
+  "registered_branches": 33,
+  "registered_modality_descriptions": 54,
+  "branch_status_counts": {
+    "VERIFIED_REAL_DATA": 27,
+    "BLOCKED_EXTERNAL": 2,
+    "NOT_APPLICABLE": 4
+  },
+  "matrix_status_counts": {
+    "VERIFIED_REAL_DATA": 196,
+    "BLOCKED_EXTERNAL": 15,
+    "NOT_APPLICABLE": 4
+  },
+  "real_data_verification_records": 155,
+  "real_data_dataset_ids": 14,
+  "unique_local_sample_files": 72,
+  "metadata_contract_source_specific_functions": 35,
+  "tests": {
+    "adapter_and_signal": 66,
+    "timestamp": 12,
+    "regression_commands_including_unit_suite": 27,
+    "additional_commands": 8
+  },
+  "preservation": {
+    "task04_snapshot_match": 637,
+    "previous_training_samples_match": 15,
+    "reserve_manifest_sha256_matches": true,
+    "earlier_unresolved_mismatches": 4,
+    "earlier_missing_file": 1,
+    "command_log_historical_prefix_matches": true
+  },
+  "blocked_source_limitations": [
+    "EgoEMG prior Baidu manifest errno 112; other routes not ruled out",
+    "Kaiwu prior participant file-info no access and download endpoint 404",
+    "NinaPro DB6 eye/video sample or format not found in checked official archive; no universal transport denial claimed"
+  ],
+  "scientific_limitations": [
+    "Representative verification is not corpus-wide coverage",
+    "Predicted pose, proximity, source QC and weak labels are not independent ground truth",
+    "Calibration, units, electrode anatomy and synchronization remain unknown where not established",
+    "Dataset-specific NinaPro DB6\u20138 redistribution terms unresolved",
+    "Existing reserve-manifest hash does not establish independent evaluation eligibility"
+  ],
+  "reader_record_evidence": "output/task_05_methods/final_audit/Reader_Record_Evidence.csv",
+  "branch_reconciliation": "output/task_05_methods/final_audit/Branch_Reconciliation.csv",
+  "registered_modality_reconciliation": "output/task_05_methods/final_audit/Registered_Modality_Reconciliation.csv",
+  "errors": []
+}

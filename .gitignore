@@ -1,0 +1,95 @@
+# ==============================================================================
+# Strict Data Governance, Zero-Redistribution & Hygiene .gitignore
+# Local workspace files stay 100% intact; ONLY clean code, tests, benchmark
+# tables, scientific reports, and lightweight JSON ledgers are tracked in Git.
+# ==============================================================================
+
+# --- OS, IDE, Python caches & local session logs ---
+.DS_Store
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+*.log
+.codex/
+.gemini/
+tmp/
+work/
+outputs/
+to-do.md
+MAIN_EXPERIMENT_READINESS.md
+
+# --- Third-party raw/derived dataset binaries, video, archives & checkpoints ---
+*.mat
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.mcap
+*.hea
+*.dat
+*.avi
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.bin
+*.parquet
+*.pkl
+*.pickle
+*.feather
+*.arrow
+*.db
+*.sqlite*
+
+# --- Excluded raw acquisition, historical snapshot, vendored & confirmation trees ---
+data/
+output/acquisition/
+output/audit/
+output/benchmark/
+output/emg_research/
+output/hyser_followup_20261130/
+output/methods/
+output/preliminary/
+output/task_04_diagnostics/
+
+# --- Excluded vendored code, raw sample caches, logs & protected reserve manifest ---
+output/task_05_methods/vendor/
+output/task_05_methods/reader_samples/
+output/task_05_methods/runner_logs/
+output/task_05_methods/final_audit/
+output/task_05_methods/Future_Evaluation_Reserve_Manifest.json
+output/task_05_methods/*_Confirmation*
+output/task_05_methods/*confirmation*
+output/task_05b2/sources/
+output/task_05b2/figures/
+output/task_05b2/*.headers
+output/task_05b2/Timestamp_Input_Hashes.json
+output/task_05b2/Timestamp_Integrity_Details.json
+output/task_05b2/Training_Selection.json
+
+# --- Extra safety: never track any confirmation or reserve files anywhere ---
+*Future_Evaluation_Reserve_Manifest*
+*confirmation_test*
+*sub19*
+*sub20*

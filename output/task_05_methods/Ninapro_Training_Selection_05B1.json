@@ -1,0 +1,31 @@
+{
+  "purpose": "Task 05B.1 representative readers, noncommercial research; selected before signal reads",
+  "source_permission": "Official NinaPro home describes publicly accessible datasets for machine learning research and asks for citation; exact dataset-specific redistribution terms remain unassessed. No redistribution authorized.",
+  "source": "https://ninapro.hevs.ch/index.html",
+  "selections": [
+    {
+      "dataset": "ninapro_db6",
+      "participant": "1",
+      "day": 1,
+      "session_of_day": 1,
+      "role": "training",
+      "archive": "https://ninapro.hevs.ch/files/DB6_Preproc/DB6_s1_a.zip",
+      "member": "DB6_s1_a/S1_D1_T1.mat"
+    },
+    {
+      "dataset": "ninapro_db7",
+      "participant": "1",
+      "role": "training",
+      "archive": "https://ninapro.hevs.ch/files/DB7_Preproc/Subject_1.zip",
+      "member": "S1_E1_A1.mat"
+    },
+    {
+      "dataset": "ninapro_db8",
+      "participant": "1",
+      "acquisition": 1,
+      "role": "training",
+      "url": "https://ninapro.hevs.ch/files/DB8/S1_E1_A1.mat"
+    }
+  ],
+  "protection": "No other participant or acquisition selected; DB8 acquisition 3 and existing future reserves remain closed."
+}

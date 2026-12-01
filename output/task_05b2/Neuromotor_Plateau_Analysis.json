@@ -1,0 +1,134 @@
+[
+  {
+    "recording": "wrist_user_022_dataset_000.hdf5",
+    "branch": "wrist",
+    "start_index": 0,
+    "plateau_count": 11612,
+    "median_plateau_rows": 8.0,
+    "max_plateau_rows": 16,
+    "median_positive_time_jump_s": 0.0032625198364257812,
+    "prior_run_length_vs_next_jump_correlation": 0.14032070798578003,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "wrist_user_022_dataset_000.hdf5",
+    "branch": "wrist",
+    "start_index": 1394328,
+    "plateau_count": 11597,
+    "median_plateau_rows": 8.0,
+    "max_plateau_rows": 16,
+    "median_positive_time_jump_s": 0.0032459497451782227,
+    "prior_run_length_vs_next_jump_correlation": 0.12364899267998555,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "wrist_user_022_dataset_000.hdf5",
+    "branch": "wrist",
+    "start_index": 2788656,
+    "plateau_count": 11583,
+    "median_plateau_rows": 8.0,
+    "max_plateau_rows": 16,
+    "median_positive_time_jump_s": 0.0032731294631958008,
+    "prior_run_length_vs_next_jump_correlation": 0.14288574361272383,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "wrist_user_000_dataset_000.hdf5",
+    "branch": "wrist",
+    "start_index": 0,
+    "plateau_count": 11590,
+    "median_plateau_rows": 8.0,
+    "max_plateau_rows": 16,
+    "median_positive_time_jump_s": 0.003208160400390625,
+    "prior_run_length_vs_next_jump_correlation": 0.10680274661671284,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "wrist_user_000_dataset_000.hdf5",
+    "branch": "wrist",
+    "start_index": 1286552,
+    "plateau_count": 11595,
+    "median_plateau_rows": 8.0,
+    "max_plateau_rows": 16,
+    "median_positive_time_jump_s": 0.003270387649536133,
+    "prior_run_length_vs_next_jump_correlation": 0.1293311844395818,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "wrist_user_000_dataset_000.hdf5",
+    "branch": "wrist",
+    "start_index": 2573104,
+    "plateau_count": 11594,
+    "median_plateau_rows": 8.0,
+    "max_plateau_rows": 16,
+    "median_positive_time_jump_s": 0.0032300949096679688,
+    "prior_run_length_vs_next_jump_correlation": 0.11408063578432803,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "handwriting_user_007_dataset_002.hdf5",
+    "branch": "handwriting",
+    "start_index": 0,
+    "plateau_count": 100000,
+    "median_plateau_rows": 1.0,
+    "max_plateau_rows": 1,
+    "median_positive_time_jump_s": 0.0004999637603759766,
+    "prior_run_length_vs_next_jump_correlation": null,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "handwriting_user_007_dataset_002.hdf5",
+    "branch": "handwriting",
+    "start_index": 637936,
+    "plateau_count": 100000,
+    "median_plateau_rows": 1.0,
+    "max_plateau_rows": 1,
+    "median_positive_time_jump_s": 0.0004999637603759766,
+    "prior_run_length_vs_next_jump_correlation": null,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "handwriting_user_007_dataset_002.hdf5",
+    "branch": "handwriting",
+    "start_index": 1275872,
+    "plateau_count": 100000,
+    "median_plateau_rows": 1.0,
+    "max_plateau_rows": 1,
+    "median_positive_time_jump_s": 0.0004999637603759766,
+    "prior_run_length_vs_next_jump_correlation": null,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "discrete_gestures_user_033_dataset_000.hdf5",
+    "branch": "discrete_gestures",
+    "start_index": 0,
+    "plateau_count": 100000,
+    "median_plateau_rows": 1.0,
+    "max_plateau_rows": 1,
+    "median_positive_time_jump_s": 0.0004999637603759766,
+    "prior_run_length_vs_next_jump_correlation": null,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "discrete_gestures_user_033_dataset_000.hdf5",
+    "branch": "discrete_gestures",
+    "start_index": 2535512,
+    "plateau_count": 100000,
+    "median_plateau_rows": 1.0,
+    "max_plateau_rows": 1,
+    "median_positive_time_jump_s": 0.0004999637603759766,
+    "prior_run_length_vs_next_jump_correlation": null,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  },
+  {
+    "recording": "discrete_gestures_user_033_dataset_000.hdf5",
+    "branch": "discrete_gestures",
+    "start_index": 5071024,
+    "plateau_count": 100000,
+    "median_plateau_rows": 1.0,
+    "max_plateau_rows": 1,
+    "median_positive_time_jump_s": 0.0004999637603759766,
+    "prior_run_length_vs_next_jump_correlation": null,
+    "interpretation": "consistent with possible batching or coarse timestamps; no packet IDs, correlation not proof of mechanism"
+  }
+]

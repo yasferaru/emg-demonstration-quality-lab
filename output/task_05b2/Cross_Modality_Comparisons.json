@@ -1,0 +1,114 @@
+[
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "left original host vs derived fit, indices 0:100000",
+    "details": {
+      "available": true,
+      "mode": "paired",
+      "count": 100000,
+      "median_offset_seconds": 0.000137703,
+      "p95_absolute_offset_seconds": 0.0037555229499999995,
+      "max_absolute_offset_seconds": 0.018540522,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "left original host vs derived fit, indices 270027:370027",
+    "details": {
+      "available": true,
+      "mode": "paired",
+      "count": 100000,
+      "median_offset_seconds": -0.000138736,
+      "p95_absolute_offset_seconds": 0.0028095761499999997,
+      "max_absolute_offset_seconds": 0.051572654,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "left original host vs derived fit, indices 540055:640055",
+    "details": {
+      "available": true,
+      "mode": "paired",
+      "count": 100000,
+      "median_offset_seconds": 0.0001497475,
+      "p95_absolute_offset_seconds": 0.0032655911999999996,
+      "max_absolute_offset_seconds": 0.015751841000000003,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "right original host vs derived fit, indices 0:100000",
+    "details": {
+      "available": true,
+      "mode": "paired",
+      "count": 100000,
+      "median_offset_seconds": 0.00014066350000000003,
+      "p95_absolute_offset_seconds": 0.0028452702,
+      "max_absolute_offset_seconds": 0.017930901000000003,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "right original host vs derived fit, indices 269927:369927",
+    "details": {
+      "available": true,
+      "mode": "paired",
+      "count": 100000,
+      "median_offset_seconds": -0.00015270700000000003,
+      "p95_absolute_offset_seconds": 0.004097869400000001,
+      "max_absolute_offset_seconds": 0.046789325,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "right original host vs derived fit, indices 539855:639855",
+    "details": {
+      "available": true,
+      "mode": "paired",
+      "count": 100000,
+      "median_offset_seconds": 1.9859500000000002e-05,
+      "p95_absolute_offset_seconds": 0.0029788845,
+      "max_absolute_offset_seconds": 0.021788848000000003,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "left EMG vs left IMU nearest in overlapping first 100000 derived timestamps",
+    "details": {
+      "available": true,
+      "mode": "nearest",
+      "count": 99968,
+      "median_offset_seconds": -2.635e-07,
+      "p95_absolute_offset_seconds": 0.0005948786,
+      "max_absolute_offset_seconds": 0.001198033,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  },
+  {
+    "dataset": "emg1",
+    "recording": "20260929_egox-005_060356_c7c94f56",
+    "comparison": "head-frame recorder log time vs derived EMG nearest in overlap",
+    "details": {
+      "available": true,
+      "mode": "nearest",
+      "count": 1391,
+      "median_offset_seconds": -1.754e-06,
+      "p95_absolute_offset_seconds": 0.00022215500000000003,
+      "max_absolute_offset_seconds": 0.000298535,
+      "interpretation": "descriptive timestamp difference, not independent synchronization accuracy"
+    }
+  }
+]

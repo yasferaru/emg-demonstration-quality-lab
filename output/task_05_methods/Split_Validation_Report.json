@@ -1,0 +1,418 @@
+{
+  "purpose": "Historical split audit; no prospective split approved",
+  "manifests": [
+    {
+      "id": "shared_20261128",
+      "path": "output/acquisition/split_freeze_20261128.csv",
+      "sha256_expected": "e28b381eb5cb41e2a2d41144e27d70ce9600217d46ccef579074b063b985b4df",
+      "sha256_actual": "e28b381eb5cb41e2a2d41144e27d70ce9600217d46ccef579074b063b985b4df",
+      "sha256_match": true,
+      "rows": 49971,
+      "audited_level": "group (not necessarily participant)",
+      "cross_split_identity_count": 0,
+      "cross_split_identity_examples": [],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    },
+    {
+      "id": "meta_20261128",
+      "path": "output/acquisition/split_freeze_meta_20261128.csv",
+      "sha256_expected": "7d549ddc72cc457b421a82c33bf74c60946bc33c3c6033187d57310fb6552d83",
+      "sha256_actual": "7d549ddc72cc457b421a82c33bf74c60946bc33c3c6033187d57310fb6552d83",
+      "sha256_match": true,
+      "rows": 30602,
+      "audited_level": "person",
+      "cross_split_identity_count": 206,
+      "cross_split_identity_examples": [
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "94",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "9",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "43",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "6",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "93",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "78",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "89",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "98",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "35",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "3",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "32",
+          "splits": [
+            "test",
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "97",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "0",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "1",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "33",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "70",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "10",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "22",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "11",
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "dataset": "generic_neuromotor",
+          "identity": "2",
+          "splits": [
+            "test",
+            "train",
+            "val"
+          ]
+        }
+      ],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    },
+    {
+      "id": "db2",
+      "path": "output/acquisition/split_freeze_ninapro_db2_20261128.csv",
+      "sha256_expected": "ff19c80626129557b30895ba2908b93fd4fc0179da1b66cd7ecd7835048d86c8",
+      "sha256_actual": "ff19c80626129557b30895ba2908b93fd4fc0179da1b66cd7ecd7835048d86c8",
+      "sha256_match": true,
+      "rows": 40,
+      "audited_level": "subject",
+      "cross_split_identity_count": 0,
+      "cross_split_identity_examples": [],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    },
+    {
+      "id": "db5",
+      "path": "output/acquisition/split_freeze_ninapro_db5_20261128.csv",
+      "sha256_expected": "e86dcb32c438d872d1e17022d6a28c78127bafc949b825ee0428884468ba96d7",
+      "sha256_actual": "e86dcb32c438d872d1e17022d6a28c78127bafc949b825ee0428884468ba96d7",
+      "sha256_match": true,
+      "rows": 10,
+      "audited_level": "subject",
+      "cross_split_identity_count": 0,
+      "cross_split_identity_examples": [],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    },
+    {
+      "id": "reach",
+      "path": "output/acquisition/split_freeze_reach_20261128.csv",
+      "sha256_expected": "c1b9ae15c64d7df8b02ab00593764a765f948d81af79994699dd896f5f988c1f",
+      "sha256_actual": "c1b9ae15c64d7df8b02ab00593764a765f948d81af79994699dd896f5f988c1f",
+      "sha256_match": true,
+      "rows": 796,
+      "audited_level": "subject",
+      "cross_split_identity_count": 0,
+      "cross_split_identity_examples": [],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    },
+    {
+      "id": "putemg",
+      "path": "output/acquisition/split_freeze_putemg_20261128.csv",
+      "sha256_expected": "b090f2e41744f489e9dac73258b3cc59daf42058c27c96e9539d7f9fefa22a22",
+      "sha256_actual": "b090f2e41744f489e9dac73258b3cc59daf42058c27c96e9539d7f9fefa22a22",
+      "sha256_match": true,
+      "rows": 712,
+      "audited_level": "participant",
+      "cross_split_identity_count": 0,
+      "cross_split_identity_examples": [],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    },
+    {
+      "id": "qwerty",
+      "path": "output/acquisition/split_freeze_emg2qwerty_task01.csv",
+      "sha256_expected": "444e48dc6f527ef3aead9aaa7b79593e851dc37b787eb346a640414ae2cfcd2b",
+      "sha256_actual": "444e48dc6f527ef3aead9aaa7b79593e851dc37b787eb346a640414ae2cfcd2b",
+      "sha256_match": true,
+      "rows": 1145,
+      "audited_level": "user across configurations",
+      "cross_split_identity_count": 104,
+      "cross_split_identity_examples": [
+        {
+          "dataset": "qwerty",
+          "identity": "71409769",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "9456349",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "11944098",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "70495563",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "60557560",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "45200932",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "66727638",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "72389321",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "61792419",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "81695116",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "80745050",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "3734552",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "12565339",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "80587505",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "6526339",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "6950380",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "5344357",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "68186383",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "81522433",
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "dataset": "qwerty",
+          "identity": "37398304",
+          "splits": [
+            "train",
+            "val"
+          ]
+        }
+      ],
+      "session_parent_derivative_validation": "not established from this audit; additional canonical manifest required"
+    }
+  ],
+  "limits": [
+    "A matching hash verifies manifest integrity, not lack of earlier exposure or cross-corpus identity.",
+    "Missing participant/session/parent/derivative IDs cannot be verified by historical split files.",
+    "Canonical split_validation.validate is required on all four identity levels before prospective experiments."
+  ]
+}

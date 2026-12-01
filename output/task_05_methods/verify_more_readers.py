@@ -1,0 +1,21 @@
+import pathlib,json,sys,csv,hashlib,numpy as np
+P=pathlib.Path(__file__).resolve().parent;R=P.parents[1];S=P/'reader_samples/more';sys.path.insert(0,str(P));import dataset_adapters as a
+jobs=json.loads((S/'fetch_results.json').read_text());out=[]
+def add(ds,branch,modality,path,shape,recording,proof,limitations):
+ out.append({'dataset':ds,'branch':branch,'modality':modality,'status':'VERIFIED_REAL_DATA','sample_path':str(path.relative_to(R)),'sample_shape':str(shape),'recording':recording,'provenance':proof,'limitations':limitations})
+for j in jobs:
+ if j.get('status')!='HASH_VERIFIED':continue
+ path=R/j['path'];assert a.sha256(path)==j['sha256_expected'];ds=j['id']
+ if ds.startswith('hyser_'):
+  r=j['audit']; x=a.read_wfdb(path.with_suffix(''),'hyser',j['recording'],j['recording'],'01',None,count=256);m=x['metadata'];assert x['signal'].shape==(256,r['channels']);assert m['sampling_rate_hz']==r['stored_rate_hz'];assert m['channel_metadata']['names']==[q['channel'] for q in r['scaling']];np.testing.assert_allclose(m['gains'],[q['gain'] for q in r['scaling']]);np.testing.assert_allclose(m['baselines'],[q['baseline'] for q in r['scaling']]);np.testing.assert_allclose(x['signal'],(x['digital']-m['baselines'])/m['gains'],equal_nan=True); add('hyser',r['branch'],'force' if '_force_' in j['recording'] else 'EMG',path,x['signal'].shape,j['recording'],'published SHA-256 for DAT and original header; local header names rewritten to allow distinct filenames','Header scaling checked; physical force calibration and hardware ADC unknown')
+ elif ds.startswith('generic_neuromotor_'):
+  branch=ds.replace('generic_neuromotor_','');x=a.read_neuromotor(path,branch,j['recording'],j['recording'],start=13,count=256);assert x['signal'].shape==(256,16); add('generic_neuromotor',branch,'EMG',path,x['signal'].shape,j['recording'],'SHA-256 matches previous local training audit','Only EMG and timestamps read; target semantics, units and session identity need independent validation')
+ elif ds.startswith('emg1_'):
+  branch='3ch-ego/extracted' if '3ch-' in ds else '8ch-mocap/full'; x=a.read_emg1(path,branch,j['recording'],j['recording'],start=13,count=256);assert x['signal'].shape==(256,3 if branch.startswith('3ch') else 8);add('emg1',branch,'EMG',path,x['signal'].shape,j['recording'],'SHA-256 matches previous local training audit','Only one EMG side/stream checked; mocap, camera, IMU, PPG and exact clock synchrony not established')
+ elif ds=='putemg_gestures':
+  x=a.read_putemg(path,j['recording'],j['recording'],'03',start=10,count=256);assert x['signal'].shape==(256,24);add('putemg','emg_gestures/data-hdf5','EMG',path,x['signal'].shape,j['recording'],'SHA-256 matches prior local audit','No gesture target or units interpreted')
+for ds,member,n in [('ninapro_db2','S1_E1_A1.mat',12),('ninapro_db5','s1/S1_E1_A1.mat',16)]:
+ p=S/(ds+'.zip');doc=json.loads((S/(ds+'.source.json')).read_text());assert hashlib.md5(p.read_bytes()).hexdigest()==doc['manifest']['md5'];x=a.read_ninapro_archive(p,ds,member,member,member,'1',start=12,count=256);assert x['signal'].shape==(256,n);add(ds,'dataset','EMG',p,x['signal'].shape,member,'Archive MD5 matches pinned deposit manifest; ZIP member CRC checked by decompression','MAT selected variable materialized under size cap; labels, physical units and synchronization not interpreted')
+p=S/'grabmyo_trial';assert a.sha256(p.with_suffix('.dat'))=='a2434af89329486a4fe397cb05415e06600a524159ae6a08eb84ade2dd83ff46';assert a.sha256(p.with_suffix('.hea.original'))=='51c1c8db7e78435236e1c5e249860a9d17c66d7ffb8a2a8282926948771eee6b';x=a.read_wfdb(p,'grabmyo','Session1/session1_participant1/session1_participant1_gesture10_trial1','same trial','participant1','1',count=256);assert x['signal'].shape==(256,32);assert x['metadata']['sampling_rate_hz']==2048;add('grabmyo','dataset','EMG',p.with_suffix('.dat'),x['signal'].shape,'Session1/session1_participant1/session1_participant1_gesture10_trial1','DAT and original header SHA-256 match published sums; local header paths adjusted','One training trial; MVC, session independence, units and labels require further checks')
+with (P/'Additional_Real_Data_Reader_Verification.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=out[0]);w.writeheader();w.writerows(out)
+print('verified additional sample modalities:',len(out))

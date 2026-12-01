@@ -1,0 +1,226 @@
+{
+  "utc": "2026-12-01T00:06:05.611043+00:00",
+  "task": "Task_07_Matched_Modality_Utility_Ablations",
+  "status": "PASS",
+  "python_interpreter": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+  "torch_version": "2.15.0",
+  "mps_available": true,
+  "ablation_rows": 135,
+  "datasets": [
+    "EMG-1 8ch-mocap",
+    "ForceBand",
+    "NinaPro DB2",
+    "NinaPro DB5",
+    "putEMG"
+  ],
+  "stress_conditions": [
+    "aux_dropout_nan_fallback",
+    "aux_dropout_zero",
+    "aux_noise_3sigma",
+    "clean",
+    "emg_corrupt_task06_repaired",
+    "emg_corrupt_unmitigated",
+    "emg_dropout_zero"
+  ],
+  "tests": {
+    "existing_total": 164,
+    "new_task07_tests": 4,
+    "grand_total_tests": 168,
+    "total_suites": 12,
+    "all_passed": true,
+    "suites": [
+      {
+        "suite": "output/task_05_methods",
+        "exit_code": 0,
+        "tests_run": 66,
+        "elapsed_seconds": 0.363,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 66 tests in 0.363s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05b2",
+        "exit_code": 0,
+        "tests_run": 12,
+        "elapsed_seconds": 0.041,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 12 tests in 0.041s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05c",
+        "exit_code": 0,
+        "tests_run": 14,
+        "elapsed_seconds": 2.153,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 14 tests in 2.153s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05d",
+        "exit_code": 0,
+        "tests_run": 15,
+        "elapsed_seconds": 0.844,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 15 tests in 0.844s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05e",
+        "exit_code": 0,
+        "tests_run": 10,
+        "elapsed_seconds": 1.022,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 10 tests in 1.022s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05f",
+        "exit_code": 0,
+        "tests_run": 11,
+        "elapsed_seconds": 0.497,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 11 tests in 0.497s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05g",
+        "exit_code": 0,
+        "tests_run": 9,
+        "elapsed_seconds": 1.274,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 9 tests in 1.274s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05h",
+        "exit_code": 0,
+        "tests_run": 8,
+        "elapsed_seconds": 1.01,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 8 tests in 1.010s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05i",
+        "exit_code": 0,
+        "tests_run": 7,
+        "elapsed_seconds": 1.114,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 7 tests in 1.114s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_05_closure",
+        "exit_code": 0,
+        "tests_run": 6,
+        "elapsed_seconds": 0.919,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 6 tests in 0.919s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_06_artifacts",
+        "exit_code": 0,
+        "tests_run": 6,
+        "elapsed_seconds": 1.484,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 6 tests in 1.484s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "suite": "output/task_07_modality_ablations",
+        "exit_code": 0,
+        "tests_run": 4,
+        "elapsed_seconds": 0.466,
+        "passed": true,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 4 tests in 0.466s",
+          "",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "preservation": {
+    "task04_snapshot_matches": 637,
+    "task04_snapshot_mismatches": [],
+    "prior_training_sample_matches": 15,
+    "prior_training_sample_mismatches": [],
+    "reserve_manifest_sha256": "5997aa05a8a7629d71340f37c4d18f80ba36ad841dc260bba3541972feb62a96",
+    "reserve_manifest_sha256_matches": true,
+    "task05c_artifacts_checked": 12,
+    "task05c_artifacts_mismatches": [],
+    "task05d_artifacts_checked": 12,
+    "task05d_artifacts_mismatches": [],
+    "task05e_artifacts_checked": 9,
+    "task05e_artifacts_mismatches": [],
+    "task05f_artifacts_checked": 10,
+    "task05f_artifacts_mismatches": [],
+    "task05g_artifacts_checked": 9,
+    "task05g_artifacts_mismatches": [],
+    "task05h_artifacts_checked": 9,
+    "task05h_artifacts_mismatches": [],
+    "task05i_artifacts_checked": 9,
+    "task05i_artifacts_mismatches": [],
+    "task05_closure_artifacts_checked": 11,
+    "task05_closure_artifacts_mismatches": [],
+    "task06_artifacts_checked": 15,
+    "task06_artifacts_mismatches": []
+  },
+  "artifact_sha256": {
+    "__init__.py": "66ad674a326026afa1e663b53f5ac0e24f230b3f6db355a89e1fbee2b4330af7",
+    "modality_ablation_runner.py": "db460856271a40da2935a30429b9b0e1d47ac164a42df07ad2da0559157a0399",
+    "test_task_07.py": "13801b8298ff0ac5c2e189ab5086cd5ce5c84ba93214eae9149569acdd9da05b",
+    "verify_completion.py": "0b380b61bbfd47d77e362f933245dd54ae7e3763fc48b083b2f1a2804515072c",
+    "Task_07_Modality_Ablations.csv": "2a86b326bfbcdfedfd9c57f961d39cab0823d7976465788fc5291fb0b1fe22b5",
+    "Task_07_Modality_Summary.md": "01010cc2771c1646c8ccfc986edff98b22d5cb5286ddeb72ddc2b36282b01600",
+    "Task_07_Handoff.md": "0b5b04936a16d1557878f7a504c67c8e418fd2b97fe226626aa48e92c2ccae96"
+  },
+  "errors": []
+}

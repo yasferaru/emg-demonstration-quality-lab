@@ -1,0 +1,167 @@
+{
+  "utc": "2026-11-30T14:11:41.127884+00:00",
+  "results": [
+    {
+      "name": "unit tests",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_availability_is_not_clean_signal_ground_truth (test_05b_closure.ForcebandMetadataTests.test_availability_is_not_clean_signal_ground_truth) ... ok\ntest_all_public_source_adapters_have_uniform_contract (test_05b_closure.MetadataContractTests.test_all_public_source_adapters_have_uniform_contract) ... ok\ntest_uniform_fields_are_explicit_without_inventing_values (test_05b_closure.MetadataContractTests.test_uniform_fields_are_explicit_without_inventing_values) ... ok\ntest_source_flags_preserved_as_estimates_and_identity_checked (test_05b_closure.SourceQualityTests.test_source_flags_preserved_as_estimates_and_identity_checked) ... ok\ntest_three_channel_quality_windows_are_bounded (test_05b_closure.SourceQualityTests.test_three_channel_quality_windows_are_bounded) ... ok\ntest_bounds (test_adapters.AdapterTests.test_bounds) ... ok\ntest_endpoint_does_not_verify_saturation (test_adapters.AdapterTests.test_endpoint_does_not_verify_saturation) ... ok\ntest_hdf5 (test_adapters.AdapterTests.test_hdf5) ... ok\ntest_mat (test_adapters.AdapterTests.test_mat) ... ok\ntest_npy_bounded (test_adapters.AdapterTests.test_npy_bounded) ... ok\ntest_npz_rejected (test_adapters.AdapterTests.test_npz_rejected) ... ok\ntest_separate_indicators (test_adapters.AdapterTests.test_separate_indicators) ... ok\ntest_emg1_stored_mask (test_adapters.DatasetSpecificTests.test_emg1_stored_mask) ... ok\ntest_neuromotor_wrist_masks_and_target (test_adapters.DatasetSpecificTests.test_neuromotor_wrist_masks_and_target) ... ok\ntest_unknown_neuromotor_branch (test_adapters.DatasetSpecificTests.test_unknown_neuromotor_branch) ... ok\ntest_source_ik_mask_and_identity (test_adapters.Emg2PoseMaskTests.test_source_ik_mask_and_identity) ... ok\ntest_aux_clock_and_mask (test_modality_adapters.Emg1EgoAuxTests.test_aux_clock_and_mask) ... ok\ntest_invalid_clock_stream_rejected (test_modality_adapters.Emg1EstimateTests.test_invalid_clock_stream_rejected) ... ok\ntest_vendor_is_unverified_and_clock_not_aligned (test_modality_adapters.Emg1EstimateTests.test_vendor_is_unverified_and_clock_not_aligned) ... ok\ntest_depth_rejects_wrong_schema (test_modality_adapters.Emg1IndexedChunkTests.test_depth_rejects_wrong_schema) ... ok\ntest_guards_before_reading_chunk (test_modality_adapters.Emg1IndexedChunkTests.test_guards_before_reading_chunk) ... ok\ntest_topic_and_size_guard (test_modality_adapters.Emg1Mcap8Tests.test_topic_and_size_guard) ... ok\ntest_marker_missing_and_finite_masks (test_modality_adapters.Emg1MocapTests.test_marker_missing_and_finite_masks) ... ok\ntest_reject_unknown_proximity_finger (test_modality_adapters.Emg1MocapTests.test_reject_unknown_proximity_finger) ... ok\ntest_host_clock_semantics_and_wrong_schema (test_modality_adapters.Emg1RosPayloadTests.test_host_clock_semantics_and_wrong_schema) ... ok\ntest_bilateral_and_separate_event_semantics (test_modality_adapters.Emg2QwertyTests.test_bilateral_and_separate_event_semantics) ... ok\ntest_trial_schema_and_recording_identity (test_modality_adapters.ForcebandTrialTests.test_trial_schema_and_recording_identity) ... ok\ntest_recording_identity_and_count (test_modality_adapters.ForcebandVideoTests.test_recording_identity_and_count) ... ok\ntest_identity_validation_precedes_wfdb_read (test_modality_adapters.GrabmyoIdentityTests.test_identity_validation_precedes_wfdb_read) ... ok\ntest_reject_invalid_path_and_header (test_modality_adapters.HyserIdentityTests.test_reject_invalid_path_and_header) ... ok\ntest_one_based_mapping_and_bounds (test_modality_adapters.HyserLabelTests.test_one_based_mapping_and_bounds) ... ok\ntest_bounds_topic_and_message_metadata (test_modality_adapters.McapPrefixTests.test_bounds_topic_and_message_metadata) ... ok\ntest_forceband_modalities_and_masks (test_modality_adapters.ModalityTests.test_forceband_modalities_and_masks) ... ok\ntest_neuromotor_rejects_non_modality (test_modality_adapters.ModalityTests.test_neuromotor_rejects_non_modality) ... ok\ntest_supplement_predictions_not_truth (test_modality_adapters.ModalityTests.test_supplement_predictions_not_truth) ... ok\ntest_clock_and_values_preserved (test_modality_adapters.MudraTests.test_clock_and_values_preserved) ... ok\ntest_hash_and_source_task_checked_before_unpickling (test_modality_adapters.NeuromotorEventsTests.test_hash_and_source_task_checked_before_unpickling) ... ok\ntest_db8_contralateral_and_role_guard (test_modality_adapters.NinaproDocumentedTests.test_db8_contralateral_and_role_guard) ... ok\ntest_filename_and_internal_exercise_remain_distinct (test_modality_adapters.NinaproExerciseIdentityTests.test_filename_and_internal_exercise_remain_distinct) ... ok\ntest_forcecal_and_missing_variable (test_modality_adapters.NinaproForceTests.test_forcecal_and_missing_variable) ... ok\ntest_fields_selected_by_names_not_mixed_emg (test_modality_adapters.PutemgForceTests.test_fields_selected_by_names_not_mixed_emg) ... ok\ntest_requires_source_identity_fields (test_modality_adapters.PutemgIdentityTests.test_requires_source_identity_fields) ... ok\ntest_label_provenance_and_invalid_code (test_modality_adapters.PutemgLabelTests.test_label_provenance_and_invalid_code) ... ok\ntest_depth_member_and_caps (test_modality_adapters.PutemgVisualTests.test_depth_member_and_caps) ... ok\ntest_video_frame_limit (test_modality_adapters.PutemgVisualTests.test_video_frame_limit) ... ok\ntest_channel_alignment_and_missing_values (test_modality_adapters.ReachModalTests.test_channel_alignment_and_missing_values) ... ok\ntest_take_identity_checked (test_modality_adapters.StereoEstimateTests.test_take_identity_checked) ... ok\ntest_repetition_object_and_recording_metadata (test_ninapro_followup.TestDB6.test_repetition_object_and_recording_metadata) ... ok\ntest_glove_semantics_and_identity (test_ninapro_followup.TestDB7.test_glove_semantics_and_identity) ... ok\ntest_acquisition_three_is_reserved (test_ninapro_followup.TestDB8.test_acquisition_three_is_reserved) ... ok\ntest_documented_timing_labels (test_ninapro_followup.TestDB8.test_documented_timing_labels) ... ok\ntest_endpoint_is_not_saturation (test_signal_methods.SignalTests.test_endpoint_is_not_saturation) ... ok\ntest_features (test_signal_methods.SignalTests.test_features) ... ok\ntest_flat_and_duplicate (test_signal_methods.SignalTests.test_flat_and_duplicate) ... ok\ntest_independent_saturation_evidence (test_signal_methods.SignalTests.test_independent_saturation_evidence) ... ok\ntest_nyquist (test_signal_methods.SignalTests.test_nyquist) ... ok\ntest_wfdb_conversion (test_signal_methods.SignalTests.test_wfdb_conversion) ... ok\ntest_dataset_namespace (test_split_eligibility.SplitTests.test_dataset_namespace) ... ok\ntest_derivative (test_split_eligibility.SplitTests.test_derivative) ... ok\ntest_disjoint (test_split_eligibility.SplitTests.test_disjoint) ... ok\ntest_eligibility_cross_product (test_split_eligibility.SplitTests.test_eligibility_cross_product) ... ok\ntest_missing_fails_closed (test_split_eligibility.SplitTests.test_missing_fails_closed) ... ok\ntest_parent (test_split_eligibility.SplitTests.test_parent) ... ok\ntest_participant (test_split_eligibility.SplitTests.test_participant) ... ok\ntest_reserve_forbids_tuning (test_split_eligibility.SplitTests.test_reserve_forbids_tuning) ... ok\ntest_session (test_split_eligibility.SplitTests.test_session) ... ok\n\n----------------------------------------------------------------------\nRan 66 tests in 0.462s\n\nOK\n"
+    },
+    {
+      "name": "verify_outputs.py",
+      "exit_code": 0,
+      "stdout": "historical prefix verified; five remaining exceptions excluded; encoding and reserve assertions passed\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_05b1_prefix.py",
+      "exit_code": 0,
+      "stdout": "Training supplement and one encoded MCAP video message verified; no alignment assertion\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_forceband_trials.py",
+      "exit_code": 0,
+      "stdout": "ForceBand training trial and aligned fields checked; force calibration remains approximate.\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_forceband_video.py",
+      "exit_code": 0,
+      "stdout": "ForceBand training RGB frame and source capture timestamp verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg2pose_mask.py",
+      "exit_code": 0,
+      "stdout": "train: 2022-04-12-1649750400-19a77-cv-emg-pose-demonstration@2 IK nonfailure count: 156 finite target cells: 5120 time: 1649750906.2334964\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_neuromotor_events.py",
+      "exit_code": 0,
+      "stdout": "wrist stages 34 ['start', 'end', 'name']\ndiscrete_gestures stages 17 ['start', 'end', 'name']\ndiscrete_gestures prompts 1900 ['name', 'time']\nhandwriting stages 23 ['start', 'end', 'name', 'posture']\nhandwriting prompts 96 ['prompt', 'start', 'end']\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_reach_modalities.py",
+      "exit_code": 0,
+      "stdout": "cyberglove (256, 18) finite 4608 units {'DEG'}\nvicon (256, 31) finite 7936 units {'DEG'}\ntactileglove (256, 58) finite 14848 units {'N'}\ncometa (256, 10) verified\nsessantaquattro (256, 64) verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_putemg_visual.py",
+      "exit_code": 0,
+      "stdout": "Three training visual samples verified; depth units and synchronization remain unknown\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_putemg_labels.py",
+      "exit_code": 0,
+      "stdout": "0 usable 0 prompt [-1.]\n50000 usable 256 prompt [1.]\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_putemg_force.py",
+      "exit_code": 0,
+      "stdout": "11 force-named and 4 trajectory-named fields; units and physical meaning unknown\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_putemg_identity.py",
+      "exit_code": 0,
+      "stdout": "emg_force bias participant 03\nemg_gestures sequential participant 03\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_ninapro_exercises.py",
+      "exit_code": 0,
+      "stdout": "DB2 train selected variables and calibration metadata verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_ninapro_identity.py",
+      "exit_code": 0,
+      "stdout": "DB5 member/internal exercise discrepancies and DB2 E3 fields preserved\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_hyser_pr_label.py",
+      "exit_code": 0,
+      "stdout": "HySER subject01 session1 dynamic raw sample1 class: 1 label count: 202\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_hyser_preprocessed.py",
+      "exit_code": 0,
+      "stdout": "hyser_mvc_dataset (256, 256) valid 65536\nhyser_random_dataset (256, 256) valid 65536\nhyser_1dof_dataset (256, 256) valid 65536\nhyser_ndof_dataset (256, 256) valid 65536\nhyser_pr_dataset (256, 256) valid 65536\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_grabmyo_identity.py",
+      "exit_code": 0,
+      "stdout": "GRABMyo participant 1 session 1 trial 1, gesture 10, 28 used + 4 structural channels verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg1_mocap.py",
+      "exit_code": 0,
+      "stdout": "train observed markers, sensor validity and derived proximity verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg1_ego_aux.py",
+      "exit_code": 0,
+      "stdout": "bilateral bands and five auxiliary training streams verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg1_ego_estimates.py",
+      "exit_code": 0,
+      "stdout": "training clip estimated cap pose, retiming, and weak task segments checked\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg1_8ch_video.py",
+      "exit_code": 0,
+      "stdout": "8ch training video first frame decoded; frame-log row 3 source timestamp matches\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg1_stereo_est.py",
+      "exit_code": 0,
+      "stdout": "automatic training stereo estimates; valid rows 256\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg1_ego_raw_chunks.py",
+      "exit_code": 0,
+      "stdout": "left_imu 6 clock fields preserved\nright_emg 3 clock fields preserved\nleft_emg 3 clock fields preserved\nleft_ppg 2 clock fields preserved\nright_imu 6 clock fields preserved\nright_ppg 2 clock fields preserved\nwrist_left_video wrist_left_optical_frame\nwrist_right_video wrist_right_optical_frame\nhead_right_video zed_head_right_camera_optical_frame\nhead_depth (1200, 1920)\nhead_left_info sensor_msgs/msg/CameraInfo\nhead_right_info sensor_msgs/msg/CameraInfo\nhead_depth_info sensor_msgs/msg/CameraInfo\ntf_static tf2_msgs/msg/TFMessage\nodom nav_msgs/msg/Odometry\ntf tf2_msgs/msg/TFMessage\nhead_imu sensor_msgs/msg/Imu\nwrist_right_info sensor_msgs/msg/CameraInfo\nwrist_right_camera_imu sensor_msgs/msg/Imu\nwrist_left_info sensor_msgs/msg/CameraInfo\nwrist_left_camera_imu sensor_msgs/msg/Imu\nright_host_clock source clock estimates\nleft_host_clock source clock estimates\nhead_left_video zed_head_left_camera_optical_frame\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_emg2qwerty.py",
+      "exit_code": 0,
+      "stdout": "keystrokes source total 4380\nprompts source total 157\nbilateral EMG and distinct train event types checked\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_readers.py (redirect historical output)",
+      "exit_code": 0,
+      "stdout": "Verified real bounded sample readers: 5\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_more_readers.py (redirect historical output)",
+      "exit_code": 0,
+      "stdout": "verified additional sample modalities: 18\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_05b1.py (redirect historical output)",
+      "exit_code": 0,
+      "stdout": "Additional modality checks: 18\n",
+      "stderr": ""
+    }
+  ]
+}

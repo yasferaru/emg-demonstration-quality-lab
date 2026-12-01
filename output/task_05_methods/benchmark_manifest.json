@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "769cd8967e63bd8721cffc2a74869a8005689694ddb597dda4f316cb7b6fb467",
+  "verified_derived_count": 100,
+  "n_train": 7920,
+  "n_validation": 1980,
+  "seed": 42,
+  "exposure": "development only, validation previously inspected; no confirmation records read",
+  "parameter_selection": "fixed exploratory only; no fresh tuning or evaluation",
+  "force_history": false,
+  "task_label_input": false,
+  "temporal_context": "250 ms",
+  "horizon": "same window",
+  "preprocessing_causality": "release filter phase unknown",
+  "calibration": "unknown",
+  "checkpoint": "none",
+  "code_sha256": "1d3bc7f91734ac6904ff0cc3c9c1c77f2054de3cd1648cf71f1f1e734114f903"
+}

@@ -1,0 +1,51 @@
+recording_id,dataset_id,window_idx,start_idx,end_idx,start_sec,end_sec,quality_score,anomaly_prob,dominant_failure_mode,affected_channels,n_affected_channels,triage_action,annotation_source,score_D1,score_D7_MU,score_L3_Aux,score_L4_MAE,score_L6_Flow,score_OOD_05C,gt_artifact_type,gt_severity_tier
+forceband_train_block3_controlled,ForceBand,0,0,250,0.0,0.25,0.000611,0.999389,motion_drift_burst,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,3.974126,0.074194,0.657123,0.053714,0.489505,15.0,electrode_detachment,mild
+forceband_train_block3_controlled,ForceBand,1,250,500,0.25,0.5,1.1e-05,0.999989,powerline_hum,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,11.636544,2.833571,0.633353,7.42569,1.839448,15.0,powerline_hum,mild
+forceband_train_block3_controlled,ForceBand,2,500,750,0.5,0.75,0.727678,0.272322,none,,0,ACCEPT,controlled_synthetic_gt,1.274664,0.493648,0.614224,0.0,0.787864,2.932315,clean,none
+forceband_train_block3_controlled,ForceBand,3,750,1000,0.75,1.0,5.1e-05,0.999949,none,,0,QUARANTINE_REJECT,controlled_synthetic_gt,1.504444,3.004083,0.555787,15.0,0.0,15.0,motion_drift_burst,mild
+forceband_train_block3_controlled,ForceBand,4,1000,1250,1.0,1.25,0.841778,0.158222,motion_drift_burst,0;1;2;3;4;5;6;7,8,ACCEPT,controlled_synthetic_gt,3.14026,1.007963,0.567284,0.148477,2.191255,0.555778,rail_clipping,mild
+forceband_train_block3_controlled,ForceBand,5,1250,1500,1.25,1.5,0.000152,0.999848,desync_freeze_dropout,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,11.996014,0.322245,16.528188,0.0,1.117046,15.0,desync_freeze_dropout,mild
+forceband_train_block3_controlled,ForceBand,6,1500,1750,1.5,1.75,0.871779,0.128221,none,,0,ACCEPT,controlled_synthetic_gt,1.623656,0.385615,0.56827,0.0,2.333244,1.302638,clean,none
+forceband_train_block3_controlled,ForceBand,7,1750,2000,1.75,2.0,0.791005,0.208995,none,,0,ACCEPT,controlled_synthetic_gt,0.726133,0.345133,0.56674,0.0,1.200119,2.520966,clean,none
+forceband_train_block3_controlled,ForceBand,8,2000,2250,2.0,2.25,0.000963,0.999037,none,,0,QUARANTINE_REJECT,controlled_synthetic_gt,1.654364,0.700854,0.554601,0.0,0.185437,15.0,electrode_detachment,moderate
+forceband_train_block3_controlled,ForceBand,9,2250,2500,2.25,2.5,1.1e-05,0.999989,powerline_hum,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,11.635312,6.577482,0.462449,15.0,0.0,15.0,powerline_hum,moderate
+forceband_train_block3_controlled,ForceBand,10,2500,2750,2.5,2.75,3.6e-05,0.999964,electrode_detachment,0;4,2,QUARANTINE_REJECT,controlled_synthetic_gt,2.117969,6.923061,0.462184,15.0,0.249611,15.0,motion_drift_burst,moderate
+forceband_train_block3_controlled,ForceBand,11,2750,3000,2.75,3.0,0.822054,0.177946,none,,0,ACCEPT,controlled_synthetic_gt,0.053118,0.448884,0.463562,0.242066,0.0,1.407169,clean,none
+forceband_train_block3_controlled,ForceBand,12,3000,3250,3.0,3.25,0.909294,0.090706,none,,0,ACCEPT,controlled_synthetic_gt,1.032589,0.216018,0.49028,0.087875,0.515393,0.73198,clean,none
+forceband_train_block3_controlled,ForceBand,13,3250,3500,3.25,3.5,0.856089,0.143911,none,,0,ACCEPT,controlled_synthetic_gt,0.100202,0.221496,0.502011,0.084639,1.732652,1.561351,clean,none
+forceband_train_block3_controlled,ForceBand,14,3500,3750,3.5,3.75,0.704019,0.295981,none,,0,ACCEPT,controlled_synthetic_gt,1.247527,0.366689,0.522132,0.194441,1.225058,2.213848,rail_clipping,moderate
+forceband_train_block3_controlled,ForceBand,15,3750,4000,3.75,4.0,0.914766,0.085234,none,,0,ACCEPT,controlled_synthetic_gt,0.620612,0.741296,0.488257,0.084471,0.238927,0.659865,clean,none
+forceband_train_block3_controlled,ForceBand,16,4000,4250,4.0,4.25,0.15172,0.84828,motion_drift_burst,0;1;2;3;4;5;6;7,8,REPAIR_INTERVENE,controlled_synthetic_gt,11.400144,0.98831,0.452867,0.103756,0.0,4.523921,clean,none
+forceband_train_block3_controlled,ForceBand,17,4250,4500,4.25,4.5,8e-06,0.999992,desync_freeze_dropout,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,12.020217,2.567593,16.528188,7.555646,0.0,15.0,desync_freeze_dropout,moderate
+forceband_train_block3_controlled,ForceBand,18,4500,4750,4.5,4.75,4.9e-05,0.999951,rail_clipping,,0,QUARANTINE_REJECT,controlled_synthetic_gt,3.027017,1.804666,0.499896,3.612172,0.049143,15.0,electrode_detachment,severe
+forceband_train_block3_controlled,ForceBand,19,4750,5000,4.75,5.0,0.54959,0.45041,none,,0,ACCEPT,controlled_synthetic_gt,0.838946,1.762774,0.630065,0.881547,0.199117,0.0,clean,none
+forceband_train_block3_controlled,ForceBand,20,5000,5250,5.0,5.25,1e-05,0.99999,powerline_hum,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,11.636321,7.009198,0.729365,15.0,0.0,15.0,powerline_hum,severe
+forceband_train_block3_controlled,ForceBand,21,5250,5500,5.25,5.5,0.939789,0.060211,none,,0,ACCEPT,controlled_synthetic_gt,0.979931,0.460633,0.778388,0.0,0.178021,0.361129,clean,none
+forceband_train_block3_controlled,ForceBand,22,5500,5750,5.5,5.75,0.726107,0.273893,none,,0,ACCEPT,controlled_synthetic_gt,0.614656,0.370073,0.846449,0.104876,0.0,2.619959,clean,none
+forceband_train_block3_controlled,ForceBand,23,5750,6000,5.75,6.0,3.2e-05,0.999968,electrode_detachment,0;1;2;4;6;7,6,QUARANTINE_REJECT,controlled_synthetic_gt,2.171376,6.696667,0.890209,15.0,0.0,15.0,motion_drift_burst,severe
+forceband_train_block3_controlled,ForceBand,24,6000,6250,6.0,6.25,0.11087,0.88913,none,,0,REPAIR_INTERVENE,controlled_synthetic_gt,0.594767,1.406524,0.907293,1.053405,0.166599,3.433294,clean,none
+forceband_train_block3_controlled,ForceBand,25,6250,6500,6.25,6.5,0.541915,0.458085,none,,0,ACCEPT,controlled_synthetic_gt,0.711202,1.178227,0.727701,1.147408,0.0,0.176551,rail_clipping,severe
+forceband_train_block3_controlled,ForceBand,26,6500,6750,6.5,6.75,0.864438,0.135562,none,,0,ACCEPT,controlled_synthetic_gt,1.369506,1.897428,0.284119,0.168231,0.0,0.775687,clean,none
+forceband_train_block3_controlled,ForceBand,27,6750,7000,6.75,7.0,7.1e-05,0.999929,desync_freeze_dropout,0;1;2;3;4;5;6;7,8,QUARANTINE_REJECT,controlled_synthetic_gt,12.523429,5.407203,16.528188,0.07327,0.0,15.0,desync_freeze_dropout,severe
+forceband_train_block3_controlled,ForceBand,28,7000,7250,7.0,7.25,0.00085,0.99915,none,,0,QUARANTINE_REJECT,controlled_synthetic_gt,0.960271,0.600914,0.279001,0.105467,0.0,15.0,electrode_detachment,mild
+forceband_train_block3_controlled,ForceBand,29,7250,7500,7.25,7.5,0.929611,0.070389,none,,0,ACCEPT,controlled_synthetic_gt,0.28028,1.299782,0.290383,0.174196,0.0,0.0,clean,none
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,0,0,1024,0.0,0.480001,0.978088,0.021912,none,,0,ACCEPT,natural_unverified_candidate,0.741299,0.267247,,0.547691,,1.049095,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,1,1024,2048,0.480001,0.960002,0.934622,0.065378,none,,0,ACCEPT,natural_unverified_candidate,1.471595,0.620062,,1.606858,,0.984649,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,2,2048,3072,0.960002,1.440002,0.942789,0.057211,none,,0,ACCEPT,natural_unverified_candidate,0.487872,1.513304,,0.0,,4.289848,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,3,3072,4096,1.440002,1.920003,0.807824,0.192176,motion_drift_burst,0;1;2,3,ACCEPT,natural_unverified_candidate,5.567356,1.784575,,0.0,,5.3692,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,4,4096,5120,1.920003,2.400004,0.91659,0.08341,motion_drift_burst,2,1,ACCEPT,natural_unverified_candidate,2.851945,0.619403,,0.0,,4.517019,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,5,5120,6144,2.400004,2.880005,0.932074,0.067926,powerline_hum,0;1;2,3,ACCEPT,natural_unverified_candidate,2.243188,0.325812,,0.0,,4.318734,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,6,6144,7168,2.880005,3.360005,0.931588,0.068412,electrode_detachment,2,1,ACCEPT,natural_unverified_candidate,2.566943,0.39054,,0.0,,4.195347,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,7,7168,8192,3.360005,3.840006,0.858921,0.141079,motion_drift_burst,2,1,ACCEPT,natural_unverified_candidate,2.900089,1.014441,,0.0,,5.744611,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,8,8192,9216,3.840006,4.320007,0.623242,0.376758,rail_clipping,,0,ACCEPT,natural_unverified_candidate,5.526059,1.614643,,0.0,,7.547042,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,9,9216,10240,4.320007,4.800008,0.097502,0.902498,rail_clipping,,0,REPAIR_INTERVENE,natural_unverified_candidate,12.127479,2.342546,,0.0,,11.025193,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,10,10240,11264,4.800008,5.280008,0.251631,0.748369,motion_drift_burst,2,1,REPAIR_INTERVENE,natural_unverified_candidate,11.500209,3.662023,,0.0,,8.363555,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,11,11264,12288,5.280008,5.760009,0.970913,0.029087,electrode_detachment,,0,ACCEPT,natural_unverified_candidate,1.955234,0.087867,,0.216734,,1.999258,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,12,12288,13312,5.760009,6.24001,0.952999,0.047001,rail_clipping,,0,ACCEPT,natural_unverified_candidate,3.867008,1.276309,,0.0,,2.572058,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,13,13312,14336,6.24001,6.720011,0.48788,0.51212,rail_clipping,,0,REPAIR_INTERVENE,natural_unverified_candidate,7.737377,2.036078,,0.0,,7.845235,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,14,14336,15360,6.720011,7.200011,0.953415,0.046585,motion_drift_burst,0;1;2,3,ACCEPT,natural_unverified_candidate,2.464786,1.128158,,0.0,,3.128246,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,15,15360,16384,7.200011,7.680012,0.981324,0.018676,motion_drift_burst,0;1;2,3,ACCEPT,natural_unverified_candidate,2.868244,0.913444,,0.0,,0.881138,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,16,16384,17408,7.680012,8.160013,0.984701,0.015299,none,,0,ACCEPT,natural_unverified_candidate,1.65056,1.25187,,0.0,,0.80719,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,17,17408,18432,8.160013,8.640014,0.945699,0.054301,motion_drift_burst,0;1;2,3,ACCEPT,natural_unverified_candidate,5.98561,0.942662,,0.0,,2.181591,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,18,18432,19456,8.640014,9.120014,0.935004,0.064996,rail_clipping,,0,ACCEPT,natural_unverified_candidate,4.026271,1.459797,,0.0,,3.246121,,
+emg1_3ch_ego_left_unmodified,EMG-1 3ch-ego,19,19456,20480,9.120014,9.600015,0.928162,0.071838,none,,0,ACCEPT,natural_unverified_candidate,0.0,1.955981,,0.0,,4.923193,,

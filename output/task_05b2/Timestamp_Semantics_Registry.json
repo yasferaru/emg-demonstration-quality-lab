@@ -1,0 +1,45 @@
+{
+  "purpose": "Clock semantics and limits for bounded training diagnostics; no cross-device synchronization is independently verified.",
+  "datasets": {
+    "emg1_3ch_ego": {
+      "source_documentation": "https://github.com/encord-team/EMG-1/blob/d9766329474515d5a624460c4e69d76f152ab426/docs/3ch-ego-v1.0.1/CLOCKS.md",
+      "source_schema": "https://github.com/encord-team/EMG-1/blob/d9766329474515d5a624460c4e69d76f152ab426/docs/3ch-ego-v1.0.1/SCHEMA.md",
+      "official_loader": "https://pub-b29550bc5a1c44e08e91624ebf1cb243.r2.dev/v1.0.1/loader/emg1_ego/__init__.py",
+      "loader_sha256": "d9317ef5be2c4179a6eedbfbebd1388a25fd4ba8c27a6f99069be5654609a3ea",
+      "nominal_emg_sampling_hz": 2133.3333333333,
+      "host_clock": "t_host_ns: recorder host time in int64 ns according to documentation. Selected HDF5 stream attribute says estimated device-to-host, not MCAP message time; construction and wording conflict are unresolved. Do not call these exact MCAP message timestamps.",
+      "device_clock": "t_dev: int64 device ticks, nominal microseconds; original device tick, not absolute time; physical tick calibration unknown.",
+      "precision": "Nanosecond integer representation, not demonstrated nanosecond hardware precision. Selected host step differences share 256 ns multiples in inspected windows; neither this grid nor minimum step establishes clock accuracy.",
+      "packet_semantics": "i is within-packet sample index; pkg_seq is packet sequence; pkg_t_host_ns and pkg_t_dev are packet fields repeated across sample rows. How original per-row host values were constructed and transport buffering latency remain unconfirmed.",
+      "conversion_and_synchronization": "Separate t_ns_est is release-derived host-aligned fitted time. The official loader uses estimated/QC clocks, selects windows and interpolates IMU with a gap mask. These are separately derived representations, not independently measured physical synchronization. Raw camera MCAP log_time and header stamps differ; header stamps can slip; exposure time unknown.",
+      "cross_stream_reference": "Host and estimated host clocks allow descriptive timestamp comparisons only, without independent exposure or synchronization ground truth."
+    },
+    "generic_neuromotor": {
+      "source_documentation": "https://github.com/facebookresearch/generic-neuromotor-interface/blob/4fdef8fa6b9f95528ff600c4c55943ae481fa2a4/README.md",
+      "official_training_loader": "https://github.com/facebookresearch/generic-neuromotor-interface/blob/4fdef8fa6b9f95528ff600c4c55943ae481fa2a4/generic_neuromotor_interface/data.py",
+      "official_exploration_loader": "https://github.com/facebookresearch/generic-neuromotor-interface/blob/4fdef8fa6b9f95528ff600c4c55943ae481fa2a4/generic_neuromotor_interface/explore_data/load.py",
+      "nominal_emg_sampling_hz": 2000,
+      "clock": "data/time stored float64 seconds; training loader calls window boundaries absolute Unix time. Acquisition clock source and synchronization mechanism not described in inspected sources.",
+      "timestamp_precision": "Float64 at the inspected Unix epoch has a spacing about 0.238 microseconds; original clock precision is unknown. This numeric spacing is much smaller than the repeated multi-row plateaus and alone does not establish their cause.",
+      "packet_semantics": "One stored time per row, but whether it represents per-sample capture or shared packet timestamp and details of buffering/batching are unknown. Official loader accepts non-decreasing timestamps (duplicates allowed) and uses searchsorted.",
+      "target_timing": "Wrist angles upsampled to 2 kHz per official README; original angle sampling rate, interpolation details, sensor latency and independent synchronization error unknown.",
+      "conversion": "Source timestamps are stored seconds; no new time conversion or interpolation performed in this investigation."
+    },
+    "forceband": {
+      "clock": "Stored segment-relative seconds; 1 kHz processed/evened time. Prior release evidence indicates processed and resampled streams. Source clocks and synchronization accuracy unknown."
+    },
+    "emg2pose": {
+      "clock": "Stored float64 Unix seconds per existing source reader; source acquisition precision and independent synchronization unknown."
+    },
+    "emg2qwerty": {
+      "clock": "Stored float64 Unix seconds per existing source reader; source acquisition precision and independent synchronization unknown."
+    },
+    "putemg": {
+      "clock": "HDF5 table index units and clock semantics unknown; effective Hz and cross-device comparison withheld."
+    },
+    "emg1_8ch_mocap": {
+      "clock": "EMG int64 t_ns attributed by existing source metadata to host performance clock; sampling nominal 2 kHz; independent cross-device synchronization unknown."
+    }
+  },
+  "methods": "Integer differences computed prior to unit scaling; float64 ULP describes representation only. No sorting, deduplication, interpolation, resampling or source mutation."
+}

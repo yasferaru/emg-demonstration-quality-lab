@@ -1,0 +1,358 @@
+[
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "emg",
+    "shape": [
+      256,
+      16
+    ],
+    "dtype": "float32",
+    "finite": 4096,
+    "all_zero_columns_in_window": [
+      8,
+      9
+    ],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 16,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "acc",
+    "shape": [
+      256,
+      48
+    ],
+    "dtype": "float32",
+    "finite": 12288,
+    "all_zero_columns_in_window": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 48,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "stimulus",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "restimulus",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [
+      0
+    ],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "object",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "reobject",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [
+      0
+    ],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "repetition",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "rerepetition",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  },
+  {
+    "dataset": "ninapro_db6",
+    "branch": "dataset",
+    "modality": "repetition_object",
+    "shape": [
+      256,
+      1
+    ],
+    "dtype": "int8",
+    "finite": 256,
+    "all_zero_columns_in_window": [],
+    "source_identifiers": {
+      "subj": [
+        [
+          1
+        ]
+      ],
+      "daytesting": [
+        [
+          1
+        ]
+      ],
+      "time": [
+        [
+          1
+        ]
+      ]
+    },
+    "sampling_rate_hz": 2000.0,
+    "units": "unknown source-native units",
+    "channel_metadata": {
+      "count": 1,
+      "order": "source stored order; anatomical mapping unknown",
+      "orientation": "samples by channels"
+    },
+    "source_quality_mask": "not provided",
+    "sha256_local": "711861f3f6196814ea58ea60653580fdd3a760efe2ad6f73ed2afc045d5f1ed3"
+  }
+]
