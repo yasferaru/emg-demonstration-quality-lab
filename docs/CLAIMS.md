@@ -22,7 +22,7 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 16.4 | RESULTS | `results/shift/Conditioning_Shift_Benchmark.csv` | protocol=hyser_train_lopo_01_08, method=zclip5_pca_var95_ridge_inner_cv, is_aggregate=True | `train_cond_after` |
 | 0.08207 | RESULTS | `results/shift/Conditioning_Shift_Benchmark.csv` | protocol=hyser_train_lopo_01_08, method=standard_ridge_alpha10, is_aggregate=True | `mae_primary` |
 | 0.04568 | RESULTS | `results/shift/Conditioning_Shift_Benchmark.csv` | protocol=hyser_train_lopo_01_08, method=zclip5_pca_var95_ridge_inner_cv, is_aggregate=True | `mae_primary` |
-| 0.03549 | README, RESULTS | `results/shift/Conditioning_Shift_Benchmark.csv` | protocol=hyser_dev_01_08_to_17_18, method=zclip5_pca_var95_ridge_inner_cv, is_aggregate=True | `mae_primary` |
+| 0.03549 | RESULTS | `results/shift/Conditioning_Shift_Benchmark.csv` | protocol=hyser_dev_01_08_to_17_18, method=zclip5_pca_var95_ridge_inner_cv, is_aggregate=True | `mae_primary` |
 | 0.751 | RESULTS | `results/shift/HySER_Shift_Error_Correlation.csv` | distance_metric=mahalanobis_reg, protocol=train_only_lopo_01_08, fold_or_group=pooled_8_folds, model=ridge_alpha10_instructed | `pearson_r` |
 | 8.44× | RESULTS | `results/shift/HySER_Shift_Error_Correlation.csv` | distance_metric=mahalanobis_reg, protocol=train_only_lopo_01_08, fold_or_group=pooled_8_folds, model=ridge_alpha10_instructed | `tail_error_explosion_ratio` |
 | 10.41× | RESULTS | `results/shift/HySER_Shift_Error_Correlation.csv` | distance_metric=knn_dist_ratio, protocol=train_only_lopo_01_08, fold_or_group=pooled_8_folds, model=ridge_alpha10_instructed | `tail_error_explosion_ratio` |
@@ -46,10 +46,10 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 0.23889 | RESULTS | `results/methods/Unified_Benchmark_Master.csv` | protocol=generic_neuromotor_wrist_2user_cv, model_name=05C_robust_clip_5iqr_ridge_alpha1000 | `mae` |
 | 0.25145 | RESULTS | `results/methods/Unified_Benchmark_Master.csv` | protocol=generic_neuromotor_wrist_2user_cv, model_name=L5_ZeroShot_Full10 | `mae` |
 | 0.07510 | RESULTS | `results/methods/Unified_Benchmark_Master.csv` | protocol=generic_neuromotor_wrist_2user_cv, model_name=L5_Personalize_K5 | `mae` |
-| 26.3% | README, RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs naive, Dev | `100 × (baseline − x) / baseline` |
+| 26.3% | RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs naive, Dev | `100 × (baseline − x) / baseline` |
 | 41.3% | RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs naive, LOPO | `100 × (baseline − x) / baseline` |
 | 59.9% | RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs naive, ForceBand | `100 × (baseline − x) / baseline` |
-| 27.3% | README, RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs conditioned Ridge, Dev | `100 × (baseline − x) / baseline` |
+| 27.3% | RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs conditioned Ridge, Dev | `100 × (baseline − x) / baseline` |
 | 24.6% | RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L6 vs conditioned Ridge, LOPO | `100 × (baseline − x) / baseline` |
 | 68.1% | RESULTS | `results/methods/Unified_Benchmark_Master.csv / results/shift/Conditioning_Shift_Benchmark.csv` | L5 K=5 vs naive, Neuromotor | `100 × (baseline − x) / baseline` |
 | 0.935 | README, RESULTS | `results/methods/emg2pose_per_dof_metrics.csv` | fold=AGGREGATE_MEAN_4_BLOCKS, model_name=training_median__D1_D2_D3_D4_raw_2000hz | `r2_pooled` |
@@ -59,16 +59,16 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 21 | README, RESULTS | `results/methods/emg2pose_per_dof_metrics.csv` | aggregate rows | `row count` |
 | 125 | RESULTS | `results/methods/emg2pose_per_dof_metrics.csv` | aggregate rows | `n_eval` |
 | 0.07510 | RESULTS | `results/methods/Unified_Benchmark_Master.csv` | protocol=generic_neuromotor_wrist_2user_cv, model_name=L5_Personalize_K5 | `mae` |
-| 0.964 | README, RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=ninapro_db5_12class_3rep_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
+| 0.964 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=ninapro_db5_12class_3rep_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
 | 706 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=ninapro_db5_12class_3rep_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_windows` |
 | 353 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=ninapro_db5_12class_3rep_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_corrupted` |
-| 0.868 | README, RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=forceband_4block_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
+| 0.868 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=forceband_4block_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
 | 359 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=forceband_4block_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_windows` |
 | 179 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=forceband_4block_cv, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_corrupted` |
 | 0.824 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_lopo_01_08, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
 | 1980 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_lopo_01_08, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_windows` |
 | 992 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_lopo_01_08, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_corrupted` |
-| 0.715 | README, RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_dev_01_08_to_17_18, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
+| 0.715 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_dev_01_08_to_17_18, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
 | 990 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_dev_01_08_to_17_18, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_windows` |
 | 495 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=hyser_dev_01_08_to_17_18, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `n_corrupted` |
 | 1.000 | RESULTS | `results/quality/Controlled_Artifact_Detection_Benchmark.csv` | protocol=emg1_8ch_imu_multimodal_fault, artifact_slice=all_5_combined, severity_tier=all_severities, detector=Ensemble_QualityScorer | `auroc` |
@@ -83,10 +83,10 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 5.5% | RESULTS | `results/quality/Natural_Candidate_Anomaly_Audit.csv` | recording_id=ninapro_db5_reps5_6_unmodified | `candidate_flag_rate_any` |
 | 28.1% | RESULTS | `results/quality/Natural_Candidate_Anomaly_Audit.csv` | recording_id=forceband_block3_unmodified | `candidate_flag_rate_any` |
 | 77.6% | RESULTS | `results/quality/Natural_Candidate_Anomaly_Audit.csv` | recording_id=hyser_dev_17_18_unmodified | `candidate_flag_rate_any` |
-| 32.92 | README, RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=forceband_4block_cv, scorer=Ensemble_QualityScorer_Unrepaired (any coverage row) | `aurc` |
-| 37.98 | README, RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=forceband_4block_cv, scorer=Random_Abstention_Baseline (any coverage row) | `aurc` |
-| 0.2556 | README, RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=ninapro_db5_12class_3rep_cv, scorer=Ensemble_QualityScorer_Unrepaired (any coverage row) | `aurc` |
-| 0.3463 | README, RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=ninapro_db5_12class_3rep_cv, scorer=Random_Abstention_Baseline (any coverage row) | `aurc` |
+| 32.92 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=forceband_4block_cv, scorer=Ensemble_QualityScorer_Unrepaired (any coverage row) | `aurc` |
+| 37.98 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=forceband_4block_cv, scorer=Random_Abstention_Baseline (any coverage row) | `aurc` |
+| 0.2556 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=ninapro_db5_12class_3rep_cv, scorer=Ensemble_QualityScorer_Unrepaired (any coverage row) | `aurc` |
+| 0.3463 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=ninapro_db5_12class_3rep_cv, scorer=Random_Abstention_Baseline (any coverage row) | `aurc` |
 | 0.0160 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=hyser_dev_01_08_to_17_18, scorer=Ensemble_QualityScorer_Unrepaired (any coverage row) | `aurc` |
 | 0.0172 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=hyser_dev_01_08_to_17_18, scorer=Random_Abstention_Baseline (any coverage row) | `aurc` |
 | 0.0135 | RESULTS | `results/quality/Risk_Coverage_Curves.csv` | protocol=hyser_dev_01_08_to_17_18, scorer=L6_FlowUncertainty_Unrepaired (any coverage row) | `aurc` |
@@ -96,10 +96,10 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | −2.3% | RESULTS | `results/quality/Artifact_Detection_And_Intervention_Benchmark.csv` | protocol=forceband_4block_cv, condition=Intervention_B_SpatialChannelRepair | `degradation_recovered_pct` |
 | 60.27 | README, RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=ForceBand, modality_config=Aux_Only_RGB, stress_condition=clean | `mae` |
 | 35.89 | README, RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=ForceBand, modality_config=EMG_Only, stress_condition=clean | `mae` |
-| 34.72 | README, RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=ForceBand, modality_config=L3_GatedResidual_EMG+RGB, stress_condition=clean | `mae` |
-| 0.9374 | README, RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=Early_Concat_EMG+Glove+IMU, stress_condition=clean | `macro_f1` |
-| 0.1854 | README, RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=Early_Concat_EMG+Glove+IMU, stress_condition=aux_dropout_nan_fallback | `macro_f1` |
-| 0.8049 | README, RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=L3_GatedResidual_EMG+Glove+IMU, stress_condition=aux_dropout_nan_fallback | `macro_f1` |
+| 34.72 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=ForceBand, modality_config=L3_GatedResidual_EMG+RGB, stress_condition=clean | `mae` |
+| 0.9374 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=Early_Concat_EMG+Glove+IMU, stress_condition=clean | `macro_f1` |
+| 0.1854 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=Early_Concat_EMG+Glove+IMU, stress_condition=aux_dropout_nan_fallback | `macro_f1` |
+| 0.8049 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=L3_GatedResidual_EMG+Glove+IMU, stress_condition=aux_dropout_nan_fallback | `macro_f1` |
 | 0.7868 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB5, modality_config=EMG_Only, stress_condition=clean | `macro_f1` |
 | 0.8101 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB2, modality_config=Early_Concat_EMG+Glove+IMU, stress_condition=clean | `macro_f1` |
 | 0.0818 | RESULTS | `results/fusion/Modality_Ablations.csv` | dataset_id=NinaPro DB2, modality_config=Early_Concat_EMG+Glove+IMU, stress_condition=aux_dropout_nan_fallback | `macro_f1` |
@@ -155,18 +155,18 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 16.0% | TRIMODAL | `results/actionsense/tactile_natural_audit.csv` | all rows | `max flag_rate` |
 | 3.8% | TRIMODAL | `results/actionsense/emg_to_touch.csv` | per held-out subject | `min contact_rate` |
 | 33.3% | TRIMODAL | `results/actionsense/emg_to_touch.csv` | per held-out subject | `max contact_rate` |
-| 0.500 | README, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=Naive_train_mean | `contact_auroc` |
+| 0.500 | RESULTS, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=Naive_train_mean | `contact_auroc` |
 | 0.487 | TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=Naive_train_mean | `pressure_mae_log1p` |
-| 0.773 | README, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=D5_ridge_logistic_MotionOnly | `contact_auroc` |
+| 0.773 | RESULTS, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=D5_ridge_logistic_MotionOnly | `contact_auroc` |
 | 0.491 | TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=D5_ridge_logistic_MotionOnly | `pressure_mae_log1p` |
-| 0.886 | README, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=D5_ridge_logistic_EMG | `contact_auroc` |
+| 0.886 | RESULTS, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=D5_ridge_logistic_EMG | `contact_auroc` |
 | 0.422 | TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=D5_ridge_logistic_EMG | `pressure_mae_log1p` |
 | 0.873 | TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=L2_CausalTCN_EMG | `contact_auroc` |
 | 0.457 | TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=L2_CausalTCN_EMG | `pressure_mae_log1p` |
-| 0.901 | README, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=L3_GatedFusion_EMG+Motion | `contact_auroc` |
+| 0.901 | RESULTS, TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=L3_GatedFusion_EMG+Motion | `contact_auroc` |
 | 0.376 | TRIMODAL | `results/actionsense/emg_to_touch.csv` | MEAN_LOSO, model=L3_GatedFusion_EMG+Motion | `pressure_mae_log1p` |
 | 0.863 | TRIMODAL | `results/actionsense/emg_lead_curve.csv` | MEAN_LOSO, EMG, lead 1500 ms | `contact_auroc` |
-| 0.936 | README, TRIMODAL | `results/actionsense/emg_lead_curve.csv` | MEAN_LOSO, TactileNow_reference, lead 1500 ms | `contact_auroc` |
+| 0.936 | RESULTS, TRIMODAL | `results/actionsense/emg_lead_curve.csv` | MEAN_LOSO, TactileNow_reference, lead 1500 ms | `contact_auroc` |
 | 154 | TRIMODAL | `results/actionsense/contact_lead_events.csv` | EMG_lead_ms not null | `count` |
 | 520 | TRIMODAL | `results/actionsense/contact_lead_events.csv` | all rows | `median EMG_lead_ms` |
 | 200 | TRIMODAL | `results/actionsense/contact_lead_events.csv` | all rows | `25th pct EMG_lead_ms` |
@@ -233,13 +233,13 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 0.793 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'all', 'contact_auroc') | `value` |
 | 0.854 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'TactileHistory_only', 'all', 'contact_auroc') | `value` |
 | 0.924 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose+TactileHistory', 'all', 'contact_auroc') | `value` |
-| 0.749 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'static_low_motion', 'contact_auroc') | `value` |
-| 0.855 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'TactileHistory_only', 'static_low_motion', 'contact_auroc') | `value` |
+| 0.749 | GENERAL, README | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'static_low_motion', 'contact_auroc') | `value` |
+| 0.855 | GENERAL, README | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'TactileHistory_only', 'static_low_motion', 'contact_auroc') | `value` |
 | 0.921 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose+TactileHistory', 'static_low_motion', 'contact_auroc') | `value` |
 | 0.761 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'occluded_or_hand_not_detected', 'contact_auroc') | `value` |
 | 0.877 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'TactileHistory_only', 'occluded_or_hand_not_detected', 'contact_auroc') | `value` |
 | 0.938 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose+TactileHistory', 'occluded_or_hand_not_detected', 'contact_auroc') | `value` |
-| 0.612 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
+| 0.612 | GENERAL, README | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
 | 0.712 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'TactileHistory_only', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
 | 0.724 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose+TactileHistory', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
 | 0.533 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('OpenTouch', 'VideoPose_only', 'all', 'log_pressure_mae') | `value` |
@@ -249,13 +249,13 @@ convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-bett
 | 0.740 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'all', 'contact_auroc') | `value` |
 | 0.918 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'TactileHistory_only', 'all', 'contact_auroc') | `value` |
 | 0.930 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose+TactileHistory', 'all', 'contact_auroc') | `value` |
-| 0.630 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'static_low_motion', 'contact_auroc') | `value` |
-| 0.914 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'TactileHistory_only', 'static_low_motion', 'contact_auroc') | `value` |
+| 0.630 | GENERAL, README | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'static_low_motion', 'contact_auroc') | `value` |
+| 0.914 | GENERAL, README | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'TactileHistory_only', 'static_low_motion', 'contact_auroc') | `value` |
 | 0.924 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose+TactileHistory', 'static_low_motion', 'contact_auroc') | `value` |
 | 0.713 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'occluded_or_hand_not_detected', 'contact_auroc') | `value` |
 | 0.945 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'TactileHistory_only', 'occluded_or_hand_not_detected', 'contact_auroc') | `value` |
 | 0.954 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose+TactileHistory', 'occluded_or_hand_not_detected', 'contact_auroc') | `value` |
-| 0.519 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
+| 0.519 | GENERAL, README | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
 | 0.516 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'TactileHistory_only', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
 | 0.560 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose+TactileHistory', 'light_vs_firm_same_object', 'pressure_rank_auroc') | `value` |
 | 0.558 | GENERAL | `results/generalization/video_vs_touch.csv` | MEAN_OVER_FOLDS, ('EgoTouch', 'VideoPose_only', 'all', 'log_pressure_mae') | `value` |

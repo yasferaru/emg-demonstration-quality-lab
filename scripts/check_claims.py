@@ -429,12 +429,27 @@ def build_generalization() -> None:
         C(shown, cu.loc[key], f(3), GV + "curation.csv", str(key), "contact_auroc", G)
 
 
+def retag_for_three_findings() -> None:
+    """2026-12-01: the README was cut back to three findings (cross-glove recalibration, video missing grip force,
+    quality + diversity curation). Numbers that left the README stay checked in RESULTS / the reports; the new
+    finding-2 numbers are now also checked in the README."""
+    moved = {"0.03549", "26.3%", "27.3%", "0.964", "0.868", "0.715", "32.92", "37.98", "0.2556", "0.3463", "34.72",
+             "0.9374", "0.1854", "0.8049", "0.500", "0.773", "0.886", "0.901", "0.936"}
+    added = {"0.612", "0.519", "0.749", "0.630", "0.855", "0.914"}
+    for c in CLAIMS:
+        if "README" in c.docs and c.shown in moved:
+            c.docs = tuple("RESULTS" if d == "README" else d for d in c.docs)
+            c.docs = tuple(dict.fromkeys(c.docs))
+        elif c.shown in added and c.source.endswith("video_vs_touch.csv") and "README" not in c.docs:
+            c.docs = c.docs + ("README",)
+
+
 # Numbers in README.md that are not results (ports, versions, counts of things in the repo).
 README_NON_RESULTS = {
     "8059", "3.11", "60",                       # port, Python version, "60 seconds"
     "10", "25", "40", "50",                      # budgets / corruption share (experiment settings)
     "2", "8", "19", "20", "21",                  # subject ids/counts, joint count, model count
-    "156", "15",                                 # test counts: verified by scripts/run_tests.sh, not a results table
+    "174", "11", "15",                           # test counts: verified by scripts/run_tests.sh, not a results table
     "1.5", "5",                                  # ActionSense prediction horizon (s), subject count (registered in the report)
 }
 # Numbers in reports/actionsense_trimodal.md that are settings or definitions, not results.
@@ -454,6 +469,7 @@ def main() -> int:
         build_trimodal()
     if (REPO_ROOT / GV / "sync_summary.csv").is_file():
         build_generalization()
+    retag_for_three_findings()
     texts = {"README": README.read_text(), "RESULTS": RESULTS.read_text(),
              "TRIMODAL": TRIMODAL.read_text() if TRIMODAL.is_file() else "",
              "GENERAL": GENERAL.read_text() if GENERAL.is_file() else ""}
