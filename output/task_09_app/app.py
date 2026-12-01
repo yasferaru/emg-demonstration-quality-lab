@@ -89,29 +89,28 @@ HTML_TEMPLATE = """<!doctype html>
     <div class="subtitle">Scientifically Grounded Interactive Application &middot; Strictly Causal &middot; Zero Validation Leakage &middot; Local-Only (Tasks 00–09)</div>
   </div>
   <div>
-    <span class="pill" id="hdr-status">LOADING...</span>
     <span class="pill" style="margin-left:6px;">HySER 19–20 &amp; Reserve: UNTOUCHED</span>
   </div>
 </header>
 
 <nav>
-  <button class="active" onclick="showTab('tab-overview', this)">1. Overview &amp; Reproducibility Ledger</button>
+  <button class="active" onclick="showTab('tab-overview', this)">1. Overview &amp; Result Tables</button>
   <button onclick="showTab('tab-inspector', this)">2. Live Quality &amp; Artifact Inspector</button>
   <button onclick="showTab('tab-benchmarks', this)">3. Cross-Method Explorer (D1–D7, L1–L6)</button>
   <button onclick="showTab('tab-lab', this)">4. Modality Utility &amp; Data-Selection Lab</button>
 </nav>
 
 <main>
-  <!-- TAB 1: Overview & Reproducibility Ledger -->
+  <!-- TAB 1: Overview & Result Tables -->
   <section id="tab-overview" class="tab active">
     <div class="grid" id="overview-kpis"></div>
     <div class="two-col">
       <div class="card">
-        <h2>Task 05C–08 Completion Gates &amp; Verified Test Ledger</h2>
-        <div class="table-wrap"><table id="gates-table"><thead><tr><th>Stage</th><th>Status</th><th>Cumulative Tests</th><th>Gate File</th></tr></thead><tbody></tbody></table></div>
+        <h2>Committed Result Tables</h2>
+        <div class="table-wrap"><table id="results-table"><thead><tr><th>File</th><th>Rows</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="card">
-        <h2>Preservation Hashes, Controls &amp; External Blockers</h2>
+        <h2>Controls, Reserve Hash &amp; External Blockers</h2>
         <div id="preservation-box"></div>
         <h3 style="margin-top:14px;">Documented External Blockers &amp; Provenance Notes</h3>
         <div class="table-wrap"><table id="blockers-table"><thead><tr><th>Dataset</th><th>Status</th><th>Details</th></tr></thead><tbody></tbody></table></div>
@@ -249,16 +248,14 @@ function fmt(v, d=4) { return (v === null || v === undefined || Number.isNaN(v))
 
 async function initOverview() {
   const data = await (await fetch('/api/overview')).json();
-  document.getElementById('hdr-status').textContent = 'STATUS: ' + data.project_status.toUpperCase();
-  const lastGate = data.gates[data.gates.length - 1] || {};
   document.getElementById('overview-kpis').innerHTML = `
-    <div class="card"><h3>Cumulative Passing Tests</h3><div class="kpi" style="color:var(--ok)">${lastGate.total_tests || '—'} / ${lastGate.total_tests || '—'}</div><div class="subtitle">100% pass rate across verified suites</div></div>
-    <div class="card"><h3>Method Families Registered</h3><div class="kpi" style="color:var(--accent)">13</div><div class="subtitle">D1–D7 (Mathematical) + L1–L6 (Learned)</div></div>
-    <div class="card"><h3>Task 04 Snapshot Preservation</h3><div class="kpi" style="color:var(--ok)">${data.preservation.task04_snapshot_files_verified} / 637</div><div class="subtitle">15/15 training samples + reserve SHA intact</div></div>
-    <div class="card"><h3>Scientific Controls</h3><div class="kpi" style="color:var(--cyan)">STRICT</div><div class="subtitle">causal_only=True &middot; zero_val_leakage=True</div></div>
+    <div class="card"><h3>Result Tables</h3><div class="kpi" style="color:var(--ok)">${data.results.length}</div><div class="subtitle">CSV files committed in this repo</div></div>
+    <div class="card"><h3>Method Families</h3><div class="kpi" style="color:var(--accent)">${data.n_method_families}</div><div class="subtitle">D1–D7 (signal-processing / classical) + L1–L6 (neural)</div></div>
+    <div class="card"><h3>Benchmark Rows</h3><div class="kpi" style="color:var(--ok)">${data.n_master_rows}</div><div class="subtitle">rows in the unified benchmark table</div></div>
+    <div class="card"><h3>Scientific Controls</h3><div class="kpi" style="color:var(--cyan)">CAUSAL</div><div class="subtitle">causal_only=True &middot; train-only fitting</div></div>
   `;
-  const gtb = document.querySelector('#gates-table tbody');
-  gtb.innerHTML = data.gates.map(g => `<tr><td>${g.stage}</td><td><span class="pill">${g.status}</span></td><td>${g.total_tests ?? '—'}</td><td><code>${g.path}</code></td></tr>`).join('');
+  document.querySelector('#results-table tbody').innerHTML = data.results.map(r =>
+    `<tr><td><code>${r.path}</code></td><td>${r.rows}</td></tr>`).join('');
   document.getElementById('preservation-box').innerHTML = `
     <p style="font-size:12.5px;margin:4px 0;"><strong>Reserve Manifest SHA-256:</strong> <code>${data.preservation.reserve_manifest_sha256}</code> (${data.preservation.reserve_manifest_intact ? 'MATCHES' : 'MISMATCH'})</p>
     <p style="font-size:12.5px;margin:4px 0;"><strong>Matched Privileges:</strong> <code>force_history=False</code>, <code>task_label_input=False</code>, <code>external_checkpoint_used=False</code>, <code>hyser_19_20_exposed=False</code></p>

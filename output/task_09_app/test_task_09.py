@@ -84,7 +84,9 @@ class TestTask09InteractiveApp(unittest.TestCase):
         ov = r_ov.get_json()
         self.assertTrue(ov["preservation"]["reserve_manifest_intact"])
         self.assertFalse(ov["preservation"]["hyser_confirmation_19_20_exposed"])
-        self.assertGreaterEqual(len(ov["gates"]), 11)
+        self.assertGreaterEqual(len(ov["results"]), 20)
+        self.assertTrue(all((REPO_ROOT / r["path"]).is_file() and r["rows"] > 0 for r in ov["results"]))
+        self.assertEqual(ov["n_method_families"], 13)
 
         # 2. Cross-Method Benchmarks (filtered & unfiltered)
         r_bm = self.client.get("/api/benchmarks?regime=zero_shot_K0")

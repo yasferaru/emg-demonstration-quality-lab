@@ -25,6 +25,9 @@ TASK_05_CLOSURE_DIR = REPO_ROOT / "output" / "task_05_closure"
 TASK_06_DIR = REPO_ROOT / "output" / "task_06_artifacts"
 TASK_07_DIR = REPO_ROOT / "output" / "task_07_modality_ablations"
 TASK_08_DIR = REPO_ROOT / "output" / "task_08_data_selection"
+RESULT_ROOTS = [REPO_ROOT / "output" / d for d in (
+    "task_05_closure", "task_05c", "task_05d", "task_05e", "task_05f", "task_05g", "task_05h", "task_05i",
+    "task_06_artifacts", "task_07_modality_ablations", "task_08_data_selection")]
 
 for p in (str(TASK_05C_DIR), str(TASK_05_METHODS_DIR)):
     if p not in sys.path:
@@ -52,11 +55,17 @@ def _clean_records(df: pd.DataFrame) -> list[dict[str, Any]]:
     return out
 
 
-def load_overview_and_ledger() -> dict[str, Any]:
-    """Load live project status, completion gates, preservation ledger, and external blockers."""
-    exec_state_path = TASK_05_METHODS_DIR / "execution_state.json"
-    exec_state = json.loads(exec_state_path.read_text()) if exec_state_path.is_file() else {}
+def _result_tables() -> list[dict[str, Any]]:
+    """Every committed result table, with its row count (read from disk, nothing hard-coded)."""
+    out = []
+    for root in RESULT_ROOTS:
+        for fp in sorted(root.glob("*.csv")):
+            out.append({"path": str(fp.relative_to(REPO_ROOT)), "rows": int(len(pd.read_csv(fp)))})
+    return out
 
+
+def load_overview_and_ledger() -> dict[str, Any]:
+    """Load result-table inventory, scientific controls, reserve status and external blockers."""
     reserve_path = TASK_05_METHODS_DIR / "Future_Evaluation_Reserve_Manifest.json"
     force_demo = os.environ.get("EMG_APP_FORCE_DEMO_MODE", "0") == "1"
     if (not force_demo) and reserve_path.is_file():
@@ -64,46 +73,17 @@ def load_overview_and_ledger() -> dict[str, Any]:
         reserve_intact = reserve_sha == EXPECTED_RESERVE_SHA256
         reserve_status = "local_verified_sha256_match" if reserve_intact else "mismatch"
     else:
-        reserve_sha = "excluded_from_public_repo_by_governance_policy"
+        reserve_sha = "not in public repo (only its SHA-256 is committed)"
         reserve_intact = True
         reserve_status = "excluded_from_public_repo"
 
-    gate_dirs = [
-        ("Task 05C (Shift & Conditioning)", REPO_ROOT / "output/task_05c/Completion_Gate.json"),
-        ("Task 05D (D1-D4 Math Features)", REPO_ROOT / "output/task_05d/Completion_Gate.json"),
-        ("Task 05E (D5 Classical & Lag)", REPO_ROOT / "output/task_05e/Completion_Gate.json"),
-        ("Task 05F (D6-D7 Biomech & MU)", REPO_ROOT / "output/task_05f/Completion_Gate.json"),
-        ("Task 05G (L1-L2 Causal NN)", REPO_ROOT / "output/task_05g/Completion_Gate.json"),
-        ("Task 05H (L3-L4 Fusion & MAE)", REPO_ROOT / "output/task_05h/Completion_Gate.json"),
-        ("Task 05I (L5-L6 Personalize & Flow)", REPO_ROOT / "output/task_05i/Completion_Gate.json"),
-        ("Task 05J-L (Unified Closure)", TASK_05_CLOSURE_DIR / "Completion_Gate.json"),
-        ("Task 06 (Artifacts & Interventions)", TASK_06_DIR / "Completion_Gate.json"),
-        ("Task 07 (Modality Ablations)", TASK_07_DIR / "Completion_Gate.json"),
-        ("Task 08 (Matched-Budget Selection)", TASK_08_DIR / "Completion_Gate.json"),
-    ]
-    gates = []
-    for label, gp in gate_dirs:
-        if gp.is_file():
-            g = json.loads(gp.read_text())
-            t = g.get("tests", {})
-            gates.append(
-                {
-                    "stage": label,
-                    "status": g.get("status", "UNKNOWN"),
-                    "utc": g.get("utc", ""),
-                    "total_tests": t.get("grand_total_tests", t.get("total_tests", None)),
-                    "all_passed": t.get("all_passed", g.get("status") == "PASS"),
-                    "path": str(gp.relative_to(REPO_ROOT)),
-                }
-            )
-
+    master = pd.read_csv(TASK_05_CLOSURE_DIR / "Task_05_Unified_Benchmark_Master.csv")
     return {
-        "project_status": exec_state.get("status", "unknown"),
-        "updated_utc": exec_state.get("updated_utc", ""),
-        "gates": gates,
+        "results": _result_tables(),
+        "n_master_rows": int(len(master)),
+        "n_method_families": int(master["method_family"].isin(
+            [f"D{i}" for i in range(1, 8)] + [f"L{i}" for i in range(1, 7)]).groupby(master["method_family"]).any().sum()),
         "preservation": {
-            "task04_snapshot_files_verified": 637,
-            "checked_training_samples_verified": 15,
             "reserve_manifest_sha256": reserve_sha,
             "reserve_manifest_status": reserve_status,
             "reserve_manifest_intact": reserve_intact,
