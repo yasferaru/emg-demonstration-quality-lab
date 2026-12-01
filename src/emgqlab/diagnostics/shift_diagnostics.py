@@ -254,7 +254,7 @@ def classify_endpoint_vs_burst(
 ) -> dict[str, Any]:
     """Separate digital endpoint occupancy from non-rail extreme RMS bursts.
 
-    Follows Task 05B signal_methods.py semantics:
+    Follows reader verification signal_methods.py semantics:
       - If digital_signal is None (float-stored release with unknown ADC),
         digital endpoint occupancy is explicitly returned as None (unknown).
       - Digital endpoint occupancy is NOT claimed as hardware ADC saturation.
@@ -322,7 +322,7 @@ def analyze_rail_vs_burst_across_datasets(
     """Quantify near-rail digital endpoint occupancy vs non-rail extreme RMS bursts."""
     rows: list[dict[str, Any]] = []
 
-    # 1. HySER validation 17-18 complete 20-trial raw scan (Task 04 read-only table)
+    # 1. HySER validation 17-18 complete 20-trial raw scan (original HySER diagnostics read-only table)
     val_raw_path = DEV_DIAGNOSTICS_DIR / "validation_raw_channels.csv"
     raw_df = pd.read_csv(val_raw_path)
     med_rms = float(raw_df["physical_rms"].median())
@@ -356,7 +356,7 @@ def analyze_rail_vs_burst_across_datasets(
         }
     )
 
-    # 2. HySER top-3 extreme windows audited at sample level in Task 04 raw_rail_audit.json
+    # 2. HySER top-3 extreme windows audited at sample level in original HySER diagnostics raw_rail_audit.json
     rail_audit = json.loads((DEV_DIAGNOSTICS_DIR / "raw_rail_audit.json").read_text())
     for item in rail_audit:
         rows.append(

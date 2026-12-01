@@ -1,4 +1,4 @@
-"""Automated unit & regression tests for Task 05H (Learned Methods L3-L4).
+"""Automated unit & regression tests for L3–L4 (Learned Methods L3-L4).
 
 Verifies:
   1. Strict temporal causality (forward max_diff == 0.0 AND autograd max_future_grad == 0.0)
@@ -10,8 +10,8 @@ Verifies:
   4. L4 masked-reconstruction anomaly scoring determinism and clean-vs-corrupt separation.
   5. Access-blocker compliance (`BLOCKED_EXTERNAL` for EgoEMG/Kaiwu), checkpoint provenance
      honesty (`external_checkpoint_used == False`), and EMG-1 estimated-pose label honesty.
-  6. Non-destructive preservation of 637 Task 04 snapshot files, 15 checked training samples,
-     Future_Evaluation_Reserve_Manifest.json SHA-256, and pinned Task 05C/05D/05E/05F/05G artifacts.
+  6. Non-destructive preservation of 637 original HySER diagnostics snapshot files, 15 checked training samples,
+     Future_Evaluation_Reserve_Manifest.json SHA-256, and pinned shift-diagnostics/05D/05E/05F/05G artifacts.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ TASK_05F_DIR = LEGACY_OUTPUT_DIR / "task_05f"
 TASK_05G_DIR = LEGACY_OUTPUT_DIR / "task_05g"
 
 
-class TestTask05H(unittest.TestCase):
+class TestMethodsL3L4(unittest.TestCase):
     def test_01_l3_strict_causality_raw_and_sequence(self) -> None:
         set_deterministic_seed(11)
         m_raw = CausalEMGFormerFusion(
@@ -197,7 +197,7 @@ class TestTask05H(unittest.TestCase):
 
     @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_08_preservation_of_all_prior_tasks_04_through_05g(self) -> None:
-        # 637 Task 04 snapshot files
+        # 637 original HySER diagnostics snapshot files
         with (DEV_DIAGNOSTICS_DIR / "current_original_output_snapshot.csv").open(newline="") as f:
             snap_rows = list(csv.DictReader(f))
         self.assertEqual(len(snap_rows), 637)
@@ -215,7 +215,7 @@ class TestTask05H(unittest.TestCase):
             self.assertTrue(fp.is_file(), msg=f"Missing sample: {j['path']}")
             self.assertEqual(sha256_file(fp), j["sha256_expected"], msg=f"Modified sample: {j['path']}")
 
-        # Pinned Task 05C, 05D, 05E, 05F, 05G artifacts
+        # Pinned shift-diagnostics, 05D, 05E, 05F, 05G artifacts
         for label, d in [
             ("05C", TASK_05C_DIR),
             ("05D", TASK_05D_DIR),

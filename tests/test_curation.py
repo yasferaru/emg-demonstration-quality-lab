@@ -1,15 +1,15 @@
-"""Automated unit & integration tests for Task 08 (Training-Data Selection Under Matched Budgets).
+"""Automated unit & integration tests for curation-stage (Training-Data Selection Under Matched Budgets).
 
 Verifies:
   1. Selection primitives (`select_top_k_quality`, `select_quality_plus_diversity`) enforce
      exact budget cardinality, uniqueness, determinism, and corruption rejection.
-  2. Benchmark CSV (`Task_08_Data_Selection_Benchmark.csv`) covers all 5 budgets
+  2. Benchmark CSV (`Data_Selection_Benchmark.csv`) covers all 5 budgets
      (10%, 25%, 50%, 75%, 100%), both `clean_pool` and `corrupted_pool_40pct` regimes,
-     >= 6 strategies (including 5-seed Random_Uniform, D1, OOD_05C, L4, L6, Task06 quality+diversity),
+     >= 6 strategies (including 5-seed Random_Uniform, D1, OOD, L4, L6, quality+diversity),
      strict `causal_only == True` and `zero_val_leakage == True`, and zero confirmation/reserve tokens.
   3. HySER confirmation split refusal (`PermissionError`) and reserve manifest immutability.
-  4. 100% non-destructive preservation of 637 Task 04 snapshots, 15 checked Task 05B samples,
-     and all pinned Task 05C through Task 07 artifacts.
+  4. 100% non-destructive preservation of 637 original HySER diagnostics snapshots, 15 checked reader verification samples,
+     and all pinned shift-diagnostics through fusion-stage artifacts.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ TASK_06_DIR = LEGACY_OUTPUT_DIR / "task_06_artifacts"
 TASK_07_DIR = LEGACY_OUTPUT_DIR / "task_07_modality_ablations"
 
 
-class TestTask08DataSelection(unittest.TestCase):
+class TestCuration(unittest.TestCase):
     def test_01_selection_primitives_budget_and_purity(self) -> None:
         res = verify_selection_primitives(seed=808)
         self.assertTrue(res["passed"], msg=str(res))
@@ -72,18 +72,18 @@ class TestTask08DataSelection(unittest.TestCase):
         for req_s in (
             "Random_Uniform",
             "D1_Integrity_TopK",
-            "OOD_05C_InDist_TopK",
+            "OOD_InDist_TopK",
             "L4_MaskedRecon_TopK",
             "L6_FlowUncertainty_TopK",
-            "Task06_Quality_Plus_Diversity",
+            "Quality_Plus_Diversity",
         ):
             self.assertIn(req_s, strategies)
 
         # Verify quality selectors achieve higher clean purity than Random on 40%-corrupted pool at 50% budget
         sub = df[(df["pool_regime"] == "corrupted_pool_40pct") & (df["budget_fraction"] == 0.50)]
         rand_pur = float(sub[sub["strategy"] == "Random_Uniform"]["clean_purity"].mean())
-        t6_div_pur = float(sub[sub["strategy"] == "Task06_Quality_Plus_Diversity"]["clean_purity"].mean())
-        t6_topk_pur = float(sub[sub["strategy"] == "Task06_Quality_TopK"]["clean_purity"].mean())
+        t6_div_pur = float(sub[sub["strategy"] == "Quality_Plus_Diversity"]["clean_purity"].mean())
+        t6_topk_pur = float(sub[sub["strategy"] == "Quality_TopK"]["clean_purity"].mean())
         self.assertGreater(t6_div_pur, rand_pur + 0.10)
         self.assertGreater(t6_topk_pur, rand_pur + 0.20)
 

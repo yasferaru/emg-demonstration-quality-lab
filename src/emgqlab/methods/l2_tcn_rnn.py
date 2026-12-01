@@ -8,7 +8,7 @@ Architectural alignment & provenance audit vs. workspace `emg2pose` reference
      deterministically and trained strictly from scratch inside permitted
      training folds (`external_checkpoint_used=False`).
   2. Reference `BasePoseModule` / `StatePoseModule` optionally uses non-causal
-     `right_context > 0` and ground-truth `provide_initial_pos=True`. Task 05G
+     `right_context > 0` and ground-truth `provide_initial_pos=True`. L1–L2
      strictly enforces `right_context=0`, `force_history=False`,
      `initial_pos_input=False`, `task_label_input=False`, `causal_only=True`,
      and explicit hidden-state / receptive-field resets at trial boundaries.

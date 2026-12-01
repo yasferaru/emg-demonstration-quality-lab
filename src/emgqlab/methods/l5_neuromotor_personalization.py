@@ -4,7 +4,7 @@ Architectural alignment & provenance audit vs. Meta Generic Neuromotor Interface
 reference (`output/methods/source_snapshots/generic_readme.source`, commit
 `4fdef8fa6b9f95528ff600c4c55943ae481fa2a4`, Nature 2025, CC BY-NC 4.0):
   1. No external pre-trained checkpoints are loaded (`external_checkpoint_used=False`).
-     All Task 05I L5 population weights are trained deterministically from scratch
+     All L5–L6 L5 population weights are trained deterministically from scratch
      on permitted multi-subject/multi-recording splits.
   2. Implements the Meta neuromotor population-pretraining + lightweight user
      adaptation paradigm under strict temporal causality (`j > i` masked):

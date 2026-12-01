@@ -1,8 +1,8 @@
-"""Task 09 Backend — Live Causal Signal Inspection, Artifact Injection, Scoring & Repair.
+"""app Backend — Live Causal Signal Inspection, Artifact Injection, Scoring & Repair.
 
 Loads ONLY permitted training/development recordings (ForceBand, NinaPro DB5,
 emg2pose, putEMG, and HySER 2.0.0 Dev subjects 17-18 — strictly refusing HySER
-confirmation 19-20 and reserve cohorts). Runs Task 06's strictly causal
+confirmation 19-20 and reserve cohorts). Runs quality-stage's strictly causal
 `DemonstrationQualityScorer`, `CausalNotchBandpassFilter`, and
 `CausalSpatialChannelRepairer` in real time.
 """
@@ -128,7 +128,7 @@ def _generate_synthetic_demo_bundle(dataset_key: str) -> tuple[np.ndarray, np.nd
 @lru_cache(maxsize=12)
 def _load_and_fit_dataset_bundle(dataset_key: str, force_demo: bool = False) -> dict[str, Any]:
     """Lazily load permitted train/eval slices (or deterministic synthetic demo fallback when
-    local third-party archives are absent) and fit train-only Task 06 scorer & repairers.
+    local third-party archives are absent) and fit train-only quality-stage scorer & repairers.
     """
     if dataset_key not in PERMITTED_INSPECTOR_DATASETS:
         raise ValueError(f"Unsupported or non-permitted dataset_key={dataset_key!r}")

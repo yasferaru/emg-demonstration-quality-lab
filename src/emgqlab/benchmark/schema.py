@@ -1,6 +1,6 @@
-"""Task 05J — Fail-Closed Schema Validator for Unified Task 05 Benchmark Records.
+"""unified benchmark — Fail-Closed Schema Validator for Unified method-benchmark Benchmark Records.
 
-Enforces the canonical 24-column Task 05 benchmark schema, strict matched-privilege
+Enforces the canonical 24-column method-benchmark benchmark schema, strict matched-privilege
 and zero-leakage booleans, permitted-split constraints, and hard refusal of any
 confirmation/reserve partition leakage.
 """
@@ -188,7 +188,7 @@ def validate_benchmark_record(rec: Mapping[str, Any]) -> list[str]:
 
 
 def validate_benchmark_dataframe(df: pd.DataFrame) -> dict[str, Any]:
-    """Validate an entire unified benchmark DataFrame against the Task 05J schema."""
+    """Validate an entire unified benchmark DataFrame against the unified benchmark schema."""
     missing_cols = [c for c in REQUIRED_SCHEMA_COLUMNS if c not in df.columns]
     if missing_cols:
         return {

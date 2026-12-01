@@ -1,18 +1,18 @@
-"""Task 06.2 — Multi-Signal Demonstration-Quality & Artifact Detector Suite.
+"""quality-stage.2 — Multi-Signal Demonstration-Quality & Artifact Detector Suite.
 
-Unifies the 6 verified Task 05 demonstration-quality & OOD indicators into a
+Unifies the 6 verified method-benchmark demonstration-quality & OOD indicators into a
 strictly causal (`causal_only=True`), train-fit (`zero_val_leakage=True`) suite:
 
-  - Detector 1: `D1IntegrityDetector` (Task 05D signal integrity: kurtosis, crest
+  - Detector 1: `D1IntegrityDetector` (D1–D4 signal integrity: kurtosis, crest
     factor, flatline ratio, mains-hum ratio, low-freq drift ratio, amplitude-rail
     saturation occupancy, spatial channel outlier z-score, + channel localization).
-  - Detector 2: `ShiftOODDetector` (Task 05C regularized Mahalanobis + Ridge
+  - Detector 2: `ShiftOODDetector` (shift-diagnostics regularized Mahalanobis + Ridge
     leverage + PCA-SPE off-manifold orthogonal residual).
-  - Detector 3: `D7MotorUnitQualityDetector` (Task 05F surface-BSS `SIL`/`PNR`
+  - Detector 3: `D7MotorUnitQualityDetector` (D6–D7 surface-BSS `SIL`/`PNR`
     collapse & pulse-train coherence distortion).
-  - Detector 4: `L4MaskedReconDetector` (Task 05H TinyMyo self-supervised masked
+  - Detector 4: `L4MaskedReconDetector` (L3–L4 TinyMyo self-supervised masked
     patch reconstruction anomaly error).
-  - Detector 5: `L6FlowUncertaintyDetector` (Task 05I Causal OT-CFM Heun ODE
+  - Detector 5: `L6FlowUncertaintyDetector` (L5–L6 Causal OT-CFM Heun ODE
     posterior spread sigma_flow).
   - Detector 6: `DemonstrationQualityScorer` (Train-fit calibrated ensemble
     combining D1 + 05C-OOD + D7 + L4 + L6 + optional L3 multimodal check into
@@ -343,10 +343,10 @@ class D1EnvelopeIntegrityDetector:
 
 
 # ---------------------------------------------------------------------------
-# Detector 2 — Task 05C Mahalanobis / Leverage / PCA-SPE OOD Detector
+# Detector 2 — shift-diagnostics Mahalanobis / Leverage / PCA-SPE OOD Detector
 # ---------------------------------------------------------------------------
 class ShiftOODDetector:
-    """Wraps Task 05C FeatureShiftDiagnostics on causal D1+D2+D3 features (or direct envelopes)."""
+    """Wraps shift-diagnostics FeatureShiftDiagnostics on causal D1+D2+D3 features (or direct envelopes)."""
 
     def __init__(self, fs: float | None = None, cov_reg: float = 1e-2) -> None:
         self.fs = fs
@@ -412,7 +412,7 @@ class ShiftOODDetector:
 # Detector 3 — D7 Motor-Unit Decomposition Quality Scorer (SIL / PNR collapse)
 # ---------------------------------------------------------------------------
 class D7MotorUnitQualityDetector:
-    """Wraps Task 05F TrainOnlyMotorUnitDecomposer to score SIL/PNR & pulse-coherence collapse."""
+    """Wraps D6–D7 TrainOnlyMotorUnitDecomposer to score SIL/PNR & pulse-coherence collapse."""
 
     disclaimer: str = D7_DECOMPOSITION_DISCLAIMER
 

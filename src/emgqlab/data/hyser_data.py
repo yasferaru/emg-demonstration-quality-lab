@@ -58,7 +58,7 @@ def load_hyser_dev_dataset(
     if not requested or not requested.issubset(PERMITTED_HYSER_SPLITS):
         raise PermissionError(
             f"Refused non-permitted HySER splits: {sorted(requested - PERMITTED_HYSER_SPLITS)}. "
-            "Only ('train', 'validation') are permitted in Task 05C."
+            "Only ('train', 'validation') are permitted in shift-diagnostics."
         )
 
     manifest_path = HYSER_DIR / "frozen_trial_manifest.csv"
@@ -84,7 +84,7 @@ def load_hyser_dev_dataset(
         subject = r["subject"]
         if subject in FORBIDDEN_HYSER_CONFIRMATION_SUBJECTS:
             raise PermissionError(
-                f"Confirmation subject {subject} is forbidden in Task 05C."
+                f"Confirmation subject {subject} is forbidden in shift-diagnostics."
             )
         if split == "train" and subject not in PERMITTED_HYSER_TRAIN_SUBJECTS:
             raise PermissionError(f"Unexpected train subject {subject}")
@@ -224,7 +224,7 @@ def extract_mav_rms_windows(
 def load_representative_training_datasets() -> dict[str, dict[str, Any]]:
     """Load bounded, verified training-only windows from representative 05B datasets.
 
-    All files are verified training-only local samples from Task 05B / 05B.2;
+    All files are verified training-only local samples from reader verification / 05B.2;
     zero reserved confirmation candidates or held-out partitions are opened.
     """
     import h5py

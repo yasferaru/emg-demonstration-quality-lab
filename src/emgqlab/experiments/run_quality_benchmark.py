@@ -1,6 +1,6 @@
-"""Task 06.4 — Controlled & Natural Artifact Detection, Annotation, and Intervention Benchmark.
+"""quality-stage.4 — Controlled & Natural Artifact Detection, Annotation, and Intervention Benchmark.
 
-Executes all three Task 06 real-data benchmarks strictly on permitted training/development
+Executes all three quality-stage real-data benchmarks strictly on permitted training/development
 splits (`zero_val_leakage=True`, `causal_only=True`, zero exposure of HySER confirmation
 subjects 19-20 or `Future_Evaluation_Reserve_Manifest.json`):
 
@@ -14,7 +14,7 @@ subjects 19-20 or `Future_Evaluation_Reserve_Manifest.json`):
   - Benchmark 2 (`Natural_Candidate_Anomaly_Audit.csv`):
       Evaluates the calibrated detector suite on UNMODIFIED permitted recordings (EMG-1 3ch-ego
       left & right paired with source-derived `quality_windows` QC metadata, EMG-1 8ch-mocap
-      paired with `gaps_est`/`qc_est`, Generic Neuromotor Wrist with Task 05B.2 repeated-timestamp
+      paired with `gaps_est`/`qc_est`, Generic Neuromotor Wrist with timestamp audit repeated-timestamp
       plateaus, HySER 2.0.0 Dev 17-18 & LOPO 01-08 non-rail extreme bursts, ForceBand, NinaPro DB5,
       and putEMG). Strictly tags every natural flag as `natural_unverified_candidate` (never
       fabricated as human ground truth).
@@ -25,7 +25,7 @@ subjects 19-20 or `Future_Evaluation_Reserve_Manifest.json`):
       Closed-Loop Triage (A + B + C), plus L3 multimodal zero-gate vision/aux dropout recovery.
 
 Also writes `Sample_Recording_Annotations.json`, `Sample_Recording_Annotations.csv`, and
-`Task_06_Scientific_Summary.md`.
+`reports/Quality_And_Artifacts_Summary.md`.
 """
 
 from __future__ import annotations
@@ -1240,7 +1240,7 @@ def run_all_benchmarks() -> dict[str, Any]:
         )
     )
 
-    # 5c. Generic Neuromotor Wrist (unmodified windows with Task 05B.2 repeated-timestamp plateaus)
+    # 5c. Generic Neuromotor Wrist (unmodified windows with timestamp audit repeated-timestamp plateaus)
     with h5py.File(more / "generic_neuromotor_wrist.hdf5", "r") as f_nw:
         nw_data = f_nw["data"][:120000]  # 60 s @ 2000 Hz
         nw_emg = np.asarray(nw_data["emg"], dtype=np.float64)
@@ -1261,7 +1261,7 @@ def run_all_benchmarks() -> dict[str, Any]:
             X_nw[120:],
             source_qc_continuous=zero_step_frac[120:],
             source_qc_desc="timestamp_zero_diff_plateau_fraction",
-            notes=f"Mean timestamp plateau rate={float(np.mean(zero_step_frac[120:])):.3f} (Task 05B.2 batching); waveform stays intact despite timestamp plateaus",
+            notes=f"Mean timestamp plateau rate={float(np.mean(zero_step_frac[120:])):.3f} (timestamp audit batching); waveform stays intact despite timestamp plateaus",
         )
     )
 
@@ -1279,7 +1279,7 @@ def run_all_benchmarks() -> dict[str, Any]:
             source_qc_binary=h_extreme_burst,
             source_qc_continuous=h_val_rms,
             source_qc_desc="non_rail_extreme_rms_gt_train_p95",
-            notes="Permitted dev subjects 17-18 only (zero 19-20 exposure); Task 05C proved 95.3% of extreme bursts are non-rail physiological/shift excursions, not digital clipping",
+            notes="Permitted dev subjects 17-18 only (zero 19-20 exposure); shift-diagnostics proved 95.3% of extreme bursts are non-rail physiological/shift excursions, not digital clipping",
         )
     )
 
@@ -1305,7 +1305,7 @@ def run_all_benchmarks() -> dict[str, Any]:
     nat_rows.append(
         _audit_unmodified(
             "putEMG", "putemg_p03_block3_unmodified", put_scorer, X_put[put_ev_m], A_put[put_ev_m],
-            notes="Unmodified training participant 03 block 3 (5120 Hz + 576p RGB); Task 05D previously flagged mild 50 Hz mains hum presence",
+            notes="Unmodified training participant 03 block 3 (5120 Hz + 576p RGB); D1–D4 previously flagged mild 50 Hz mains hum presence",
         )
     )
 
@@ -1344,7 +1344,7 @@ def _write_scientific_summary(
     det_df: pd.DataFrame, int_df: pd.DataFrame, rc_df: pd.DataFrame, nat_df: pd.DataFrame
 ) -> None:
     lines: list[str] = [
-        "# Task 06 — Realistic Controlled & Natural Artifact Detection, Annotation & Intervention Summary",
+        "# quality-stage — Realistic Controlled & Natural Artifact Detection, Annotation & Intervention Summary",
         "",
         "All benchmarks ran strictly on permitted training/development splits (`zero_val_leakage=True`, `causal_only=True`) with zero exposure of HySER confirmation subjects (`19–20`) or protected `Future_Evaluation_Reserve_Manifest.json` cohorts. Controlled injected corruptions (`controlled_synthetic_gt`) are strictly separated from unmodified natural candidate flags (`natural_unverified_candidate` / `source_derived_qc_metadata_not_human_gt`).",
         "",
@@ -1444,8 +1444,8 @@ def _write_scientific_summary(
         "",
         "1. **Calibrated Multi-Signal Fusion Beats Single Detectors Across Heterogeneous Faults:** Using an honest inner-train out-of-fold split (`75%/25%`, `zero_val_leakage=True`), `Ensemble_QualityScorer` achieves top or tied-top AUROC on NinaPro DB5 (`0.9637`, F1 `0.9011`), ForceBand (`0.8675`, F1 `0.8303`), EMG-1 8ch-mocap (`1.0000`, F1 `1.0000`), and putEMG (`1.0000`) at `1.1–4.4 ms/window`.",
         "2. **Quarantine beats random abstention; signal repair is regime-dependent.** At matched coverage, dropping the windows with the lowest `Ensemble_QualityScorer` score gives lower risk than dropping random windows on every dataset (AURC, lower is better: ForceBand `32.92` vs `37.98`; NinaPro DB5 `0.2556` vs `0.3463`; HySER Dev `0.0160` vs `0.0172`, where the L6 decoder's own uncertainty does better still at `0.0135`). The \"Degradation Recovered\" values of the quarantine rows (`+79.0%`, `+68.6%`, `+105.5%`) are computed on the retained subset only and are not recovery at full coverage (see the definition in §3). At 100% coverage, causal notch/band-pass (`Intervention A`) closes `21.5%` of the Macro-F1 gap on NinaPro DB5 (`0.6458 -> 0.6876`) and causal spatial repair (`Intervention B`) closes `60.9%` of the MAE gap on HySER LOPO (`01–08`), but spatial imputation makes things worse under severe cross-subject amplitude shift on HySER Dev `17–18` (`-80.2%`) and on sparse 8-channel ForceBand (`-2.3%`), where channels carry little redundant information.",
-        "3. **Natural Candidate Audit Honesty:** On unmodified recordings, out-of-fold calibration keeps false-positive candidate rates well-controlled (`0.0%` putEMG, `2.0%` EMG-1 right, `5.0%` Neuromotor Wrist, `5.5%` DB5, `9.1%` EMG-1 8ch-mocap). EMG-1 left shows `0.796` AUROC concordance with its source-derived `quality_windows` metadata; Generic Neuromotor Wrist confirms Task 05B.2 timestamp plateaus (`~88%` zero-diff steps) do *not* corrupt the 2 kHz EMG waveform (`r = -0.133`); and HySER Dev `17–18` flags (`0.982` AUROC vs train-p95 RMS) reflect non-rail cross-subject amplitude shift rather than digital clipping.",
-        "4. **Zero Confirmation Exposure & Readiness for Task 07:** HySER confirmation (`19–20`) and `Future_Evaluation_Reserve_Manifest.json` remain untouched; the structured annotation logs, causal quality scorer, and closed-loop intervention pipeline are ready for **Task 07**.",
+        "3. **Natural Candidate Audit Honesty:** On unmodified recordings, out-of-fold calibration keeps false-positive candidate rates well-controlled (`0.0%` putEMG, `2.0%` EMG-1 right, `5.0%` Neuromotor Wrist, `5.5%` DB5, `9.1%` EMG-1 8ch-mocap). EMG-1 left shows `0.796` AUROC concordance with its source-derived `quality_windows` metadata; Generic Neuromotor Wrist confirms timestamp audit timestamp plateaus (`~88%` zero-diff steps) do *not* corrupt the 2 kHz EMG waveform (`r = -0.133`); and HySER Dev `17–18` flags (`0.982` AUROC vs train-p95 RMS) reflect non-rail cross-subject amplitude shift rather than digital clipping.",
+        "4. **Zero Confirmation Exposure & Readiness for fusion-stage:** HySER confirmation (`19–20`) and `Future_Evaluation_Reserve_Manifest.json` remain untouched; the structured annotation logs, causal quality scorer, and closed-loop intervention pipeline are ready for **fusion-stage**.",
     ]
     (REPORTS_DIR / "Quality_And_Artifacts_Summary.md").write_text("\n".join(lines) + "\n")
 

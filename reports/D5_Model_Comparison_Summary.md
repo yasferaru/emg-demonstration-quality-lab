@@ -1,4 +1,4 @@
-# Task 05E — D5 Classical & Causal Temporal Model Comparison Summary
+# D5 — D5 Classical & Causal Temporal Model Comparison Summary
 
 All models were evaluated under strictly matched sensor-free input privileges (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`) on permitted training/development partitions only. No HySER confirmation (`19–20`) or `Future_Evaluation_Reserve_Manifest.json` cohorts were opened.
 

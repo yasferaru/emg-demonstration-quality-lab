@@ -1,4 +1,4 @@
-"""Comprehensive unit, invariant, fault-sensitivity, leakage, and preservation tests for Task 05D.
+"""Comprehensive unit, invariant, fault-sensitivity, leakage, and preservation tests for D1–D4.
 
 Run with:
   PYTHONPATH=output/task_05d:output/task_05c:output/task_05_methods python3 -m unittest discover -s output/task_05d -p 'test_*.py' -v
@@ -218,7 +218,7 @@ class ZeroLeakageTests(unittest.TestCase):
 
 
 class PreservationAndDeliverablesTests(unittest.TestCase):
-    """Non-destructive preservation checks for Task 04, Task 05B, Task 05C, and Task 05D deliverables."""
+    """Non-destructive preservation checks for original HySER diagnostics, reader verification, shift-diagnostics, and D1–D4 deliverables."""
 
     @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
@@ -230,7 +230,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
             for r in rows
             if not (REPO_ROOT / r["file"]).is_file() or sha256_file(REPO_ROOT / r["file"]) != r["sha256"]
         ]
-        self.assertEqual(bad, [], f"Task 04 snapshot mismatches: {bad[:5]}")
+        self.assertEqual(bad, [], f"original HySER diagnostics snapshot mismatches: {bad[:5]}")
 
     @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:
@@ -251,7 +251,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
     def test_task05c_artifacts_unmodified(self) -> None:
         gate = json.loads((TASK_05C_DIR / "Completion_Gate.json").read_text())
         for name, expected_sha in gate["artifact_sha256"].items():
-            self.assertEqual(sha256_file(TASK_05C_DIR / name), expected_sha, f"Task 05C modified: {name}")
+            self.assertEqual(sha256_file(TASK_05C_DIR / name), expected_sha, f"shift-diagnostics modified: {name}")
 
     def test_task05d_csv_deliverables_valid(self) -> None:
         for fn in (

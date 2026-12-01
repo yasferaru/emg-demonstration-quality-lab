@@ -1,4 +1,4 @@
-"""Task 06.1 — Realistic Controlled Artifact & Corruption Injector.
+"""quality-stage.1 — Realistic Controlled Artifact & Corruption Injector.
 
 Implements physically grounded, parameterized, deterministic sEMG and multimodal
 corruption generators with exact sample-level and window-level ground-truth masks:

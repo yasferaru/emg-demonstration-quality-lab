@@ -286,7 +286,7 @@ def _build_hyser_derived_feature_blocks(X_mav_rms: np.ndarray, meta: pd.DataFram
     """Construct causal D1-D4 feature blocks from HySER's stored 250ms MAV/RMS envelopes.
 
     Note: The 100 permitted HySER trials store derived 512-dim MAV+RMS arrays
-    (raw 2048 Hz waveforms were deleted after Task 03 derivation; raw-waveform D1-D4
+    (raw 2048 Hz waveforms were deleted after pilot derivation; raw-waveform D1-D4
     is verified separately on `smoke/1dof_raw_finger1_sample1` and on ForceBand/Neuromotor).
     All trial-level causal history features strictly stay inside each trial boundary.
     """
@@ -295,7 +295,7 @@ def _build_hyser_derived_feature_blocks(X_mav_rms: np.ndarray, meta: pd.DataFram
     rms = X_mav_rms[:, 256:]
     eps = 1e-12
 
-    # D2 baseline (exact Task 05C 512 MAV+RMS) & D2 extended envelope descriptors
+    # D2 baseline (exact shift-diagnostics 512 MAV+RMS) & D2 extended envelope descriptors
     d2_base = X_mav_rms.copy()
     crest_proxy = rms / np.maximum(mav, eps)
     log_mav = np.log1p(np.maximum(mav, 0.0) * 1000.0)

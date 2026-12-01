@@ -1,6 +1,6 @@
 """D5 — Classical Regressor Suite with Matched Input Privileges & Zero Leakage.
 
-Wraps Task 05C/05D conditioning (`TrainOnlyFiniteColumnImputer -> StandardScaler
+Wraps shift-diagnostics/05D conditioning (`TrainOnlyFiniteColumnImputer -> StandardScaler
 -> FixedSymClipper -> optional TrainOnlyRegularizedSVD`) across all classical
 regression families:
   - Reference baselines: Training-Mean, Training-Median

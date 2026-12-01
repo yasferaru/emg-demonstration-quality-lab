@@ -4,9 +4,9 @@ Architectural alignment & access-blocker provenance audit vs. workspace EgoEMG
 reference (`output/methods/source_snapshots/egoemg_readme.source`, commit
 `6b6e4172b7141d78eda9983a919e6dcbf3a754df`):
   1. Raw EgoEMG and Kaiwu Kitchen datasets/checkpoints remain externally blocked
-     (`BLOCKED_EXTERNAL` per Task 05A/05B). No external acquisition or access
-     bypass is attempted; all Task 05H models are trained strictly from scratch
-     on accessible multimodal datasets verified in Task 05B (`ForceBand` RGB +
+     (`BLOCKED_EXTERNAL` per split-validation setup/05B). No external acquisition or access
+     bypass is attempted; all L3–L4 models are trained strictly from scratch
+     on accessible multimodal datasets verified in reader verification (`ForceBand` RGB +
      EMG, `putEMG` 576p RGB + EMG, `NinaPro DB5/DB2` CyberGlove + IMU + EMG, and
      `EMG-1 8ch-mocap` MCAP + IMU + EMG with explicit estimated-pose labeling).
   2. Captures the EgoEMG residual fusion paradigm (`EMGFormer` primary EMG

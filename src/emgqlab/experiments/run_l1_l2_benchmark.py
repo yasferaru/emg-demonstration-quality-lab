@@ -9,15 +9,15 @@ training/development splits only under matched sensor-free input privileges:
   - `zero_val_leakage = True`
   - `external_checkpoint_used = False`
 
-Benchmarks (aligned identically to Task 05E & Task 05F protocols):
+Benchmarks (aligned identically to D5 & D6–D7 protocols):
   1. ForceBand (`forceband_train_4block_cv`, raw 1000 Hz 8-ch EMG -> 5-finger force)
   2. emg2pose (`emg2pose_train_4block_20dof_cv`, raw 2000 Hz 16-ch EMG -> 20-DoF angles)
   3. HySER 2.0.0 — Exposure-clean 8-fold LOPO (`01-08`) & Permitted Dev (`01-08 -> 17-18`)
-     with train-only Task 05C conditioning (`StandardScaler -> zClip[-5,5] -> SVD`).
+     with train-only shift-diagnostics conditioning (`StandardScaler -> zClip[-5,5] -> SVD`).
 
 Saves:
-  - `output/task_05g/L1_L2_Benchmark.csv`
-  - `output/task_05g/L1_L2_Summary.md`
+  - `results/methods/L1_L2_Benchmark.csv`
+  - `reports/L1_L2_Summary.md`
 """
 
 from __future__ import annotations
@@ -446,7 +446,7 @@ def _condition_hyser_trials_train_only(
     eval_trials: list[dict[str, Any]],
     max_components: int = 32,
 ) -> tuple[list[np.ndarray], list[np.ndarray], int]:
-    """Fit Task 05C/05E conditioned SVD strictly on training trials and transform train/eval."""
+    """Fit shift-diagnostics/05E conditioned SVD strictly on training trials and transform train/eval."""
     X_tr_flat = np.vstack([t["X"] for t in train_trials])
     prep = TrainOnlyConditionedPreprocessor(
         clip_z=5.0,
@@ -1020,7 +1020,7 @@ def run_l1_l2_benchmark(write_outputs: bool = True) -> dict[str, Any]:
 
 
 def _load_baseline_reference_rows() -> dict[str, list[dict[str, Any]]]:
-    """Read pinned Task 05E and Task 05F baseline aggregate results directly from disk."""
+    """Read pinned D5 and D6–D7 baseline aggregate results directly from disk."""
     d5 = pd.read_csv(RESULTS_METHODS / "D5_Classical_Benchmark.csv")
     d67 = pd.read_csv(RESULTS_METHODS / "D6_D7_Benchmark.csv")
     refs: dict[str, list[dict[str, Any]]] = {}
@@ -1035,7 +1035,7 @@ def _load_baseline_reference_rows() -> dict[str, list[dict[str, Any]]]:
         r = sub.iloc[0]
         return {
             "label": label,
-            "source": "Task 05E",
+            "source": "D5",
             "mae": float(r["mae_primary"]),
             "rmse": float(r["rmse_primary"]),
             "r": float(r["corr_primary"]),
@@ -1048,7 +1048,7 @@ def _load_baseline_reference_rows() -> dict[str, list[dict[str, Any]]]:
         r = sub.iloc[0]
         return {
             "label": label,
-            "source": "Task 05F",
+            "source": "D6–D7",
             "mae": float(r["mae_primary"]),
             "rmse": float(r["rmse_primary"]),
             "r": float(r["corr_primary"]),
@@ -1086,14 +1086,14 @@ def _load_baseline_reference_rows() -> dict[str, list[dict[str, Any]]]:
 def _render_summary(bdf: pd.DataFrame, device_info: dict[str, Any]) -> str:
     refs = _load_baseline_reference_rows()
     lines = [
-        "# Task 05G — Learned Methods L1–L2 Scientific Comparison Summary",
+        "# L1–L2 — Learned Methods L1–L2 Scientific Comparison Summary",
         "",
         "All L1 and L2 neural sequence models were trained **strictly from scratch** inside permitted training folds under matched sensor-free input privileges (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`, `external_checkpoint_used=False`). No HySER confirmation arrays (`19–20`) or protected `Future_Evaluation_Reserve_Manifest.json` cohorts were touched.",
         "",
         "## 1. Checkpoint Provenance & Reference Architecture Audit",
         "",
         f"- **ForceBand EMG2Force Reference (`{FORCEBAND_REFERENCE_AUDIT['reference_source_dir']}`, commit `{FORCEBAND_REFERENCE_AUDIT['reference_commit'][:12]}`):** Local checkpoint `emg2force.ckpt` (`29,007,773` params, SHA-256 `{FORCEBAND_REFERENCE_AUDIT['reference_checkpoint_sha256'][:16]}...`) was audited and **NOT loaded** because (a) ForceBand recordings are described as its pretraining corpus with unverified membership, (b) `SpectroDINOEncoder` uses non-causal `center=True` reflection STFT, whole-window standardization, and bidirectional ViT attention, (c) `BasicTransformer` uses unmasked bidirectional self-attention, and (d) it uses unmatched 10-channel IMU + `use_prev_force` target-history inputs.",
-        f"- **emg2pose Reference (`{EMG2POSE_REFERENCE_AUDIT['reference_source_file']}`, commit `{EMG2POSE_REFERENCE_AUDIT['reference_commit'][:12]}`):** No local pre-trained checkpoint exists in the workspace. Reference `right_context` lookahead and `provide_initial_pos` ground-truth state anchoring were removed in Task 05G L2a/L2b.",
+        f"- **emg2pose Reference (`{EMG2POSE_REFERENCE_AUDIT['reference_source_file']}`, commit `{EMG2POSE_REFERENCE_AUDIT['reference_commit'][:12]}`):** No local pre-trained checkpoint exists in the workspace. Reference `right_context` lookahead and `provide_initial_pos` ground-truth state anchoring were removed in L1–L2 L2a/L2b.",
         f"- **Execution Environment:** PyTorch `{torch.__version__}`, benchmark device = `{device_info['benchmark_device']}` ({device_info['cpu_threads']} CPU threads; Apple Silicon MPS available = `{device_info['mps_available']}`"
         + (
             f", MPS L1 ForceBand block smoke latency = `{device_info['mps_l1_forceband_block_infer_ms']} ms`"
@@ -1102,7 +1102,7 @@ def _render_summary(bdf: pd.DataFrame, device_info: dict[str, Any]) -> str:
         )
         + "). CPU execution was selected for exact bit-level deterministic reproducibility.",
         "",
-        "## 2. Permitted Benchmark Comparisons vs. Task 05E / Task 05F Baselines",
+        "## 2. Permitted Benchmark Comparisons vs. D5 / D6–D7 Baselines",
         "",
     ]
 
@@ -1126,7 +1126,7 @@ def _render_summary(bdf: pd.DataFrame, device_info: dict[str, Any]) -> str:
             combined_rows.append(
                 {
                     "name": f"`{r['method']}`",
-                    "src": f"Task 05G (`{r['method_family']}`)",
+                    "src": f"L1–L2 (`{r['method_family']}`)",
                     "params": f"{int(r['n_params']):,}",
                     "ep": f"{r['selected_epochs']:.1f}",
                     "mae": float(r["mae_primary"]),
@@ -1170,10 +1170,10 @@ def _render_summary(bdf: pd.DataFrame, device_info: dict[str, Any]) -> str:
         [
             "## 3. Scientific Findings & Shift-Generalization Assessment",
             "",
-            f"- **ForceBand (Raw 1000 Hz, Chronological 4-Block CV):** `{fb_best_nn['method']}` (`{int(fb_best_nn['n_params']):,}` params, trained strictly from scratch on raw 8-ch EMG without hand-engineered D1–D7 features) achieves **`MAE = {fb_best_nn['mae_primary']:.3f}`** and **`RMSE = {fb_best_nn['rmse_primary']:.3f}`** (`r = {fb_best_nn['corr_primary']:.3f}`, `R² = {fb_best_nn['r2_primary']:.3f}`), outperforming Task 05E `causal_lag3_hist_gradient_boosting` (`MAE = 30.446`, `RMSE = 65.393`, `R² = 0.561`) and Task 05F `D1_D4_D6_D7_fused_hgb` (`MAE = 38.716`, `RMSE = 74.627`) on MAE and RMSE while trailing `causal_lag3_hist_gradient_boosting` on `r` and `R²`. Notably, L1's causal STFT front-end outperforms raw-waveform strided-conv L2a TCN (`MAE = 43.177`) and L2b GRU/LSTM (`44.172` / `44.555`) by ~34% MAE on 359 windows because spectral log-magnitude directly exposes zero-mean sEMG power envelopes without needing thousands of windows to learn bandpass filters from scratch.",
+            f"- **ForceBand (Raw 1000 Hz, Chronological 4-Block CV):** `{fb_best_nn['method']}` (`{int(fb_best_nn['n_params']):,}` params, trained strictly from scratch on raw 8-ch EMG without hand-engineered D1–D7 features) achieves **`MAE = {fb_best_nn['mae_primary']:.3f}`** and **`RMSE = {fb_best_nn['rmse_primary']:.3f}`** (`r = {fb_best_nn['corr_primary']:.3f}`, `R² = {fb_best_nn['r2_primary']:.3f}`), outperforming D5 `causal_lag3_hist_gradient_boosting` (`MAE = 30.446`, `RMSE = 65.393`, `R² = 0.561`) and D6–D7 `D1_D4_D6_D7_fused_hgb` (`MAE = 38.716`, `RMSE = 74.627`) on MAE and RMSE while trailing `causal_lag3_hist_gradient_boosting` on `r` and `R²`. Notably, L1's causal STFT front-end outperforms raw-waveform strided-conv L2a TCN (`MAE = 43.177`) and L2b GRU/LSTM (`44.172` / `44.555`) by ~34% MAE on 359 windows because spectral log-magnitude directly exposes zero-mean sEMG power envelopes without needing thousands of windows to learn bandpass filters from scratch.",
             f"- **emg2pose (Raw 2000 Hz, 20-DoF 4-Block CV):** Negative result. No neural or classical model beat the `training_median` reference (`MAE = 0.04318`); the best neural model, `{e2p_best_nn['method']}`, reaches `MAE = {e2p_best_nn['mae_primary']:.5f}`. Pooled `r`/`R²` across the 20 joints are matched by a constant predictor and are not reported as evidence; per-DoF `R²` is negative for every model (scripts/recompute_emg2pose_metrics.py). The bounded clip has only 125 valid 250 ms windows (~31 per held-out block); pose changes slowly relative to that, so each held-out block differs from training mainly by a posture offset that ~94 training windows cannot predict.",
             f"- **HySER 2.0.0 — Exposure-Clean 8-Fold LOPO (`01–08`):** Conditioned neural sequence models (`{lopo_best_nn['method']}` `MAE = {lopo_best_nn['mae_primary']:.5f} V`, `r = {lopo_best_nn['corr_primary']:.3f}`, `R² = {lopo_best_nn['r2_primary']:.3f}`) clearly beat `training_mean` (`0.05886 V`) by ~18% MAE, but exhibit higher variance and lower `R²` than classical kernel, tree, and biomechanical baselines (`svr_rbf_inner_cv` `0.04353 V`, `R² = 0.447`; `D2_D6_D7_fused_hgb` `0.04427 V`, `R² = 0.422`; `D6_biomechanics_hill_ridge` `0.04534 V`, `R² = 0.445`) when trained from scratch on only 70 trials across 7 subjects.",
-            f"- **HySER 2.0.0 — Severe Cross-Subject Shift (`01–08 -> 17–18`):** Task 05C train-only conditioning (`zClip[-5, 5] + SVD`) + Huber loss + strong weight decay + inner-fold early stopping prevents catastrophic extrapolation across all four neural architectures (all beat `training_mean` `0.03518 V`). `{dev_best_nn['method']}` achieves the lowest MAE (`{dev_best_nn['mae_primary']:.5f} V` vs. Task 05F `D6_D7_combined_hgb` `0.03039 V`), whereas `D6_D7_combined_hgb` retains substantially better `RMSE` (`0.04771 V` vs. `{dev_best_nn['rmse_primary']:.5f} V`), `r` (`0.606` vs. `{dev_best_nn['corr_primary']:.3f}`), and `R²` (`0.359` vs. `{dev_best_nn['r2_primary']:.3f}`), illustrating that Huber-trained neural models shrink peak-force excursions under severe inter-subject shift while biomechanically bounded ensembles preserve stronger variance explanation.",
+            f"- **HySER 2.0.0 — Severe Cross-Subject Shift (`01–08 -> 17–18`):** shift-diagnostics train-only conditioning (`zClip[-5, 5] + SVD`) + Huber loss + strong weight decay + inner-fold early stopping prevents catastrophic extrapolation across all four neural architectures (all beat `training_mean` `0.03518 V`). `{dev_best_nn['method']}` achieves the lowest MAE (`{dev_best_nn['mae_primary']:.5f} V` vs. D6–D7 `D6_D7_combined_hgb` `0.03039 V`), whereas `D6_D7_combined_hgb` retains substantially better `RMSE` (`0.04771 V` vs. `{dev_best_nn['rmse_primary']:.5f} V`), `r` (`0.606` vs. `{dev_best_nn['corr_primary']:.3f}`), and `R²` (`0.359` vs. `{dev_best_nn['r2_primary']:.3f}`), illustrating that Huber-trained neural models shrink peak-force excursions under severe inter-subject shift while biomechanically bounded ensembles preserve stronger variance explanation.",
             "",
         ]
     )

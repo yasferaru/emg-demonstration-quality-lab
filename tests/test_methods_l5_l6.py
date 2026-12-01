@@ -1,4 +1,4 @@
-"""Automated unit & regression tests for Task 05I (Learned Methods L5-L6).
+"""Automated unit & regression tests for L5–L6 (Learned Methods L5-L6).
 
 Verifies:
   1. Strict temporal causality (forward max_diff == 0.0 AND autograd max_future_grad == 0.0)
@@ -9,8 +9,8 @@ Verifies:
   3. Exact deterministic ODE sampling reproducibility (Euler & Heun) and valid positive
      predictive uncertainty spread (sigma_flow > 0 for M > 1) in L6.
   4. Provenance honesty & offline scope controls (no external checkpoints, no robot actuation).
-  5. Non-destructive preservation of 637 Task 04 snapshot files, 15 checked training samples,
-     Future_Evaluation_Reserve_Manifest.json SHA-256, and pinned Task 05C/05D/05E/05F/05G/05H artifacts.
+  5. Non-destructive preservation of 637 original HySER diagnostics snapshot files, 15 checked training samples,
+     Future_Evaluation_Reserve_Manifest.json SHA-256, and pinned shift-diagnostics/05D/05E/05F/05G/05H artifacts.
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ TASK_05G_DIR = LEGACY_OUTPUT_DIR / "task_05g"
 TASK_05H_DIR = LEGACY_OUTPUT_DIR / "task_05h"
 
 
-class TestTask05I(unittest.TestCase):
+class TestMethodsL5L6(unittest.TestCase):
     def test_01_l5_strict_causality_zeroshot_identity_and_frozen_backbone(self) -> None:
         set_deterministic_seed(11)
         m_seq = CausalNeuromotorPersonalizer(

@@ -1,4 +1,4 @@
-# Task 05F — D6 (Biomechanics) & D7 (Motor-Unit BSS) Scientific Summary
+# D6–D7 — D6 (Biomechanics) & D7 (Motor-Unit BSS) Scientific Summary
 
 All models and decompositions were fit strictly inside training folds (`zero_val_leakage=True`, `force_history=False`, `task_label_input=False`, `causal_only=True`) on permitted training/development splits only.
 
@@ -95,4 +95,4 @@ All models and decompositions were fit strictly inside training folds (`zero_val
 
 - **D6 (Hill-type phenomenological dynamics):** Because electrode-to-muscle anatomy, moment arms, MVC calibration, and N/V force scaling are unverified in source metadata, D6 acts as a strictly causal, bounded (`a(t) in [0, 1]`) neuromuscular temporal smoothing + non-negative synergy representation rather than a physically calibrated musculoskeletal inverse model.
 - **D7 (Convolutive FastICA motor-unit BSS):** Across both HD-sEMG (`HySER`, `GRABMyo`) and sparse wearable arrays (`ForceBand`, `emg2pose`, `EMG-1`, `putEMG`, `NinaPro`), regularized eigenvalue-floored whitening + FastICA extracts putative sparse neural-drive pulse trains cleanly with zero unexpected `NaN`s. `SIL` and `PNR` quantify internal peak-vs-background separation and do NOT establish intramuscular ground-truth motor-unit identity.
-- **Cross-subject generalization caveat:** While D7 unmixing filters are learned strictly on training folds (`zero_val_leakage=True`), fixed linear spatial unmixing filters are inherently sensitive to inter-subject electrode placement shifts; fusing D6+D7 with conditioned Task 05D/05E features and bounded tree ensembles provides stronger stability across subjects.
+- **Cross-subject generalization caveat:** While D7 unmixing filters are learned strictly on training folds (`zero_val_leakage=True`), fixed linear spatial unmixing filters are inherently sensitive to inter-subject electrode placement shifts; fusing D6+D7 with conditioned D1–D4/05E features and bounded tree ensembles provides stronger stability across subjects.

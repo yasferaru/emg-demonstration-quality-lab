@@ -1,4 +1,4 @@
-"""Automated headless end-to-end verification tests for Task 09 Interactive Web App.
+"""Automated headless end-to-end verification tests for app Interactive Web App.
 
 Verifies:
   1. Flask UI HTML rendering (all 4 tabs present, zero external http/https CDN links).
@@ -6,11 +6,11 @@ Verifies:
      `/api/artifacts-summary`, `/api/modality`, `/api/data-selection`) returns verified
      non-empty real-data artifacts with exact privilege flags and zero confirmation/reserve tokens.
   3. Live interactive `/api/inspect` endpoint executes controlled artifact injection,
-     live multi-signal `DemonstrationQualityScorer` triage, and Task 06 causal repair
+     live multi-signal `DemonstrationQualityScorer` triage, and quality-stage causal repair
      on ForceBand, NinaPro DB5, and HySER Dev (17-18), AND rejects non-permitted dataset keys (HTTP 400).
   4. HySER confirmation split refusal (`PermissionError`) and reserve manifest immutability.
-  5. 100% non-destructive preservation of 637 Task 04 snapshots, 15 checked Task 05B
-     samples, and all pinned Task 05C through Task 08 artifacts.
+  5. 100% non-destructive preservation of 637 original HySER diagnostics snapshots, 15 checked reader verification
+     samples, and all pinned shift-diagnostics through curation-stage artifacts.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ TASK_07_DIR = LEGACY_OUTPUT_DIR / "task_07_modality_ablations"
 TASK_08_DIR = LEGACY_OUTPUT_DIR / "task_08_data_selection"
 
 
-class TestTask09InteractiveApp(unittest.TestCase):
+class TestApp(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.flask_app = create_app()
@@ -85,20 +85,20 @@ class TestTask09InteractiveApp(unittest.TestCase):
         self.assertGreater(bm["n_filtered"], 250)
         self.assertTrue(all(row["calibration_shots_k"] == 0 for row in bm["rows"]))
 
-        # 3. Task 06 Artifact Summary
+        # 3. quality-stage Artifact Summary
         r_t6 = self.client.get("/api/artifacts-summary")
         self.assertEqual(r_t6.status_code, 200)
         t6 = r_t6.get_json()
         self.assertGreaterEqual(len(t6["controlled_detection"]), 20)
         self.assertGreaterEqual(len(t6["natural_audit"]), 7)
 
-        # 4. Task 07 Modality Ablations
+        # 4. fusion-stage Modality Ablations
         r_t7 = self.client.get("/api/modality?dataset_id=ForceBand")
         self.assertEqual(r_t7.status_code, 200)
         t7 = r_t7.get_json()
         self.assertGreaterEqual(t7["n_rows"], 15)
 
-        # 5. Task 08 Data Selection
+        # 5. curation-stage Data Selection
         r_t8 = self.client.get("/api/data-selection?dataset_id=ForceBand&pool_regime=corrupted_pool_40pct")
         self.assertEqual(r_t8.status_code, 200)
         t8 = r_t8.get_json()
@@ -193,7 +193,7 @@ class TestTask09InteractiveApp(unittest.TestCase):
             self.assertEqual(bad, [], msg=f"{label} preservation mismatch: {bad}")
 
     def test_06_clean_clone_synthetic_demo_fallback_mode(self) -> None:
-        """Verify the Task 09 app runs 100% cleanly on a public GitHub clone when
+        """Verify the app app runs 100% cleanly on a public GitHub clone when
         third-party raw dataset archives and Future_Evaluation_Reserve_Manifest.json are absent.
         """
         with mock.patch.dict(os.environ, {"EMG_APP_FORCE_DEMO_MODE": "1"}):

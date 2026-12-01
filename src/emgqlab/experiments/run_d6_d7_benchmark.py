@@ -4,16 +4,16 @@ Verifies D6 (Hill-type neuromuscular activation dynamics) and D7 (convolutive
 FastICA motor-unit BSS decomposition) across 9 representative permitted training
 branches (8 datasets: HySER, GRABMyo, ForceBand, emg2pose, EMG-1 3ch & 8ch,
 putEMG, NinaPro DB2, NinaPro DB5) and benchmarks D6 alone, D7 alone, D6+D7,
-and D6+D7 fused with Task 05D/05E conditioned features on:
+and D6+D7 fused with D1–D4/05E conditioned features on:
   1. HySER 2.0.0 — Exposure-clean 8-fold LOPO (01-08) & permitted dev (01-08 -> 17-18)
   2. ForceBand — Permitted training 4-block chronological CV (raw 1000 Hz)
   3. emg2pose — Permitted training 4-block 20-DoF CV (raw 2000 Hz)
   4. NinaPro DB5 — Permitted training subject 1, 3-fold rep-disjoint 12-class CV (raw 200 Hz)
 
 Saves:
-  - output/task_05f/D6_D7_Dataset_Verification.csv
-  - output/task_05f/D6_D7_Benchmark.csv
-  - output/task_05f/D6_D7_Summary.md
+  - results/methods/D6_D7_Dataset_Verification.csv
+  - results/methods/D6_D7_Benchmark.csv
+  - reports/D6_D7_Summary.md
 """
 
 from __future__ import annotations
@@ -504,7 +504,7 @@ def run_d6_d7_benchmark(write_outputs: bool = True) -> dict[str, Any]:
 
 def _render_summary(ver_df: pd.DataFrame, bdf: pd.DataFrame) -> str:
     lines = [
-        "# Task 05F — D6 (Biomechanics) & D7 (Motor-Unit BSS) Scientific Summary",
+        "# D6–D7 — D6 (Biomechanics) & D7 (Motor-Unit BSS) Scientific Summary",
         "",
         "All models and decompositions were fit strictly inside training folds (`zero_val_leakage=True`, `force_history=False`, `task_label_input=False`, `causal_only=True`) on permitted training/development splits only.",
         "",
@@ -555,7 +555,7 @@ def _render_summary(ver_df: pd.DataFrame, bdf: pd.DataFrame) -> str:
             "",
             "- **D6 (Hill-type phenomenological dynamics):** Because electrode-to-muscle anatomy, moment arms, MVC calibration, and N/V force scaling are unverified in source metadata, D6 acts as a strictly causal, bounded (`a(t) in [0, 1]`) neuromuscular temporal smoothing + non-negative synergy representation rather than a physically calibrated musculoskeletal inverse model.",
             "- **D7 (Convolutive FastICA motor-unit BSS):** Across both HD-sEMG (`HySER`, `GRABMyo`) and sparse wearable arrays (`ForceBand`, `emg2pose`, `EMG-1`, `putEMG`, `NinaPro`), regularized eigenvalue-floored whitening + FastICA extracts putative sparse neural-drive pulse trains cleanly with zero unexpected `NaN`s. `SIL` and `PNR` quantify internal peak-vs-background separation and do NOT establish intramuscular ground-truth motor-unit identity.",
-            "- **Cross-subject generalization caveat:** While D7 unmixing filters are learned strictly on training folds (`zero_val_leakage=True`), fixed linear spatial unmixing filters are inherently sensitive to inter-subject electrode placement shifts; fusing D6+D7 with conditioned Task 05D/05E features and bounded tree ensembles provides stronger stability across subjects.",
+            "- **Cross-subject generalization caveat:** While D7 unmixing filters are learned strictly on training folds (`zero_val_leakage=True`), fixed linear spatial unmixing filters are inherently sensitive to inter-subject electrode placement shifts; fusing D6+D7 with conditioned D1–D4/05E features and bounded tree ensembles provides stronger stability across subjects.",
             "",
         ]
     )

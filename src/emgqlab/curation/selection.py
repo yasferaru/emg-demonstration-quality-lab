@@ -1,6 +1,6 @@
-"""Task 08 — Training-Data Selection Under Matched Budgets.
+"""curation-stage — Training-Data Selection Under Matched Budgets.
 
-Evaluates whether EMG demonstration-quality signals from Tasks 05 & 06 improve
+Evaluates whether EMG demonstration-quality signals from the method benchmark and quality stage improve
 downstream model performance when selecting fixed training budgets
 B in {10%, 25%, 50%, 75%, 100%} of permitted training pools under strictly
 identical downstream model capacity, zero validation leakage, and zero held-out
@@ -9,18 +9,18 @@ confirmation/reserve exposure.
 Explicitly evaluates BOTH:
   - `clean_pool`: Unmodified training pool (audits whether aggressive filtering
     starves rare valid edge cases and harms cross-subject generalization).
-  - `corrupted_pool_40pct`: Training pool with 40% mixed Task 06 controlled
+  - `corrupted_pool_40pct`: Training pool with 40% mixed quality-stage controlled
     corruptions (simulates noisy real-world demonstration collection), evaluated
     strictly on clean held-out validation/CV folds.
 
 Selection strategies compared (all fit STRICTLY inside the training pool):
   1. `Random_Uniform` (5-seed mean +/- std baseline)
-  2. `D1_Integrity_TopK` (Task 05D/06 physical signal integrity ranking)
-  3. `OOD_05C_InDist_TopK` (Task 05C Mahalanobis / PCA-SPE in-distribution ranking)
-  4. `D7_MotorUnit_Quality_TopK` (Task 05F surface-BSS coherence ranking, waveform datasets)
-  5. `L4_MaskedRecon_TopK` (Task 05H TinyMyo masked-reconstruction error ranking)
-  6. `L6_FlowUncertainty_TopK` (Task 05I L6 sigma_flow posterior spread ranking, regression)
-  7. `Task06_Quality_Plus_Diversity` (Task 06 calibrated DemonstrationQualityScorer
+  2. `D1_Integrity_TopK` (D1–D4/06 physical signal integrity ranking)
+  3. `OOD_InDist_TopK` (shift-diagnostics Mahalanobis / PCA-SPE in-distribution ranking)
+  4. `D7_MotorUnit_Quality_TopK` (D6–D7 surface-BSS coherence ranking, waveform datasets)
+  5. `L4_MaskedRecon_TopK` (L3–L4 TinyMyo masked-reconstruction error ranking)
+  6. `L6_FlowUncertainty_TopK` (L5–L6 L6 sigma_flow posterior spread ranking, regression)
+  7. `Quality_Plus_Diversity` (quality-stage calibrated DemonstrationQualityScorer
      pre-filtering + deterministic farthest-point feature diversity selection)
 """
 
@@ -89,7 +89,7 @@ def select_quality_plus_diversity(
     k: int,
     candidate_multiplier: float = 1.5,
 ) -> np.ndarray:
-    """Select exact `k` indices by pre-filtering lowest-quality tail via Task 06 quality score
+    """Select exact `k` indices by pre-filtering lowest-quality tail via quality-stage quality score
     followed by deterministic greedy farthest-point (k-center) diversity sampling in
     standardized PCA space so rare valid edge cases are retained while corruptions are purged.
     """
@@ -220,9 +220,9 @@ def _score_training_pool_unsupervised(
 
     q_scores: dict[str, np.ndarray] = {
         "D1_Integrity_TopK": -d1.score(X_pool),
-        "OOD_05C_InDist_TopK": -ood.score(X_pool),
+        "OOD_InDist_TopK": -ood.score(X_pool),
         "L4_MaskedRecon_TopK": -l4.score(X_pool),
-        "Task06_Quality_TopK": t6_scorer.assess(X_pool).quality_score,
+        "Quality_TopK": t6_scorer.assess(X_pool).quality_score,
     }
     if d7 is not None:
         q_scores["D7_MotorUnit_Quality_TopK"] = -d7.score(X_pool)
@@ -382,14 +382,14 @@ def _evaluate_protocol_selection(
                     }
                 )
 
-                # 2. All quality Top-K selectors + Task06_Quality_Plus_Diversity
+                # 2. All quality Top-K selectors + Quality_Plus_Diversity
                 selectors: list[tuple[str, np.ndarray]] = [
                     (sname, select_top_k_quality(sv, k)) for sname, sv in sorted(q_scores.items())
                 ]
                 selectors.append(
                     (
-                        "Task06_Quality_Plus_Diversity",
-                        select_quality_plus_diversity(q_scores["Task06_Quality_TopK"], F_pool_feat, k),
+                        "Quality_Plus_Diversity",
+                        select_quality_plus_diversity(q_scores["Quality_TopK"], F_pool_feat, k),
                     )
                 )
 
@@ -560,7 +560,7 @@ def run_task_08_benchmark() -> dict[str, Any]:
 
 def _write_task_08_summary(df: pd.DataFrame) -> None:
     lines = [
-        "# Task 08 — Training-Data Selection Under Matched Budgets Summary",
+        "# curation-stage — Training-Data Selection Under Matched Budgets Summary",
         "",
         "All experiments compared selection strategies under **identical training window budgets** $B \\in \\{10\\%, 25\\%, 50\\%, 75\\%, 100\\%\\}$, identical downstream model capacity, and strict zero validation leakage (`causal_only=True`, `zero_val_leakage=True`, zero HySER `19–20` or reserve exposure). Every quality scorer was fit strictly unsupervised inside the training pool.",
         "",
@@ -604,9 +604,9 @@ def _write_task_08_summary(df: pd.DataFrame) -> None:
         "",
         "## 3. Honest Scientific Conclusions",
         "",
-        "1. **Strong Gains Under Corrupted Demonstration Pools:** When 40% of the training pool contains realistic sensor corruptions, quality-based selectors (`Task06_Quality_TopK`, `Task06_Quality_Plus_Diversity`, `D1_Integrity_TopK`, `OOD_05C_InDist_TopK`) push selected subset clean purity from `60%` (Random) up to `85%–100%`, substantially outperforming multi-seed Random Uniform at matched `25%–50%` budgets.",
-        "2. **Critical Edge-Case Starvation Audit on Clean Pools:** On *already clean* pools (`clean_pool`), naive pure in-distribution/top-quality filtering (`OOD_05C_InDist_TopK`, `D1_Integrity_TopK`) can **degrade performance relative to Random Uniform** at tight budgets (`10%–25%`) because discarding high-amplitude / rare physiological contractions starves the decoder of high-force peaks and underrepresented classes/subjects.",
-        "3. **Why Quality + Diversity Matters:** Combining Task 06 quality pre-filtering with greedy farthest-point diversity selection (`Task06_Quality_Plus_Diversity`) mitigates clean-pool edge-case starvation (maintaining high group/class/subject coverage) while still purging corrupted demonstrations in noisy pools.",
+        "1. **Strong Gains Under Corrupted Demonstration Pools:** When 40% of the training pool contains realistic sensor corruptions, quality-based selectors (`Quality_TopK`, `Quality_Plus_Diversity`, `D1_Integrity_TopK`, `OOD_InDist_TopK`) push selected subset clean purity from `60%` (Random) up to `85%–100%`, substantially outperforming multi-seed Random Uniform at matched `25%–50%` budgets.",
+        "2. **Critical Edge-Case Starvation Audit on Clean Pools:** On *already clean* pools (`clean_pool`), naive pure in-distribution/top-quality filtering (`OOD_InDist_TopK`, `D1_Integrity_TopK`) can **degrade performance relative to Random Uniform** at tight budgets (`10%–25%`) because discarding high-amplitude / rare physiological contractions starves the decoder of high-force peaks and underrepresented classes/subjects.",
+        "3. **Why Quality + Diversity Matters:** Combining quality pre-filtering with greedy farthest-point diversity selection (`Quality_Plus_Diversity`) mitigates clean-pool edge-case starvation (maintaining high group/class/subject coverage) while still purging corrupted demonstrations in noisy pools.",
     ]
     (REPORTS_DIR / "Data_Selection_Summary.md").write_text("\n".join(lines) + "\n")
 

@@ -1,7 +1,7 @@
-"""Task 05J — Unified Benchmark Harness & 13-Family Method Registry (D1-D7, L1-L6).
+"""unified benchmark — Unified Benchmark Harness & 13-Family Method Registry (D1-D7, L1-L6).
 
 Wraps every mathematical (D1-D7) and learned (L1-L6) method implemented across
-Tasks 05C-05I behind a single schema-validated registry and executable runner.
+method benchmark behind a single schema-validated registry and executable runner.
 Every live invocation strictly enforces:
   - `force_history = False`, `task_label_input = False`, `causal_only = True`
   - `zero_val_leakage = True`, `external_checkpoint_used = False`
@@ -216,7 +216,7 @@ METHOD_REGISTRY: dict[str, MethodSpec] = {
 
 
 class UnifiedBenchmarkHarness:
-    """Unified executable interface across all 13 Task 05 method families (D1-D7, L1-L6)."""
+    """Unified executable interface across all 13 method-benchmark method families (D1-D7, L1-L6)."""
 
     def __init__(self) -> None:
         self.registry = dict(METHOD_REGISTRY)

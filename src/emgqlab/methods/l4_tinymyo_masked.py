@@ -5,7 +5,7 @@ reference (`output/methods/source_snapshots/tinymyo_readme.source`,
 `tinymyo_card.source`, commit `d4484feccf62eeec666380cb55b5d5b1d517cd71`):
   1. No external TinyMyo checkpoint (`PulpBio/TinyMyo`, CC BY-ND 4.0) is loaded
      or downloaded because released checkpoints were pretrained on DB5/DB8/EPN/UCI
-     with unverified split overlap. All Task 05H L4 weights are pretrained
+     with unverified split overlap. All L3–L4 L4 weights are pretrained
      strictly from scratch on unlabeled training-fold EMG (`zero_val_leakage=True`,
      `external_checkpoint_used=False`).
   2. Mirrors TinyMyo's core inductive biases:

@@ -21,8 +21,8 @@ Benchmarks:
      Spearman/Pearson error-uncertainty correlation (`sigma_flow` vs `|y - y_hat|`).
 
 Saves:
-  - `output/task_05i/L5_L6_Benchmark.csv`
-  - `output/task_05i/L5_L6_Summary.md`
+  - `results/methods/L5_L6_Benchmark.csv`
+  - `reports/L5_L6_Summary.md`
 """
 
 from __future__ import annotations
@@ -421,7 +421,7 @@ def run_l5_l6_benchmark(write_outputs: bool = True) -> dict[str, Any]:
             tr_x, tr_y, "regression", n_epochs=32, lr=1.5e-3, weight_decay=5e-2, batch_size=16, seed=42 + idx_s,
         )
 
-        # K=0 full 10 trials reference (exact parity with Task 05E/05F/05G)
+        # K=0 full 10 trials reference (exact parity with D5/05F/05G)
         ev_tasks_all = np.concatenate([t["tasks"] for t in ev_t_all], axis=0)
         met_f0, inf_f0 = _eval_l5_model(
             pop_model, ev_x_all, [t["Y"].astype(np.float32) for t in ev_t_all], "regression", ym, ys, ev_tasks_all
@@ -483,7 +483,7 @@ def run_l5_l6_benchmark(write_outputs: bool = True) -> dict[str, Any]:
     )
     ev_dev_map = {t["trial_id"]: x for t, x in zip(va_trials_all, ev_x_dev_all)}
 
-    # K=0 full 20 dev trials (1,980 windows — exact match to Task 05F 0.03039 / Task 05G 0.02948)
+    # K=0 full 20 dev trials (1,980 windows — exact match to D6–D7 0.03039 / L1–L2 0.02948)
     ev_tasks_dev_all = np.concatenate([t["tasks"] for t in va_trials_all], axis=0)
     met_d0, inf_d0 = _eval_l5_model(
         pop_dev, ev_x_dev_all, [t["Y"].astype(np.float32) for t in va_trials_all], "regression", ym_d, ys_d, ev_tasks_dev_all
@@ -822,7 +822,7 @@ def run_l5_l6_benchmark(write_outputs: bool = True) -> dict[str, Any]:
 def _render_summary(bdf: pd.DataFrame) -> str:
     agg = bdf[bdf["is_aggregate"]].copy()
     lines = [
-        "# Task 05I — Learned Methods L5–L6 Scientific Comparison Summary",
+        "# L5–L6 — Learned Methods L5–L6 Scientific Comparison Summary",
         "",
         "All L5 (`CausalNeuromotorPersonalizer`) and L6 (`CausalEMGFlowMatcher`) models were trained **strictly from scratch** on permitted training/development splits under matched sensor-free controls (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`, `external_checkpoint_used=False`, `cal_eval_disjoint=True`).",
         "",
@@ -882,7 +882,7 @@ def _render_summary(bdf: pd.DataFrame) -> str:
             "## 4. Scientific Findings & Interpretation",
             "",
             "- **L5 Few-Shot Personalization vs. Cross-Day Non-Stationarity:** Updating ONLY the identity-initialized lightweight FiLM+LoRA adapter (`558–912` params, `< 1 s` CPU) with 100% frozen population backbone weights yields dramatic cross-user gains on **Meta Generic Neuromotor Wrist** (`MAE: 0.27375 -> 0.09155` at `K=1` [`-66.6%`] -> `0.07510` at `K=5` [`-72.6%`], `r: 0.430 -> 0.629`), consistent cross-day gains on **HySER 8-fold LOPO (`01–08`)** (`MAE: 0.04848 -> 0.04670 V` and `R²: 0.284 -> 0.384` at `K=1`, `0.04613 V` at `K=5`), and **`+8.08` Macro-F1** on **NinaPro DB5** once all 12 classes are represented (`K=12`: `0.6495 -> 0.7303`, whereas class-incomplete `K=3` calibration introduces partial-class bias to `0.4953`). Conversely, on severe-shift **HySER Dev (`17–18`)**, zero-shot `L5_ZeroShot_Full20` reaches `0.02953 V` (`r = 0.659`, `R² = 0.304`), while calibrating on Session 1 (`d1`) slightly degrades disjoint Session 2 (`d2`) (`0.02996 -> 0.03085–0.03542 V`), revealing non-stationary cross-day donning shift between `d1` and `d2` on subjects `17–18`.",
-            "- **L6 Force-Aware Conditional Flow Matching (Strongest Causal Force Decoder & Calibrated Uncertainty):** Optimal-transport conditional flow matching (`Heun-8` deterministic ODE, `force_history=False`, `causal_only=True`) sets **new best EMG-only regression performance** on **ForceBand** (`MAE = 21.853`, `RMSE = 48.624`, `r = 0.775`, `R² = 0.587` vs. Task 05G `L1` `28.607` and Task 05E `causal_lag3_hgb` `30.446`), **HySER 8-fold LOPO** (`MAE = 0.03443 V`, `r = 0.844`, `R² = 0.628` vs. Task 05E `svr_rbf` `0.04353 V` / `0.447` R²), and **HySER Dev (`01–08 -> 17–18`)** (`MAE = 0.02579 V`, `RMSE = 0.04109 V`, `r = 0.765`, `R² = 0.524` vs. Task 05F `D6_D7_combined_hgb` `0.03039 V` / `0.359` R²). An adversarial zero-EMG ablation on HySER confirmed that trial-timing positional priors account for only `R² = 0.0685`, whereas real EMG conditioning drives `+0.576` R² (`0.6447` on held-out `sub01`).",
+            "- **L6 Force-Aware Conditional Flow Matching (Strongest Causal Force Decoder & Calibrated Uncertainty):** Optimal-transport conditional flow matching (`Heun-8` deterministic ODE, `force_history=False`, `causal_only=True`) sets **new best EMG-only regression performance** on **ForceBand** (`MAE = 21.853`, `RMSE = 48.624`, `r = 0.775`, `R² = 0.587` vs. L1–L2 `L1` `28.607` and D5 `causal_lag3_hgb` `30.446`), **HySER 8-fold LOPO** (`MAE = 0.03443 V`, `r = 0.844`, `R² = 0.628` vs. D5 `svr_rbf` `0.04353 V` / `0.447` R²), and **HySER Dev (`01–08 -> 17–18`)** (`MAE = 0.02579 V`, `RMSE = 0.04109 V`, `r = 0.765`, `R² = 0.524` vs. D6–D7 `D6_D7_combined_hgb` `0.03039 V` / `0.359` R²). An adversarial zero-EMG ablation on HySER confirmed that trial-timing positional priors account for only `R² = 0.0685`, whereas real EMG conditioning drives `+0.576` R² (`0.6447` on held-out `sub01`).",
             "- **L6 Intrinsic Predictive Uncertainty (`sigma_flow`):** Posterior dispersion across `M = 8` deterministic-seed ODE draws correlates positively with true absolute error `|y - y_hat|` across **every single dataset**: **ForceBand** `Spearman = +0.731` (`Pearson = +0.495`), **HySER LOPO** `Spearman = +0.562` (`Pearson = +0.547`), **HySER Dev** `Spearman = +0.381` (`Pearson = +0.441`), and **emg2pose** `Spearman = +0.325` (`Pearson = +0.279`).",
             "",
         ]

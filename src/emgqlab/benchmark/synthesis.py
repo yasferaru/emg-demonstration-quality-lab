@@ -1,15 +1,15 @@
-"""Task 05K — Unified Master Benchmark Consolidation, Live 13-Family Verification & Scientific Synthesis.
+"""unified benchmark — Unified Master Benchmark Consolidation, Live 13-Family Verification & Scientific Synthesis.
 
-Consolidates all permitted-split aggregate benchmark records across Tasks 05C-05I
+Consolidates all permitted-split aggregate benchmark records across method benchmark
 into a canonical, schema-validated master table, runs live end-to-end verification
 across all 13 method families (D1-D7, L1-L6) via `UnifiedBenchmarkHarness`, and
-generates the publication-grade `Task_05_Comprehensive_Scientific_Report.md`.
+generates the publication-grade `Scientific_Report.md`.
 
 Saves:
-  - `output/task_05_closure/Task_05_Unified_Benchmark_Master.csv`
-  - `output/task_05_closure/Task_05_Protocol_Leaderboards.csv`
-  - `output/task_05_closure/Live_Cross_Method_Verification.csv`
-  - `output/task_05_closure/Task_05_Comprehensive_Scientific_Report.md`
+  - `results/methods/Unified_Benchmark_Master.csv`
+  - `results/methods/Protocol_Leaderboards.csv`
+  - `results/methods/Live_Cross_Method_Verification.csv`
+  - `reports/Scientific_Report.md`
 """
 
 from __future__ import annotations
@@ -162,13 +162,13 @@ def _classify_05f_family(method: str, raw_fam: str) -> str:
 
 
 def consolidate_master_benchmark() -> pd.DataFrame:
-    """Ingest all permitted aggregate rows from Tasks 05C-05I into canonical 24-col schema."""
+    """Ingest all permitted aggregate rows from method benchmark into canonical 24-col schema."""
     rows: list[dict[str, Any]] = []
 
     def _add(rec: dict[str, Any]) -> None:
         rows.append({c: rec.get(c, np.nan) for c in REQUIRED_SCHEMA_COLUMNS})
 
-    # 1. Task 05C — Conditioning_Shift_Benchmark.csv (aggregates)
+    # 1. shift-diagnostics — Conditioning_Shift_Benchmark.csv (aggregates)
     df_c = pd.read_csv(RESULTS_SHIFT / "Conditioning_Shift_Benchmark.csv")
     for _, r in df_c[df_c["is_aggregate"]].iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -198,7 +198,7 @@ def consolidate_master_benchmark() -> pd.DataFrame:
             "runtime_sec": float(r["fit_seconds"]),
         })
 
-    # 2. Task 05D — D1_D4_HySER_Dev_Summary.csv (all 22 rows are aggregates)
+    # 2. D1–D4 — D1_D4_HySER_Dev_Summary.csv (all 22 rows are aggregates)
     df_d = pd.read_csv(RESULTS_METHODS / "D1_D4_HySER_Dev_Summary.csv")
     for _, r in df_d.iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -228,7 +228,7 @@ def consolidate_master_benchmark() -> pd.DataFrame:
             "runtime_sec": np.nan,
         })
 
-    # 3. Task 05E — D5_Classical_Benchmark.csv (aggregates)
+    # 3. D5 — D5_Classical_Benchmark.csv (aggregates)
     df_e = pd.read_csv(RESULTS_METHODS / "D5_Classical_Benchmark.csv")
     for _, r in df_e[df_e["is_aggregate"]].iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -262,7 +262,7 @@ def consolidate_master_benchmark() -> pd.DataFrame:
             "runtime_sec": rt,
         })
 
-    # 4. Task 05F — D6_D7_Benchmark.csv (aggregates)
+    # 4. D6–D7 — D6_D7_Benchmark.csv (aggregates)
     df_f = pd.read_csv(RESULTS_METHODS / "D6_D7_Benchmark.csv")
     for _, r in df_f[df_f["is_aggregate"]].iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -295,7 +295,7 @@ def consolidate_master_benchmark() -> pd.DataFrame:
             "runtime_sec": rt,
         })
 
-    # 5. Task 05G — L1_L2_Benchmark.csv (aggregates)
+    # 5. L1–L2 — L1_L2_Benchmark.csv (aggregates)
     df_g = pd.read_csv(RESULTS_METHODS / "L1_L2_Benchmark.csv")
     for _, r in df_g[df_g["is_aggregate"]].iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -327,7 +327,7 @@ def consolidate_master_benchmark() -> pd.DataFrame:
             "runtime_sec": rt,
         })
 
-    # 6. Task 05H — L3_L4_Benchmark.csv (aggregates)
+    # 6. L3–L4 — L3_L4_Benchmark.csv (aggregates)
     df_h = pd.read_csv(RESULTS_METHODS / "L3_L4_Benchmark.csv")
     for _, r in df_h[df_h["is_aggregate"]].iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -366,7 +366,7 @@ def consolidate_master_benchmark() -> pd.DataFrame:
             "runtime_sec": rt,
         })
 
-    # 7. Task 05I — L5_L6_Benchmark.csv (aggregates)
+    # 7. L5–L6 — L5_L6_Benchmark.csv (aggregates)
     df_i = pd.read_csv(RESULTS_METHODS / "L5_L6_Benchmark.csv")
     for _, r in df_i[df_i["is_aggregate"]].iterrows():
         proto, split_t = _canonical_protocol(str(r["protocol"]))
@@ -470,9 +470,9 @@ def _render_scientific_report(
     live_df: pd.DataFrame,
 ) -> str:
     lines = [
-        "# Task 05 — Comprehensive Cross-Method Scientific Synthesis Report (D1–D7 & L1–L6)",
+        "# method-benchmark — Comprehensive Cross-Method Scientific Synthesis Report (D1–D7 & L1–L6)",
         "",
-        "This report consolidates all executable method implementations, permitted-split benchmarks, shift/extrapolation diagnostics, and live 13-family cross-method verifications completed across **Tasks 05A through 05L**. Every row in `Task_05_Unified_Benchmark_Master.csv` (`"
+        "This report consolidates all executable method implementations, permitted-split benchmarks, shift/extrapolation diagnostics, and live 13-family cross-method verifications completed across **the method benchmark through 05L**. Every row in `Unified_Benchmark_Master.csv` (`"
         + str(len(master))
         + "` schema-validated aggregate rows) strictly satisfies `force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`, and `external_checkpoint_used=False`, with zero exposure of HySER confirmation subjects (`19–20`) or protected `Future_Evaluation_Reserve_Manifest.json` cohorts.",
         "",
@@ -500,7 +500,7 @@ def _render_scientific_report(
             "",
             "| Protocol (Dataset / Units) | Historical / Naive Baseline | Best Mathematical (`D1`–`D7`) | Best Learned Zero-Shot (`L1`–`L6`, `K=0`) | Best Adapted / Multimodal (`L3` / `L5 K>0`) | Net Gain vs. Baseline |",
             "|---|---|---|---|---|---|",
-            "| **HySER 2.0.0 Dev Shift** (`01–08 -> 17–18`, Volts) | Task 04 Frozen Ridge `α=10`: **`0.35257 V`**; Train Mean: `0.03518 V` | `D6_D7_combined_hgb`: **`0.03039 V`** (`R²=0.359`, `r=0.606`) | **`L6_FlowMatch_Det_Heun8`**: **`0.02579 V`** (`RMSE=0.04109`, **`R²=0.524`**, `r=0.765`); `L1`: `0.02948 V` | `L5_ZeroShot_Full20`: `0.02953 V` (`d1->d2` shift limits `K>0` gain on `17–18`) | **`-26.7%`** vs. train mean; `-27.3%` vs. train-only conditioned Ridge (`zClip5+PCA95`, `0.03549 V`). The frozen unconditioned Ridge (`0.35257 V`, 10× the mean) is a diagnostic failure, not a baseline |",
+            "| **HySER 2.0.0 Dev Shift** (`01–08 -> 17–18`, Volts) | original HySER diagnostics Frozen Ridge `α=10`: **`0.35257 V`**; Train Mean: `0.03518 V` | `D6_D7_combined_hgb`: **`0.03039 V`** (`R²=0.359`, `r=0.606`) | **`L6_FlowMatch_Det_Heun8`**: **`0.02579 V`** (`RMSE=0.04109`, **`R²=0.524`**, `r=0.765`); `L1`: `0.02948 V` | `L5_ZeroShot_Full20`: `0.02953 V` (`d1->d2` shift limits `K>0` gain on `17–18`) | **`-26.7%`** vs. train mean; `-27.3%` vs. train-only conditioned Ridge (`zClip5+PCA95`, `0.03549 V`). The frozen unconditioned Ridge (`0.35257 V`, 10× the mean) is a diagnostic failure, not a baseline |",
             "| **HySER 2.0.0 Exposure-Clean LOPO** (`01–08`, Volts) | Ridge `α=10`: `0.08207 V`; Train Mean: `0.05886 V` | `D5 svr_rbf_inner_cv`: **`0.04353 V`** (`R²=0.447`); `D2_D6_D7_fused_hgb`: `0.04427 V` | **`L6_FlowMatch_Det_Heun8`**: **`0.03443 V`** (`RMSE=0.06001`, **`R²=0.628`**, `r=0.844`) | `L5_Personalize_K5` (`d1->d2`): **`0.04613 V`** (`K=1`: `R²=0.384` vs `K=0` `0.284`) | **`-41.5%`** vs. train mean; `-24.6%` vs. train-only conditioned Ridge (`0.04568 V`) |",
             "| **ForceBand** (`4-block CV`, 1000 Hz, Native Units) | Train Mean: `68.332`; Ridge `α=10`: `182.78` | `D5 causal_lag3_hgb`: **`30.446`** (`R²=0.561`, `r=0.762`); `D1_D4_D6_D7_hgb`: `38.716` | **`L6_FlowMatch_Det_Heun8`**: **`21.853`** (`RMSE=48.624`, **`R²=0.587`**, `r=0.775`); `L1`: `28.607` | `L3_EMGFormer_RGBFusion` (`30Hz RGB+EMG`): **`25.101`** (`RMSE=51.978`, `25.314` if vision dropped) | **`-68.0%`** vs. Mean (`-28.2%` vs. `causal_lag3_hgb`) |",
             "| **emg2pose** (`4-block 20-DoF CV`, 2000 Hz, Radians) | **Train Median: `0.04318`** (best MAE on this protocol) | `D1_D4_D6_D7_fused_ridge`: `0.04334` (per-DoF `R²=-0.499`) | `L2a_CausalEMGTCN`: `0.04469` (per-DoF `R²=-0.592`); `L6_Ens8`: `0.04807` | N/A (single-modality clip) | **Negative result:** no method beat the training median; per-DoF `R²` < 0 for all 21 models (pooled `R²≈0.93` is matched by a constant predictor) |",
@@ -510,19 +510,19 @@ def _render_scientific_report(
             "",
             "### 2.2 Why Conditioned, Biomechanical, and Flow-Matching Decoders Dominate Unconditioned Linear Baselines",
             "",
-            "1. **Root Cause of Linear Catastrophic Failure (Task 05C Reconciliation):** Unconditioned 512-ch HySER Ridge (`α = 10`) has design condition number `κ = 4,601.3` and effective rank `2.28`. Under cross-subject amplitude shift (`87%` of validation `17–18` windows exceed `|z| > 10`, `max |z| = 180.95`), linear weights explode to `0.35257 V` (`0.80204 V` on historical `19–20`). Train-only `zClip[-5, 5] + SVD(var=0.95)` cuts `κ` from `4,831 -> 16.4` and collapses LOPO error by `-44.3%` (`0.08207 -> 0.04568 V`).",
-            "2. **Bounded Nonlinear Representations Resist Amplitude Shift (Tasks 05E–05F):** Bounded tree leaves (`RF`, `HGB`), Hill-type `[0, 1]` Buchanan activations (`D6`), and burst-bounded FastICA projections (`D7`) cap tail excursions before readout, bringing HySER Dev MAE down to `0.03039 V` (`R² = 0.359`).",
-            "3. **Time-Frequency Inductive Bias vs. Raw Waveforms in Low-Data Regimes (Task 05G):** On 359 raw 1000 Hz ForceBand windows, `L1_CausalSpectrogramTransformer` (`44.9k` params, causal STFT log-magnitude) reaches `28.607` MAE vs. raw-waveform strided-conv `L2a/L2b` (`43.18–44.56`), because STFT immediately exposes bandlimited sEMG power envelopes without needing thousands of windows to learn bandpass filters.",
-            "4. **Optimal-Transport Flow Matching as a Causal Trajectory Regularizer (Task 05I):** `L6_CausalEMGFlowMatcher` combines stochastic Gaussian OT-CFM training (implicit manifold/Jacobian regularization) with 8 iterative Heun ODE steps through a left-padded causal 1D conv vector field (`force_history=False`). This yields smooth, physiologically plausible multi-finger force trajectories that beat every prior EMG-only model on ForceBand (`21.853` MAE, `R² = 0.587`), HySER LOPO (`0.03443 V`, `R² = 0.628`), and HySER Dev (`0.02579 V`, `R² = 0.524`). An adversarial zero-EMG ablation on HySER verified that trial-timing priors contribute only `R² = 0.0685`, while real EMG conditioning drives `+0.576` R².",
+            "1. **Root Cause of Linear Catastrophic Failure (shift-diagnostics Reconciliation):** Unconditioned 512-ch HySER Ridge (`α = 10`) has design condition number `κ = 4,601.3` and effective rank `2.28`. Under cross-subject amplitude shift (`87%` of validation `17–18` windows exceed `|z| > 10`, `max |z| = 180.95`), linear weights explode to `0.35257 V` (`0.80204 V` on historical `19–20`). Train-only `zClip[-5, 5] + SVD(var=0.95)` cuts `κ` from `4,831 -> 16.4` and collapses LOPO error by `-44.3%` (`0.08207 -> 0.04568 V`).",
+            "2. **Bounded Nonlinear Representations Resist Amplitude Shift (method benchmark):** Bounded tree leaves (`RF`, `HGB`), Hill-type `[0, 1]` Buchanan activations (`D6`), and burst-bounded FastICA projections (`D7`) cap tail excursions before readout, bringing HySER Dev MAE down to `0.03039 V` (`R² = 0.359`).",
+            "3. **Time-Frequency Inductive Bias vs. Raw Waveforms in Low-Data Regimes (L1–L2):** On 359 raw 1000 Hz ForceBand windows, `L1_CausalSpectrogramTransformer` (`44.9k` params, causal STFT log-magnitude) reaches `28.607` MAE vs. raw-waveform strided-conv `L2a/L2b` (`43.18–44.56`), because STFT immediately exposes bandlimited sEMG power envelopes without needing thousands of windows to learn bandpass filters.",
+            "4. **Optimal-Transport Flow Matching as a Causal Trajectory Regularizer (L5–L6):** `L6_CausalEMGFlowMatcher` combines stochastic Gaussian OT-CFM training (implicit manifold/Jacobian regularization) with 8 iterative Heun ODE steps through a left-padded causal 1D conv vector field (`force_history=False`). This yields smooth, physiologically plausible multi-finger force trajectories that beat every prior EMG-only model on ForceBand (`21.853` MAE, `R² = 0.587`), HySER LOPO (`0.03443 V`, `R² = 0.628`), and HySER Dev (`0.02579 V`, `R² = 0.524`). An adversarial zero-EMG ablation on HySER verified that trial-timing priors contribute only `R² = 0.0685`, while real EMG conditioning drives `+0.576` R².",
             "5. **Honest Negative / Nuanced Transfer Findings:** (a) In-fold bidirectional `L4` TinyMyo MAE pretraining without an external unlabeled corpus slightly trails from-scratch causal training across all 4 bounded datasets due to bidirectional-to-causal attention shift and small data scale; (b) `L5` few-shot adaptation dramatically helps cross-user wrist (`-72.6%`) and LOPO HySER (`R²: 0.284 -> 0.384`), but partial-class calibration (`K=3` on 12-class DB5) induces class bias and cross-day donning shift (`d1 -> d2` on HySER `17–18`) can attenuate single-day adaptation.",
             "",
             "---",
             "",
-            "## 3. Demonstration-Quality & Out-of-Distribution Signals: Scientific Foundation for Task 06",
+            "## 3. Demonstration-Quality & Out-of-Distribution Signals: Scientific Foundation for quality-stage",
             "",
-            "Task 05 established **six complementary, strictly train-fit, causal signal-quality & OOD indicators** ready to power **Task 06 (Artifact Detection, Annotation & Intervention)**:",
+            "method-benchmark established **six complementary, strictly train-fit, causal signal-quality & OOD indicators** ready to power **quality-stage (Artifact Detection, Annotation & Intervention)**:",
             "",
-            "| Quality / OOD Indicator | Source Family | Quantitative Validation in Task 05 | Role in Task 06 |",
+            "| Quality / OOD Indicator | Source Family | Quantitative Validation in method-benchmark | Role in quality-stage |",
             "|---|---|---|---|",
             "| **Monotonic Fault Descriptors** (`rail`, `flatline`, `50/60 Hz hum`, `spikes`, `corr_collapse`) | `D1` (05D) | **`9 / 9`** synthetic fault regimes monotonic (`Spearman = ±1.0`); surfaced real DB6 dead channels & putEMG 50 Hz hum | Deterministic rule/feature detector & fault-type classifier |",
             "| **Non-Rail Burst vs. Digital Endpoint Separation** | `05C` + `D1` | **`95.3%`** (`61/64`) of HySER extreme-RMS excursions are non-rail bursts (`<5%` rail energy), not digital clipping | Prevents false rail-clipping interventions on genuine high-amplitude bursts |",
@@ -557,12 +557,12 @@ def _render_scientific_report(
             "",
             "---",
             "",
-            "## 5. Explicit Scope, Limitations & Readiness for Task 06",
+            "## 5. Explicit Scope, Limitations & Readiness for quality-stage",
             "",
             "1. **External Access Blockers Honored (Zero Bypass):** `EgoEMG` (Baidu errno 112), `Kaiwu Kitchen` (HTTP 404 / `PERMISSION NO ACCESS`), and `NinaPro DB6` eye/scene-video (absent from checked archive) remain `BLOCKED_EXTERNAL`.",
             "2. **Unverified Physical Calibrations & Label Provenance:** HySER force targets are uncalibrated Volts (V); ForceBand force is in native sensor units; `emg2pose` joint angles are inverse-kinematic estimates; `EMG-1` supplement pose columns are explicitly tagged estimated model predictions (`estimated_model_predictions_not_independent_ground_truth`); `D6` biomechanics is a phenomenological bounded dynamical model rather than an anatomically calibrated musculoskeletal inverse solver; `D7` `SIL`/`PNR` measure internal BSS separation rather than intramuscular motor-unit ground truth; and `L6` evaluates offline EMG decoding only (zero robot actuation).",
-            "3. **Historical Provenance Exceptions Quarantined:** Five pre-existing historical exceptions (four SHA-256 mismatches + one missing audit list from before Task 05A) remain quarantined and excluded from all scientific dependencies.",
-            "4. **Zero Confirmation / Reserve Exposure:** HySER confirmation subjects `19–20` and all protected `Future_Evaluation_Reserve_Manifest.json` cohorts remain untouched (reserve SHA-256 verified unchanged). Task 05 results are permitted training/development comparisons establishing the complete, verified method library and OOD/quality toolkit ready for **Task 06**.",
+            "3. **Historical Provenance Exceptions Quarantined:** Five pre-existing historical exceptions (four SHA-256 mismatches + one missing audit list from before split-validation setup) remain quarantined and excluded from all scientific dependencies.",
+            "4. **Zero Confirmation / Reserve Exposure:** HySER confirmation subjects `19–20` and all protected `Future_Evaluation_Reserve_Manifest.json` cohorts remain untouched (reserve SHA-256 verified unchanged). method-benchmark results are permitted training/development comparisons establishing the complete, verified method library and OOD/quality toolkit ready for **quality-stage**.",
             "",
         ]
     )

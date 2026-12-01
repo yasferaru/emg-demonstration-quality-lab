@@ -733,7 +733,7 @@ def run_conditioning_benchmark(write_outputs: bool = True) -> dict[str, Any]:
                     "force_history": False,
                     "task_label_input": False,
                     "zero_val_leakage": True,
-                    "exposure_note": "bounded local training recordings verified in Task 05B; zero reserve exposure",
+                    "exposure_note": "bounded local training recordings verified in reader verification; zero reserve exposure",
                 }
                 rows.append(rec)
                 f_recs.append(rec)

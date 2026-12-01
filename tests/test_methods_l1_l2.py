@@ -1,4 +1,4 @@
-"""Automated unit & regression tests for Task 05G (Learned Methods L1-L2).
+"""Automated unit & regression tests for L1–L2 (Learned Methods L1-L2).
 
 Verifies:
   1. Strict mathematical causality (forward perturbation max_diff == 0.0 AND
@@ -9,9 +9,9 @@ Verifies:
      normalizers and LeakageSafeSequenceTrainer.
   4. Deterministic weight initialization, training, and inference reproducibility.
   5. Checkpoint provenance honesty & matched input privilege flags.
-  6. Non-destructive preservation of 637 Task 04 snapshot files, 15 checked
+  6. Non-destructive preservation of 637 original HySER diagnostics snapshot files, 15 checked
      training samples, Future_Evaluation_Reserve_Manifest.json SHA-256, and
-     pinned Task 05C, 05D, 05E, and 05F artifacts.
+     pinned shift-diagnostics, 05D, 05E, and 05F artifacts.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ TASK_05E_DIR = LEGACY_OUTPUT_DIR / "task_05e"
 TASK_05F_DIR = LEGACY_OUTPUT_DIR / "task_05f"
 
 
-class TestTask05G(unittest.TestCase):
+class TestMethodsL1L2(unittest.TestCase):
     def test_01_l1_strict_causality_raw_and_window_pooled(self) -> None:
         set_deterministic_seed(11)
         m_raw = CausalSpectrogramTransformer(
@@ -310,7 +310,7 @@ class TestTask05G(unittest.TestCase):
 
     @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_09_preservation_of_all_prior_artifacts(self) -> None:
-        # 637 Task 04 snapshot files
+        # 637 original HySER diagnostics snapshot files
         with (DEV_DIAGNOSTICS_DIR / "current_original_output_snapshot.csv").open(newline="") as f:
             snap_rows = list(csv.DictReader(f))
         self.assertEqual(len(snap_rows), 637)
@@ -328,7 +328,7 @@ class TestTask05G(unittest.TestCase):
             self.assertTrue(fp.is_file(), msg=f"Missing sample: {j['path']}")
             self.assertEqual(sha256_file(fp), j["sha256_expected"], msg=f"Modified sample: {j['path']}")
 
-        # Pinned Task 05C, 05D, 05E, 05F artifacts
+        # Pinned shift-diagnostics, 05D, 05E, 05F artifacts
         for label, d in [
             ("05C", TASK_05C_DIR),
             ("05D", TASK_05D_DIR),

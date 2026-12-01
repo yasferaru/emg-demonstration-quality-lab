@@ -7,7 +7,7 @@ commit `4e02176289acb3b70121ead16f3d1272a0b0d67d`):
      physical robot, embodiment retargeting, and task-outcome supervision, which
      is explicitly `NOT_EVALUABLE_ON_CURRENT_DATA` (no robot actuation is
      claimed or performed here).
-  2. Task 05I L6 implements **Force-Aware Conditional Flow Matching** for offline
+  2. L5–L6 L6 implements **Force-Aware Conditional Flow Matching** for offline
      causal EMG-to-Force / EMG-to-Kinematics trajectory decoding and predictive
      uncertainty quantification (`CausalEMGFlowMatcher`):
      - **Optimal-Transport / Rectified Conditional Flow Path:**

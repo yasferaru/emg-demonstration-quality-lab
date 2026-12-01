@@ -1,4 +1,4 @@
-"""Automated unit & integration tests for Task 07 (Matched Modality-Utility Ablations).
+"""Automated unit & integration tests for fusion-stage (Matched Modality-Utility Ablations).
 
 Verifies:
   1. Exact temporal causality (`max_forward_diff == 0.0` AND `max_future_grad == 0.0`)
@@ -8,9 +8,9 @@ Verifies:
      coverage of all 5 accessible multimodal datasets and all 7 stress conditions, and
      explicit EMG-1 estimated-pose provenance tag.
   3. Zero confirmation / reserve exposure (`PermissionError` on HySER confirmation_test,
-     no forbidden tokens in Task 07 CSV/MD, immutable reserve SHA-256).
-  4. 100% non-destructive preservation of 637 Task 04 snapshots, 15 checked Task 05B
-     samples, and all pinned Task 05C through Task 06 artifacts.
+     no forbidden tokens in fusion-stage CSV/MD, immutable reserve SHA-256).
+  4. 100% non-destructive preservation of 637 original HySER diagnostics snapshots, 15 checked reader verification
+     samples, and all pinned shift-diagnostics through quality-stage artifacts.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ TASK_05_CLOSURE_DIR = LEGACY_OUTPUT_DIR / "task_05_closure"
 TASK_06_DIR = LEGACY_OUTPUT_DIR / "task_06_artifacts"
 
 
-class TestTask07ModalityAblations(unittest.TestCase):
+class TestFusion(unittest.TestCase):
     def test_01_matched_models_strict_causality(self) -> None:
         res = verify_matched_models_strictly_causal(seed=707)
         self.assertTrue(res["strictly_causal"], msg=str(res))

@@ -1,17 +1,17 @@
-"""Automated unit & integration tests for Tasks 05J-05L (Task 05 Closure).
+"""Automated unit & integration tests for method benchmark (method-benchmark Closure).
 
 Verifies:
   1. Complete 13-family method registry (D1-D7, L1-L6) with verified module paths,
      causality guarantees, and leakage controls.
   2. Fail-closed 24-column schema validator rejecting missing columns, privilege
      violations, confirmation/reserve leakage tokens, and misconfigured K-shot flags.
-  3. Master benchmark CSV (Task_05_Unified_Benchmark_Master.csv), Protocol Leaderboards
-     (Task_05_Protocol_Leaderboards.csv), and Live 13-Family Verification CSV
+  3. Master benchmark CSV (Unified_Benchmark_Master.csv), Protocol Leaderboards
+     (Protocol_Leaderboards.csv), and Live 13-Family Verification CSV
      (Live_Cross_Method_Verification.csv) schema compliance, coverage, and regime separation.
   4. Live causality spot checks across all learned method families (L1-L6).
   5. HySER confirmation split refusal (PermissionError) and reserve manifest immutability.
-  6. Full non-destructive preservation of 637 Task 04 snapshot files, 15 checked training
-     samples, and all pinned Task 05C/05D/05E/05F/05G/05H/05I artifacts.
+  6. Full non-destructive preservation of 637 original HySER diagnostics snapshot files, 15 checked training
+     samples, and all pinned shift-diagnostics/05D/05E/05F/05G/05H/05I artifacts.
 """
 
 from __future__ import annotations
@@ -92,7 +92,7 @@ def _valid_sample_row(family: str = "L6", cal_k: int = 0) -> dict:
     }
 
 
-class TestTask05Closure(unittest.TestCase):
+class TestUnifiedBenchmark(unittest.TestCase):
     def test_01_registry_covers_all_13_families_and_existing_modules(self) -> None:
         harness = UnifiedBenchmarkHarness()
         registered = harness.list_methods()
@@ -237,7 +237,7 @@ class TestTask05Closure(unittest.TestCase):
 
     @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_06_full_nondestructive_preservation_04_through_05i(self) -> None:
-        # 637 Task 04 snapshot files
+        # 637 original HySER diagnostics snapshot files
         with (DEV_DIAGNOSTICS_DIR / "current_original_output_snapshot.csv").open(newline="") as f:
             snap_rows = list(csv.DictReader(f))
         self.assertEqual(len(snap_rows), 637)
@@ -248,7 +248,7 @@ class TestTask05Closure(unittest.TestCase):
         ]
         self.assertEqual(snap_bad, [])
 
-        # 15 checked Task 05B training samples
+        # 15 checked reader verification training samples
         jobs = json.loads((READER_SAMPLES_DIR / "more/fetch_results.json").read_text())
         checked = [j for j in jobs if j.get("status") == "HASH_VERIFIED"]
         self.assertEqual(len(checked), 15)

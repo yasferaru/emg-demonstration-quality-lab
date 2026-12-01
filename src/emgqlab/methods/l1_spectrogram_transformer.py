@@ -18,7 +18,7 @@ This module implements a compact, deterministic, 100% strictly causal PyTorch
 Spectrogram Transformer (`CausalSpectrogramTransformer`) under matched privileges:
   - `CausalSTFTFrontEnd`: left-padded causal STFT log-magnitude spectrogram (no
     future sample padding) + optional causal RMS envelope + train-only channel/
-    frequency standardization and symmetric z-clipping (informed by Task 05C).
+    frequency standardization and symmetric z-clipping (informed by shift-diagnostics).
   - `CausalTransformerEncoder`: sinusoidal positional encoding + explicit upper-
     triangular causal multi-head self-attention mask blocking all `j > i` +
     pre-LN residual MLP blocks + linear prediction head.

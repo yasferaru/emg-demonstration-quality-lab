@@ -27,8 +27,8 @@ Benchmarks:
        powerline hum, single-channel dropout/spike) on ForceBand and NinaPro DB5 (`AUROC` + separation ratio).
 
 Saves:
-  - `output/task_05h/L3_L4_Benchmark.csv`
-  - `output/task_05h/L3_L4_Summary.md`
+  - `results/methods/L3_L4_Benchmark.csv`
+  - `reports/L3_L4_Summary.md`
 """
 
 from __future__ import annotations
@@ -1231,13 +1231,13 @@ def run_l3_l4_benchmark(write_outputs: bool = True) -> dict[str, Any]:
 def _render_summary(bdf: pd.DataFrame, audits: dict[str, Any]) -> str:
     agg = bdf[bdf["is_aggregate"]].copy()
     lines = [
-        "# Task 05H — Learned Methods L3–L4 Scientific Comparison Summary",
+        "# L3–L4 — Learned Methods L3–L4 Scientific Comparison Summary",
         "",
         "All L3 (`CausalEMGFormerFusion`) and L4 (`TinyMyo` Masked Autoencoder + `CausalTinyMyoPredictor`) models were trained **strictly from scratch** inside permitted training folds (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`, `external_checkpoint_used=False`). Raw EgoEMG and Kaiwu Kitchen remain externally blocked (`BLOCKED_EXTERNAL`) and were not accessed.",
         "",
         "## 1. Access-Blocker Compliance, Provenance & Multimodal Stream Alignment",
         "",
-        f"- **EgoEMG Reference (`{EGOEMG_REFERENCE_AUDIT['reference_source_file']}`, commit `{EGOEMG_REFERENCE_AUDIT['reference_commit'][:12]}`):** External dataset/checkpoints remain `BLOCKED_EXTERNAL`. Evaluated L3 residual multimodal fusion on 5 accessible Task 05B-verified multimodal datasets.",
+        f"- **EgoEMG Reference (`{EGOEMG_REFERENCE_AUDIT['reference_source_file']}`, commit `{EGOEMG_REFERENCE_AUDIT['reference_commit'][:12]}`):** External dataset/checkpoints remain `BLOCKED_EXTERNAL`. Evaluated L3 residual multimodal fusion on 5 accessible method benchmarkverified multimodal datasets.",
         f"- **TinyMyo Reference (`{TINYMYO_REFERENCE_AUDIT['reference_source_files'][0]}`, commit `{TINYMYO_REFERENCE_AUDIT['reference_commit'][:12]}`, `{TINYMYO_REFERENCE_AUDIT['reference_license']}`):** External checkpoints NOT loaded due to unverified split overlap; pretrained strictly on unlabeled training-fold EMG.",
         f"- **ForceBand RGB Video Alignment:** `{audits['forceband_rgb']['n_decoded_frames']}` real RGB frames (`{audits['forceband_rgb']['fps_nominal']} Hz`, `{audits['forceband_rgb']['ts_min_s']:.2f}–{audits['forceband_rgb']['ts_max_s']:.2f} s`), `{audits['forceband_rgb']['causal_windows_matched']}/{audits['forceband_rgb']['total_windows']}` windows causally matched (`vid_ts <= win_end_ts`).",
         f"- **putEMG 576p RGB Video & Depth Audit:** `{audits['putemg_576p_rgb']['n_decoded_frames']}` real 576p RGB frames causally aligned to matching participant 03 `putemg.hdf5` (`36/36` 100 ms windows). Separate `{audits['putemg_depth_archive']['archive']}` verified `{audits['putemg_depth_archive']['n_depth_pngs']}` readable depth PNGs (`{audits['putemg_depth_archive']['recording_identity']}`) and intentionally NOT cross-paired with participant 03.",
@@ -1316,7 +1316,7 @@ def _render_summary(bdf: pd.DataFrame, audits: dict[str, Any]) -> str:
         [
             "## 5. Scientific Findings & Interpretation",
             "",
-            "- **L3 Multimodal Residual Gain & Graceful Missing-Vision Fallback:** Gated causal residual fusion consistently improves over EMG-only when clean auxiliary vision/kinematic/IMU streams are present: **ForceBand** RGB+EMG reaches `MAE = 25.101` (`RMSE = 51.978`) vs. EMG-only `25.482` (also improving on Task 05G `L1` `28.607` and Task 05E `causal_lag3_hgb` `30.446`); **NinaPro DB5** jumps `+10.99` Macro-F1 (`0.8011 -> 0.9110`, `92.27%` Acc); **NinaPro DB2** jumps `+9.76` Macro-F1 (`0.6999 -> 0.7975`, `80.64%` Acc); and **EMG-1 8ch-mocap** reduces estimated-pose error from `5.612` to `5.443 deg`. Modality-dropout training (`p = 0.25`) + zero-gate masking guarantees exact bit-for-bit EMG-only fallback when auxiliary streams are dropped or `NaN`-corrupted, and strong resilience even under unflagged `3σ` Gaussian auxiliary corruption.",
+            "- **L3 Multimodal Residual Gain & Graceful Missing-Vision Fallback:** Gated causal residual fusion consistently improves over EMG-only when clean auxiliary vision/kinematic/IMU streams are present: **ForceBand** RGB+EMG reaches `MAE = 25.101` (`RMSE = 51.978`) vs. EMG-only `25.482` (also improving on L1–L2 `L1` `28.607` and D5 `causal_lag3_hgb` `30.446`); **NinaPro DB5** jumps `+10.99` Macro-F1 (`0.8011 -> 0.9110`, `92.27%` Acc); **NinaPro DB2** jumps `+9.76` Macro-F1 (`0.6999 -> 0.7975`, `80.64%` Acc); and **EMG-1 8ch-mocap** reduces estimated-pose error from `5.612` to `5.443 deg`. Modality-dropout training (`p = 0.25`) + zero-gate masking guarantees exact bit-for-bit EMG-only fallback when auxiliary streams are dropped or `NaN`-corrupted, and strong resilience even under unflagged `3σ` Gaussian auxiliary corruption.",
             "- **L4 Masked-Reconstruction Anomaly / Demonstration-Quality Detection:** Pretrained strictly on clean training-fold EMG (`zero_val_leakage=True`), TinyMyo's deterministic 2-pass masked reconstruction error strongly separates clean vs. synthetically corrupted EMG across all 4 fault regimes: **`AUROC = 0.9787`** (`6.77x` separation, `1.0000` on clipping/noise/hum) on **NinaPro DB5** and **`AUROC = 0.8805`** (`2.72x` separation) on **ForceBand**.",
             "- **L4 Pretrain-vs-Scratch Supervised Transfer (Honest Bounded-Data Finding):** When self-supervised bidirectional MAE pretraining is restricted strictly to the same small labeled training folds (zero external pretraining corpus) and transferred to a strictly causal (`j > i` masked) downstream encoder, `L4_TinyMyo_Pretrained_FT` slightly trails `L4_TinyMyo_Scratch` across ForceBand (`54.02` vs `50.25`), HySER LOPO (`0.0558` vs `0.0540 V`), HySER Dev (`0.0339` vs `0.0322 V`), and DB5 (`0.6771` vs `0.7123` Macro-F1). This highlights two real structural bottlenecks for small-scale EMG foundation-model transfer: (1) bidirectional-to-causal attention shift during transfer, and (2) insufficient unlabeled pretraining scale when restricted to single-fold bounded datasets.",
             "",

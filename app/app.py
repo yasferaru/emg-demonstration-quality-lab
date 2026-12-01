@@ -1,13 +1,13 @@
-"""Task 09 — Scientifically Grounded Local Interactive EMG Benchmark & Quality Web App.
+"""app — Scientifically Grounded Local Interactive EMG Benchmark & Quality Web App.
 
 Self-contained Flask application (zero external network/CDN calls) exposing 4 interactive views:
-  - Tab 1: Scientific Overview & Reproducibility Ledger (Tasks 00-09, hashes, blockers, controls)
-  - Tab 2: Interactive Demonstration Quality & Artifact Inspector (live Task 06 injection/scoring/repair)
-  - Tab 3: Cross-Method Benchmark Explorer (D1-D7 & L1-L6, Task_05_Unified_Benchmark_Master.csv)
-  - Tab 4: Modality Utility & Data-Selection Lab (Task 07 stress matrix & Task 08 matched-budget curves)
+  - Tab 1: Overview (result tables, controls, reserve hash, external blockers)
+  - Tab 2: Demonstration-quality inspector (inject artifacts, score, repair, quarantine)
+  - Tab 3: Cross-method benchmark explorer (D1-D7 & L1-L6, results/methods/Unified_Benchmark_Master.csv)
+  - Tab 4: Modality utility under sensor faults & matched-budget data curation
 
-Launch locally:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 output/task_09_app/app.py
+Launch locally (from the repo root):
+  python app/app.py        # http://127.0.0.1:8059
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ HTML_TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>sEMG Benchmark, Artifact Quality &amp; Intervention Workbench (Tasks 00–09)</title>
+<title>EMG Demonstration Quality Lab</title>
 <style>
   :root {
     --bg: #0b1020; --panel: #131a2e; --panel2: #19223c; --border: #283457;
@@ -85,7 +85,7 @@ HTML_TEMPLATE = """<!doctype html>
 <header>
   <div>
     <h1>sEMG Decoding, Demonstration Quality &amp; Intervention Workbench</h1>
-    <div class="subtitle">Scientifically Grounded Interactive Application &middot; Strictly Causal &middot; Zero Validation Leakage &middot; Local-Only (Tasks 00–09)</div>
+    <div class="subtitle">Causal decoders &middot; train-only fitting &middot; runs locally, no network calls</div>
   </div>
   <div>
     <span class="pill" style="margin-left:6px;">HySER 19–20 &amp; Reserve: UNTOUCHED</span>
@@ -120,7 +120,7 @@ HTML_TEMPLATE = """<!doctype html>
   <!-- TAB 2: Interactive Demonstration Quality & Artifact Inspector -->
   <section id="tab-inspector" class="tab">
     <div class="card">
-      <h2>Live Causal Signal Inspection, Controlled Artifact Injection &amp; Task 06 Repair</h2>
+      <h2>Live Causal Signal Inspection, Controlled Artifact Injection &amp; Causal Repair</h2>
       <div class="controls">
         <label>Permitted Dataset
           <select id="ins-dataset"></select>
@@ -153,7 +153,7 @@ HTML_TEMPLATE = """<!doctype html>
       <div class="grid" id="ins-kpis"></div>
       <div class="two-col">
         <div>
-          <h3>Channel 0 Waveform Overlay — <span style="color:#22c55e">Clean</span> vs. <span style="color:#ef4444">Corrupted</span> vs. <span style="color:#4f9cff">Task 06 Causal Repaired</span></h3>
+          <h3>Channel 0 Waveform Overlay — <span style="color:#22c55e">Clean</span> vs. <span style="color:#ef4444">Corrupted</span> vs. <span style="color:#4f9cff">quality-stage Causal Repaired</span></h3>
           <canvas id="wave-canvas" width="760" height="240"></canvas>
           <h3 style="margin-top:14px;">Welch Power Spectral Density (dB)</h3>
           <canvas id="psd-canvas" width="760" height="190"></canvas>
@@ -171,7 +171,7 @@ HTML_TEMPLATE = """<!doctype html>
   <!-- TAB 3: Cross-Method Benchmark Explorer -->
   <section id="tab-benchmarks" class="tab">
     <div class="card">
-      <h2>Unified 13-Family Benchmark Explorer (Task 05 Master &mdash; 324 Schema-Validated Rows)</h2>
+      <h2>Unified 13-Family Benchmark Explorer (method-benchmark Master &mdash; 324 Schema-Validated Rows)</h2>
       <div class="controls">
         <label>Dataset <select id="bm-ds" onchange="loadBenchmarks()"></select></label>
         <label>Protocol <select id="bm-proto" onchange="loadBenchmarks()"></select></label>
@@ -187,7 +187,7 @@ HTML_TEMPLATE = """<!doctype html>
       <svg id="bm-chart" class="chart" viewBox="0 0 960 250" style="margin-bottom:14px;"></svg>
       <div class="table-wrap">
         <table id="bm-table">
-          <thead><tr><th>Task</th><th>Dataset</th><th>Protocol</th><th>Family</th><th>Model</th><th>K</th><th>Units</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Macro-F1</th><th>Unc/Anom</th></tr></thead>
+          <thead><tr><th>Stage</th><th>Dataset</th><th>Protocol</th><th>Family</th><th>Model</th><th>K</th><th>Units</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Macro-F1</th><th>Unc/Anom</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -200,7 +200,7 @@ HTML_TEMPLATE = """<!doctype html>
   <!-- TAB 4: Modality Utility & Data-Selection Lab -->
   <section id="tab-lab" class="tab">
     <div class="card">
-      <h2>Task 07 — Matched Modality-Utility Ablations &amp; Noise/Dropout Stress Matrix</h2>
+      <h2>Matched Modality-Utility Ablations &amp; Noise/Dropout Stress Matrix</h2>
       <div class="controls">
         <label>Dataset <select id="t7-ds" onchange="loadModality()"></select></label>
       </div>
@@ -212,7 +212,7 @@ HTML_TEMPLATE = """<!doctype html>
       </div>
     </div>
     <div class="card">
-      <h2>Task 08 — Matched-Budget Training-Data Selection Curves (10% &rarr; 100%)</h2>
+      <h2>Matched-Budget Training-Data Selection Curves (10% &rarr; 100%)</h2>
       <div class="controls">
         <label>Dataset <select id="t8-ds" onchange="loadDataSelection()"></select></label>
         <label>Pool Regime
@@ -242,6 +242,9 @@ function showTab(id, btn) {
   document.getElementById(id).classList.add('active');
   if (btn) btn.classList.add('active');
 }
+
+// task_id values in the CSV are development-stage codes (see docs/DEVELOPMENT_HISTORY.md).
+const STAGE_LABELS = {'05C': 'shift diag.', '05D': 'D1–D4', '05E': 'D5', '05F': 'D6–D7', '05G': 'L1–L2', '05H': 'L3–L4', '05I': 'L5–L6'};
 
 function fmt(v, d=4) { return (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toFixed(d); }
 
@@ -347,7 +350,7 @@ async function loadBenchmarks() {
   }
   const tb = document.querySelector('#bm-table tbody');
   tb.innerHTML = d.rows.slice(0, 150).map(r => `<tr>
-    <td>${r.task_id}</td><td>${r.dataset_id}</td><td><code>${r.protocol}</code></td><td><b>${r.method_family}</b></td>
+    <td>${STAGE_LABELS[r.task_id] || r.task_id}</td><td>${r.dataset_id}</td><td><code>${r.protocol}</code></td><td><b>${r.method_family}</b></td>
     <td>${r.model_name}</td><td>${r.calibration_shots_k}</td><td>${r.target_units}</td>
     <td>${fmt(r.mae)}</td><td>${fmt(r.rmse)}</td><td>${(r.r2_per_dof_mean !== null && r.r2_per_dof_mean !== undefined) ? fmt(r.r2_per_dof_mean,3) + '&nbsp;†' : fmt(r.r2,3)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.uncertainty_or_anomaly_metric,3)}</td>
   </tr>`).join('');

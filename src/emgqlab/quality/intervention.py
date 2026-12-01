@@ -1,4 +1,4 @@
-"""Task 06.3 — Causal Artifact Annotation & Closed-Loop Signal-Repair Interventions.
+"""quality-stage.3 — Causal Artifact Annotation & Closed-Loop Signal-Repair Interventions.
 
 Implements:
   1. `annotate_recording` & `save_annotations_json_csv`: Machine-readable JSON/CSV

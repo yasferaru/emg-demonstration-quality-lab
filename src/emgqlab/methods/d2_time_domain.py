@@ -3,7 +3,7 @@
 All noise-deadband thresholds (ZC, SSC, WAMP) can be fit STRICTLY on training
 folds via `D2TimeDomainExtractor.fit(X_train_windows)` (`zero_val_leakage=True`).
 Includes explicit amplitude-scale and sampling-rate dependence documentation,
-and verifies exact (<1e-14) MAV/RMS numerical equivalence with Task 05C HySER.
+and verifies exact (<1e-14) MAV/RMS numerical equivalence with shift-diagnostics HySER.
 """
 
 from __future__ import annotations
@@ -222,7 +222,7 @@ class D2TimeDomainExtractor(BaseEstimator, TransformerMixin):
 
 
 def verify_hyser_mav_rms_equivalence() -> dict[str, Any]:
-    """Verify exact numerical equivalence between D2 MAV/RMS and Task 05C reconciled HySER derived NPZ."""
+    """Verify exact numerical equivalence between D2 MAV/RMS and shift-diagnostics reconciled HySER derived NPZ."""
     from emgqlab.data import dataset_adapters as da
 
     smoke_stem = HYSER_DIR / "smoke" / "1dof_raw_finger1_sample1"

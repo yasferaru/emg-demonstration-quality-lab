@@ -1,6 +1,6 @@
-"""Task 09 Backend — Read-Only Verified Artifact & Reproducibility Ledger Loader.
+"""app Backend — Read-Only Verified Artifact & Reproducibility Ledger Loader.
 
-Loads ONLY verified on-disk CSV/JSON artifacts generated across Tasks 00-08.
+Loads ONLY verified on-disk CSV/JSON artifacts generated across all stages.
 Never fabricates numbers, never mutates any prior output, and strictly refuses
 any HySER confirmation (19-20) or protected reserve cohort exposure.
 """
@@ -96,7 +96,7 @@ def load_cross_method_benchmarks(
     method_family: str | None = None,
     regime: str | None = None,
 ) -> dict[str, Any]:
-    """Load and optionally filter Task_05_Unified_Benchmark_Master.csv and Live verification."""
+    """Load and optionally filter Unified_Benchmark_Master.csv and Live verification."""
     master = pd.read_csv(RESULTS_METHODS / "Unified_Benchmark_Master.csv")
     live = pd.read_csv(RESULTS_METHODS / "Live_Cross_Method_Verification.csv")
 
@@ -126,7 +126,7 @@ def load_cross_method_benchmarks(
 
 
 def load_task06_summary() -> dict[str, Any]:
-    """Load Task 06 controlled detection, natural audit, intervention, and risk-coverage CSVs."""
+    """Load quality-stage controlled detection, natural audit, intervention, and risk-coverage CSVs."""
     det = pd.read_csv(RESULTS_QUALITY / "Controlled_Artifact_Detection_Benchmark.csv")
     nat = pd.read_csv(RESULTS_QUALITY / "Natural_Candidate_Anomaly_Audit.csv")
     inter = pd.read_csv(RESULTS_QUALITY / "Artifact_Detection_And_Intervention_Benchmark.csv")
@@ -141,7 +141,7 @@ def load_task06_summary() -> dict[str, Any]:
 
 
 def load_task07_modality_ablations(dataset_id: str | None = None) -> dict[str, Any]:
-    """Load Task 07 matched modality-utility ablation & stress matrix CSV."""
+    """Load fusion-stage matched modality-utility ablation & stress matrix CSV."""
     df = pd.read_csv(RESULTS_FUSION / "Modality_Ablations.csv")
     datasets = sorted(df["dataset_id"].dropna().unique().tolist())
     stress_conditions = sorted(df["stress_condition"].dropna().unique().tolist())
@@ -157,7 +157,7 @@ def load_task07_modality_ablations(dataset_id: str | None = None) -> dict[str, A
 def load_task08_data_selection(
     dataset_id: str | None = None, pool_regime: str | None = None
 ) -> dict[str, Any]:
-    """Load Task 08 matched-budget data selection benchmark CSV."""
+    """Load curation-stage matched-budget data selection benchmark CSV."""
     df = pd.read_csv(RESULTS_CURATION / "Data_Selection_Benchmark.csv")
     datasets = sorted(df["dataset_id"].dropna().unique().tolist())
     protocols = sorted(df["protocol"].dropna().unique().tolist())

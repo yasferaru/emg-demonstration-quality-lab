@@ -1,4 +1,4 @@
-"""Automated unit & integration tests for Task 06 (Controlled & Natural Artifact Detection,
+"""Automated unit & integration tests for quality-stage (Controlled & Natural Artifact Detection,
 Annotation, and Closed-Loop Intervention).
 
 Verifies:
@@ -13,8 +13,8 @@ Verifies:
      `controlled_synthetic_gt` vs `natural_unverified_candidate`, `causal_only == True`,
      `zero_val_leakage == True`, and zero confirmation/reserve partition references).
   5. HySER confirmation split refusal (`PermissionError`) and reserve manifest immutability.
-  6. 100% non-destructive preservation of 637 Task 04 snapshot files, 15 checked Task 05B
-     training samples, and all pinned Task 05C through 05_closure artifacts.
+  6. 100% non-destructive preservation of 637 original HySER diagnostics snapshot files, 15 checked reader verification
+     training samples, and all pinned shift-diagnostics through 05_closure artifacts.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ TASK_05_CLOSURE_DIR = LEGACY_OUTPUT_DIR / "task_05_closure"
 TASK_06_DIR = LEGACY_OUTPUT_DIR / "task_06_artifacts"
 
 
-class TestTask06Artifacts(unittest.TestCase):
+class TestQuality(unittest.TestCase):
     def test_01_controlled_injector_exact_gt_alignment_and_determinism(self) -> None:
         res = verify_injector_ground_truth(seed=123)
         self.assertTrue(res["passed"], msg=str(res))

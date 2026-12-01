@@ -1,7 +1,7 @@
 """D1 — Signal Integrity & Artifact-Sensitivity Features.
 
 Implements causal/windowed per-channel and array-level signal integrity descriptors
-following Task 05B & Task 05C scientific safeguards:
+following reader verification & shift-diagnostics scientific safeguards:
   - Digital endpoint occupancy & near-rail squared-energy share are computed ONLY when
     integer digital arrays are provided; float-stored releases explicitly yield NaN.
   - Digital endpoint occupancy reflects stored encoding limits, NOT hardware ADC proof.

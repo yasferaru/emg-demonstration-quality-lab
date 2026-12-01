@@ -1,4 +1,4 @@
-"""Comprehensive unit, leakage, causality, determinism, and preservation tests for Task 05E.
+"""Comprehensive unit, leakage, causality, determinism, and preservation tests for D5.
 
 Run with:
   PYTHONPATH=output/task_05e:output/task_05d:output/task_05c:output/task_05_methods python3 -m unittest discover -s output/task_05e -p 'test_*.py' -v
@@ -190,7 +190,7 @@ class CausalBoundaryTests(unittest.TestCase):
 
 
 class PreservationAndDeliverablesTests(unittest.TestCase):
-    """Verify non-destructive preservation of Task 04/05B/05C/05D and validity of Task 05E outputs."""
+    """Verify non-destructive preservation of original HySER diagnostics/05B/05C/05D and validity of D5 outputs."""
 
     @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
@@ -202,7 +202,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
             for r in rows
             if not (REPO_ROOT / r["file"]).is_file() or sha256_file(REPO_ROOT / r["file"]) != r["sha256"]
         ]
-        self.assertEqual(bad, [], f"Task 04 snapshot mismatches: {bad[:5]}")
+        self.assertEqual(bad, [], f"original HySER diagnostics snapshot mismatches: {bad[:5]}")
 
     @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:

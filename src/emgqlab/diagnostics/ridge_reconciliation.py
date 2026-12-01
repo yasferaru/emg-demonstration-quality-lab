@@ -3,9 +3,9 @@
 Explicitly locates, compares, and deterministically reproduces on the permitted
 HySER training/development split (train 01-08 -> val 17-18) all three prior
 HySER Ridge results:
-  1. 0.35257 V MAE  (exact: 0.3525684927303279 V) — Task 04 frozen ridge (alpha=10, val 17-18)
-  2. 0.07268 V MAE  (exact: 0.07268205858837115 V) — Earlier Task 05 exploratory ridge (alpha=1000, val 17-18)
-  3. 0.802042 V MAE (exact: 0.8020422662985941 V) — Task 03 bounded pilot ridge (same frozen alpha=10 model, historical confirmation 19-20)
+  1. 0.35257 V MAE  (exact: 0.3525684927303279 V) — original HySER diagnostics frozen ridge (alpha=10, val 17-18)
+  2. 0.07268 V MAE  (exact: 0.07268205858837115 V) — Earlier method-benchmark exploratory ridge (alpha=1000, val 17-18)
+  3. 0.802042 V MAE (exact: 0.8020422662985941 V) — pilot bounded pilot ridge (same frozen alpha=10 model, historical confirmation 19-20)
 
 Never opens or tunes on confirmation_test derived arrays (subjects 19-20).
 """
@@ -145,7 +145,7 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
     m_frozen = compute_hyser_metrics(pred_frozen, Y_va, meta_va)
     m_alpha10 = compute_hyser_metrics(pred_alpha10, Y_va, meta_va)
 
-    # Config B: Earlier Task 05 exploratory ridge (alpha=1000.0)
+    # Config B: Earlier method-benchmark exploratory ridge (alpha=1000.0)
     rd_alpha1000 = Ridge(alpha=1000.0, fit_intercept=True).fit(Z_tr, Y_tr)
     pred_alpha1000 = rd_alpha1000.predict(Z_va)
     m_alpha1000 = compute_hyser_metrics(pred_alpha1000, Y_va, meta_va)
@@ -183,7 +183,7 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
         {
             "config_id": "prior_1_task04_frozen_ridge",
             "category": "primary_prior_result",
-            "prior_label": "Task 04 frozen ridge (also Task 03 validation ridge)",
+            "prior_label": "original HySER diagnostics frozen ridge (also pilot validation ridge)",
             "source_script": "output/benchmark/hyser_confirmation/execute.py (L104-112); output/task_04_diagnostics/run_diagnostics.py (L19-24)",
             "source_artifact": "output/task_04_diagnostics/HySER_Diagnostic_Results.csv; output/benchmark/hyser_confirmation/validation_instructed_participant.csv",
             "feature_pipeline": "512 features: 256-ch MAV + 256-ch RMS (250 ms, 512 samples @ 2048 Hz, header-scaled V, no added filter, valid[0]=False)",
@@ -213,9 +213,9 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
         {
             "config_id": "prior_2_task05_exploratory_ridge",
             "category": "primary_prior_result",
-            "prior_label": "Earlier Task 05 exploratory ridge (also Task 04 ridge_alpha1000)",
+            "prior_label": "Earlier method-benchmark exploratory ridge (also original HySER diagnostics ridge_alpha1000)",
             "source_script": "output/task_05_methods/run_development_benchmark.py (L26); output/task_04_diagnostics/run_diagnostics.py (L25)",
-            "source_artifact": "output/task_05_methods/Benchmark_Results.csv; output/task_05_methods/Preprocessing_Comparison.csv; output/task_04_diagnostics/HySER_Diagnostic_Results.csv",
+            "source_artifact": "results/shift/Benchmark_Results.csv; results/shift/Preprocessing_Comparison.csv; output/task_04_diagnostics/HySER_Diagnostic_Results.csv",
             "feature_pipeline": "IDENTICAL 512 features: 256-ch MAV + 256-ch RMS (250 ms, header-scaled V, no added filter, valid[0]=False)",
             "scaling_scope": "IDENTICAL StandardScaler(with_mean=True, with_std=True) fit on train 01-08 (n=7920)",
             "alpha": 1000.0,
@@ -236,7 +236,7 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
             "coef_max_abs": float(np.max(np.abs(rd_alpha1000.coef_))),
             "model_matches_frozen_npz": False,
             "key_difference_accounting_for_discrepancy": (
-                "SOLE DIFFERENCE vs Task 04 frozen ridge: L2 penalty alpha=1000.0 vs 10.0 (100x stronger regularization). "
+                "SOLE DIFFERENCE vs original HySER diagnostics frozen ridge: L2 penalty alpha=1000.0 vs 10.0 (100x stronger regularization). "
                 "Shrinks ||W||_F from "
                 f"{np.linalg.norm(rd_alpha10.coef_):.4f} to {np.linalg.norm(rd_alpha1000.coef_):.4f}, "
                 "damping ill-conditioned singular directions (cond=4601) and cutting val MAE by -0.279886 V (-79.38%)."
@@ -245,7 +245,7 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
         {
             "config_id": "prior_3_task03_bounded_pilot_ridge",
             "category": "primary_prior_result",
-            "prior_label": "Task 03 bounded pilot confirmation ridge (HANDOFF.md)",
+            "prior_label": "pilot bounded pilot confirmation ridge (HANDOFF.md)",
             "source_script": "output/benchmark/hyser_confirmation/execute.py (L99-100); output/benchmark/hyser_confirmation/report.py (L22-33)",
             "source_artifact": "output/benchmark/hyser_confirmation/HANDOFF.md (L12); output/benchmark/hyser_confirmation/confirmation_instructed_participant.csv",
             "feature_pipeline": "BYTE-FOR-BYTE IDENTICAL to prior_1 (frozen model.npz: 512 MAV+RMS features, valid[0]=False)",
@@ -268,7 +268,7 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
             "coef_max_abs": float(np.max(np.abs(frozen["coef"]))),
             "model_matches_frozen_npz": True,
             "key_difference_accounting_for_discrepancy": (
-                "SOLE DIFFERENCE vs Task 04 frozen ridge: EVALUATION PARTITION ONLY. "
+                "SOLE DIFFERENCE vs original HySER diagnostics frozen ridge: EVALUATION PARTITION ONLY. "
                 "Uses the exact same frozen model.npz (alpha=10.0, coef diff <1e-12). "
                 "Historical confirmation subjects 19-20 yielded 1.318597 V (sub 19) and 0.285488 V (sub 20), "
                 "mean = 0.802042 V (+0.449474 V higher than val 17-18 = 0.352568 V). Confirmation arrays were NOT loaded."
@@ -278,8 +278,8 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
 
     # Controlled mathematical ablations on permitted train 01-08 -> val 17-18
     ablation_specs = [
-        ("ablation_alpha_0.1", "Alpha sweep: alpha=0.1 (Task 03 candidate)", 0.1, True, True, True),
-        ("ablation_alpha_1.0", "Alpha sweep: alpha=1.0 (Task 03 candidate)", 1.0, True, True, True),
+        ("ablation_alpha_0.1", "Alpha sweep: alpha=0.1 (pilot candidate)", 0.1, True, True, True),
+        ("ablation_alpha_1.0", "Alpha sweep: alpha=1.0 (pilot candidate)", 1.0, True, True, True),
         ("ablation_alpha_100.0", "Alpha sweep: alpha=100.0 (intermediate)", 100.0, True, True, True),
         ("ablation_alpha_10000.0", "Alpha sweep: alpha=10000.0 (strong shrinkage)", 10000.0, True, True, True),
         ("ablation_alpha10_no_intercept", "Intercept check: alpha=10, fit_intercept=False", 10.0, False, True, True),
@@ -296,14 +296,14 @@ def run_ridge_reconciliation(write_outputs: bool = True) -> dict[str, Any]:
                 "category": "controlled_ablation",
                 "prior_label": label,
                 "source_script": "src/emgqlab/diagnostics/ridge_reconciliation.py",
-                "source_artifact": "output/task_05c/Ridge_Reconciliation.csv",
+                "source_artifact": "results/shift/Ridge_Reconciliation.csv",
                 "feature_pipeline": "512 features: 256-ch MAV + 256-ch RMS (train 01-08 -> val 17-18)",
                 "scaling_scope": f"StandardScaler(with_mean={wm}, with_std={ws}) fit on train 01-08",
                 "alpha": alpha,
                 "fit_intercept": fi,
                 "target_centering": "implicit via fit_intercept" if fi else "none (fit_intercept=False)",
                 "train_split": "HySER 1-DoF subjects 01-08 (80 trials, 7920 valid windows)",
-                "historical_eval_split": "N/A (Task 05C ablation)",
+                "historical_eval_split": "N/A (shift-diagnostics ablation)",
                 "reproduced_eval_split": "HySER 1-DoF validation subjects 17-18 (20 trials, 1980 valid windows)",
                 "historical_reported_mae_V": np.nan,
                 "reproduced_permitted_dev_mae_V": m["mae_instructed_window_V"],
@@ -381,20 +381,20 @@ def _format_reconciliation_markdown(df: pd.DataFrame, summary: dict[str, Any]) -
     prim = df[df["category"] == "primary_prior_result"]
     abl = df[df["category"] == "controlled_ablation"]
     lines = [
-        "# Task 05C — HySER Ridge Configuration Reconciliation",
+        "# shift-diagnostics — HySER Ridge Configuration Reconciliation",
         "",
         "## Executive Summary",
         "",
         "All three prior HySER Ridge MAE figures (`0.35257 V`, `0.07268 V`, and `0.802042 V`) originate from the **exact same 512-feature MAV+RMS pipeline**, the **exact same `StandardScaler(with_mean=True, with_std=True)` fit on training subjects `01–08` (`n = 7,920` valid windows)**, and the **exact same `Ridge(..., fit_intercept=True)` formulation**. Every discrepancy is accounted for with zero unexplained residual (`< 1e-12 V` numerical agreement) by just two explicit factors:",
         "",
-        "1. **Task 04 frozen ridge (`0.35257 V` / `0.3525684927303279 V`) vs. earlier Task 05 exploratory ridge (`0.07268 V` / `0.07268205858837115 V`):**",
+        "1. **original HySER diagnostics frozen ridge (`0.35257 V` / `0.3525684927303279 V`) vs. earlier method-benchmark exploratory ridge (`0.07268 V` / `0.07268205858837115 V`):**",
         f"   - **Exact cause:** Regularization strength **`alpha = 10.0` vs. `alpha = 1000.0`** (100× stronger L2 penalty) on the identical training (`01–08`) and validation (`17–18`) split.",
         f"   - Because the standardized 512-feature training design matrix is severely ill-conditioned ($\\kappa(Z_{{\\text{{train}}}}) = {summary['train_design_condition_number']:.1f}$, effective rank / participation ratio $= {summary['train_design_effective_rank']:.2f}$), increasing $\\alpha$ from `10` to `1000` shrinks the Frobenius weight norm $\\|W\\|_F$ from `{prim.iloc[0]['coef_l2_norm']:.4f}` to `{prim.iloc[1]['coef_l2_norm']:.4f}` and maximum absolute weight from `{prim.iloc[0]['coef_max_abs']:.4f}` to `{prim.iloc[1]['coef_max_abs']:.4f}`, reducing validation instructed-finger MAE by **`-0.279886 V` (`-79.38%`)**.",
-        "2. **Task 04 frozen ridge (`0.35257 V`) vs. Task 03 bounded pilot ridge (`0.802042 V` / `0.8020422662985941 V`):**",
+        "2. **original HySER diagnostics frozen ridge (`0.35257 V`) vs. pilot bounded pilot ridge (`0.802042 V` / `0.8020422662985941 V`):**",
         "   - **Exact cause:** **Evaluation partition only.** Both numbers come from the **byte-for-byte identical frozen model (`model.npz`, `alpha = 10.0`)** produced by `output/benchmark/hyser_confirmation/execute.py` (`freeze` stage).",
         f"   - `0.352568 V` is `model.npz` evaluated on the **validation split (subjects `17–18`)**: subject `17` = `{summary['val_per_subject_alpha10_mae_V']['17']:.6f} V`, subject `18` = `{summary['val_per_subject_alpha10_mae_V']['18']:.6f} V`, mean = `{summary['reproduced_task04_frozen_mae_V']:.6f} V`.",
         f"   - `0.802042 V` is the **exact same `model.npz`** evaluated historically once on the **confirmation split (subjects `19–20`)**: subject `19` = `{summary['published_confirmation_per_subject_mae_V']['19']:.6f} V`, subject `20` = `{summary['published_confirmation_per_subject_mae_V']['20']:.6f} V`, mean = `{summary['published_confirmation_equal_participant_mae_V']:.6f} V` (`+0.449474 V` higher due to severe extrapolation on subject 19).",
-        "   - **Compliance note:** No confirmation `.npz` feature or target arrays were opened in Task 05C. The Task 03 `execute.py` pipeline was reproduced strictly on permitted `train 01–08 -> val 17–18` (matching frozen `model.npz` weights to `< 1e-12`), and the historical `0.802042 V` value was verified arithmetically from the already-published summary table `confirmation_instructed_participant.csv`.",
+        "   - **Compliance note:** No confirmation `.npz` feature or target arrays were opened in shift-diagnostics. The pilot `execute.py` pipeline was reproduced strictly on permitted `train 01–08 -> val 17–18` (matching frozen `model.npz` weights to `< 1e-12`), and the historical `0.802042 V` value was verified arithmetically from the already-published summary table `confirmation_instructed_participant.csv`.",
         "",
         "## Primary Reconciliation Table",
         "",

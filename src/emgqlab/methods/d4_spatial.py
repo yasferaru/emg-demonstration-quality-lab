@@ -10,7 +10,7 @@ Implements:
      - `whitened_pca`: train-fit regularized whitened PCA subspace
      - `supervised_csp`: train-fit regularized Common Spatial Patterns
      All scalers, pre-clipping bounds, spatial bases, and post-projection clip
-     bounds are fit STRICTLY on training folds (incorporating Task 05C safeguards
+     bounds are fit STRICTLY on training folds (incorporating shift-diagnostics safeguards
      against out-of-support validation burst explosion).
 """
 
@@ -208,7 +208,7 @@ class TrainOnlyConditionedSpatialFilter(BaseEstimator, TransformerMixin):
       - 2D channel-feature matrices (W, D) (for `spatial_pca` / `whitened_pca`), OR
       - 3D raw waveform windows (W, T, C) (for `spatial_pca`, `whitened_pca`, or `supervised_csp`).
 
-    Applies Task 05C safeguards strictly inside `fit()`:
+    Applies shift-diagnostics safeguards strictly inside `fit()`:
       1. `StandardScaler` fit strictly on training fold.
       2. Pre-projection symmetric z-clipping at `[-pre_clip_z, +pre_clip_z]`.
       3. Deterministic regularized SVD/PCA, whitened PCA, or regularized CSP basis.

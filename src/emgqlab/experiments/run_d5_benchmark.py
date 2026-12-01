@@ -12,8 +12,8 @@ discrete gesture classifiers under strict matched input privileges
   6. NinaPro DB2 — 3-fold repetition-disjoint CV (training subject 1, 2000 Hz, 17 classes)
 
 Saves:
-  - output/task_05e/D5_Classical_Benchmark.csv
-  - output/task_05e/D5_Model_Comparison_Summary.md
+  - results/methods/D5_Classical_Benchmark.csv
+  - reports/D5_Model_Comparison_Summary.md
 """
 
 from __future__ import annotations
@@ -775,7 +775,7 @@ def run_d5_benchmark(write_outputs: bool = True) -> dict[str, Any]:
 
 def _render_summary_md(df: pd.DataFrame) -> str:
     lines = [
-        "# Task 05E — D5 Classical & Causal Temporal Model Comparison Summary",
+        "# D5 — D5 Classical & Causal Temporal Model Comparison Summary",
         "",
         "All models were evaluated under strictly matched sensor-free input privileges (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`) on permitted training/development partitions only. No HySER confirmation (`19–20`) or `Future_Evaluation_Reserve_Manifest.json` cohorts were opened.",
         "",

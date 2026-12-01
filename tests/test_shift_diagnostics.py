@@ -1,4 +1,4 @@
-"""Automated unit, regression, leakage, determinism, and preservation tests for Task 05C.
+"""Automated unit, regression, leakage, determinism, and preservation tests for shift-diagnostics.
 
 Run with:
   PYTHONPATH=output/task_05c:output/task_05_methods python3 -m unittest discover -s output/task_05c -p 'test_*.py' -v
@@ -161,7 +161,7 @@ class ZeroLeakageTests(unittest.TestCase):
         self.assertFalse(meta["subject"].isin(["19", "20"]).any())
         self.assertEqual(set(meta["split"].unique()), {"train", "validation"})
 
-        # Verify zero participant/session/parent overlap using Task 05A split_validation.py
+        # Verify zero participant/session/parent overlap using split-validation setup split_validation.py
         records = [
             {
                 "dataset": "hyser",
@@ -197,7 +197,7 @@ class RidgeReconciliationTests(unittest.TestCase):
         # Confirmation derived arrays were never opened
         self.assertFalse(res1["confirmation_arrays_loaded"])
 
-        # 1. Task 04 frozen ridge (0.35257 V)
+        # 1. original HySER diagnostics frozen ridge (0.35257 V)
         self.assertAlmostEqual(
             res1["reproduced_task04_frozen_mae_V"], 0.3525684927303279, places=12
         )
@@ -212,12 +212,12 @@ class RidgeReconciliationTests(unittest.TestCase):
         self.assertLess(res1["intercept_max_abs_diff_vs_frozen"], 1e-12)
         self.assertLess(res1["pred_max_abs_diff_frozen_vs_fresh"], 1e-12)
 
-        # 2. Earlier Task 05 exploratory ridge (0.07268 V)
+        # 2. Earlier method-benchmark exploratory ridge (0.07268 V)
         self.assertAlmostEqual(
             res1["reproduced_task05_exploratory_mae_V"], 0.07268205858837115, places=12
         )
 
-        # 3. Task 03 bounded pilot confirmation ridge (0.802042 V from published summary CSV)
+        # 3. pilot bounded pilot confirmation ridge (0.802042 V from published summary CSV)
         self.assertAlmostEqual(
             res1["published_confirmation_equal_participant_mae_V"],
             0.8020422662985941,
@@ -321,7 +321,7 @@ class ShiftDiagnosticsTests(unittest.TestCase):
 
 
 class PreservationAndDeliverablesTests(unittest.TestCase):
-    """Non-destructive verification of Task 04 snapshot, 15 training samples, reserve hash, and 05C artifacts."""
+    """Non-destructive verification of original HySER diagnostics snapshot, 15 training samples, reserve hash, and 05C artifacts."""
 
     @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
@@ -334,7 +334,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
             fp = REPO_ROOT / row["file"]
             if not fp.is_file() or sha256_file(fp) != row["sha256"]:
                 mismatches.append(row["file"])
-        self.assertEqual(mismatches, [], f"Task 04 snapshot mismatches: {mismatches[:5]}")
+        self.assertEqual(mismatches, [], f"original HySER diagnostics snapshot mismatches: {mismatches[:5]}")
 
     @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:

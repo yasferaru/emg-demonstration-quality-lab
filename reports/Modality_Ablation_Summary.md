@@ -1,4 +1,4 @@
-# Task 07 — Matched Modality-Utility Ablations & Noise/Dropout Stress Summary
+# fusion-stage — Matched Modality-Utility Ablations & Noise/Dropout Stress Summary
 
 All ablations ran under strictly matched input privileges (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`, `external_checkpoint_used=False`), identical sample splits, and matched Transformer hidden capacity (`d_model=48`, 2 causal layers). `EMG-1` pose targets are explicitly tagged `estimated_model_predictions_not_independent_ground_truth`.
 
@@ -70,5 +70,5 @@ All ablations ran under strictly matched input privileges (`force_history=False`
 
 1. **Force vs. Kinematics/Gesture Modality Asymmetry:** On isometric finger-force decoding (`ForceBand`, `putEMG`), **sEMG carries primary causal information**—RGB video alone (`Aux_Only_RGB`) struggles to observe isometric force without joint displacement, whereas on discrete hand posture/gesture classification (`NinaPro DB5`, `NinaPro DB2`), **CyberGlove kinematics (`Aux_Only_Glove`) carries strong posture information** while wrist/arm IMU (`Aux_Only_IMU_Acc`) provides complementary orientation cues.
 2. **L3 Gated Residual Fusion vs. Naive Early Concatenation Under Sensor Faults:** Under `aux_dropout_nan_fallback` and `aux_noise_3sigma`, `L3_GatedResidual` maintains stable EMG-backed fallback whereas naive `Early_Concat` degrades more steeply when auxiliary channels fail or carry 3σ noise.
-3. **EMG Dropout & Task 06 Repair Resilience:** Under `emg_dropout_zero` (total EMG loss), multimodal models retain partial predictive signal wherever auxiliary kinematics/RGB are informative, while under realistic mixed EMG corruptions (`emg_corrupt_unmitigated` -> `emg_corrupt_task06_repaired`), Task 06's strictly causal notch/HPF/spatial repair pipeline directly reduces downstream degradation without retraining.
+3. **EMG Dropout & quality-stage Repair Resilience:** Under `emg_dropout_zero` (total EMG loss), multimodal models retain partial predictive signal wherever auxiliary kinematics/RGB are informative, while under realistic mixed EMG corruptions (`emg_corrupt_unmitigated` -> `emg_corrupt_task06_repaired`), quality-stage's strictly causal notch/HPF/spatial repair pipeline directly reduces downstream degradation without retraining.
 4. **Provenance Honesty:** `EMG-1` targets are estimated model predictions (`estimated_model_predictions_not_independent_ground_truth`), and `EgoEMG` / `Kaiwu Kitchen` remain `BLOCKED_EXTERNAL` with zero bypass.

@@ -1,4 +1,4 @@
-"""Task 07 — Matched Modality-Utility Ablations & Noise/Dropout Stress Matrix.
+"""fusion-stage — Matched Modality-Utility Ablations & Noise/Dropout Stress Matrix.
 
 Quantifies marginal utility, redundancy, synergy, and fault-degradation resilience of
 sEMG vs. auxiliary modalities (RGB video, CyberGlove kinematics, wrist/arm IMU/Acc)
@@ -7,7 +7,7 @@ under strictly matched input privileges, parameter budgets, and sample splits:
   - `causal_only = True`, `zero_val_leakage = True`, `external_checkpoint_used = False`
   - Zero exposure of HySER confirmation (19-20) or `Future_Evaluation_Reserve_Manifest.json`.
 
-Datasets (permitted training splits from Task 05B):
+Datasets (permitted training splits from reader verification):
   1. ForceBand (4-block CV, 1000 Hz, 8-ch EMG vs. 30 Hz RGB -> 5-finger force)
   2. NinaPro DB5 (3-fold Rep CV, 200 Hz, 16-ch EMG vs. 22-ch CyberGlove vs. 3-ch IMU/Acc -> 12-class)
   3. NinaPro DB2 (3-fold Rep CV, 2000 Hz, 12-ch EMG vs. 22-ch CyberGlove vs. 36-ch IMU/Acc -> 17-class)
@@ -19,7 +19,7 @@ Matched Architectures (identical causal sequence backbone & matched parameter bu
   - `EMG_Only` (CausalEMGFormerFusion with aux disabled)
   - `Aux_Only` (Matched-capacity CausalAuxSequenceModel — including Glove-only, IMU-only, RGB-only)
   - `Early_Concat_Fusion` (Matched-capacity causal early-concatenation Transformer on [EMG_embed || Aux_embed])
-  - `L3_Gated_Residual_Fusion` (Task 05H CausalEMGFormerFusion with modality dropout & zero-gate fallback)
+  - `L3_Gated_Residual_Fusion` (L3–L4 CausalEMGFormerFusion with modality dropout & zero-gate fallback)
 
 Stress Matrix Conditions (evaluated on frozen trained models without retraining):
   - `clean`, `aux_dropout_zero`, `aux_dropout_nan_fallback`, `emg_dropout_zero`,
@@ -572,7 +572,7 @@ def _run_protocol_ablations(
         ev_e_wins = fold["ev_e_wins"]
         ev_y = fold["ev_y"]
 
-        # Fit Task 06 strictly train-only quality scorer & causal repairers on clean training EMG
+        # Fit quality-stage strictly train-only quality scorer & causal repairers on clean training EMG
         t6_scorer = DemonstrationQualityScorer(
             fs=fs, mains_freq_hz=50.0, enable_d7=False, enable_l4=False, enable_l6=False, seed=seed_base + fi
         ).fit(tr_e_3d)
@@ -949,7 +949,7 @@ def run_task_07_ablations() -> dict[str, Any]:
 
 def _write_task_07_summary(df: pd.DataFrame) -> None:
     lines = [
-        "# Task 07 — Matched Modality-Utility Ablations & Noise/Dropout Stress Summary",
+        "# fusion-stage — Matched Modality-Utility Ablations & Noise/Dropout Stress Summary",
         "",
         "All ablations ran under strictly matched input privileges (`force_history=False`, `task_label_input=False`, `causal_only=True`, `zero_val_leakage=True`, `external_checkpoint_used=False`), identical sample splits, and matched Transformer hidden capacity (`d_model=48`, 2 causal layers). `EMG-1` pose targets are explicitly tagged `estimated_model_predictions_not_independent_ground_truth`.",
         "",
@@ -1002,7 +1002,7 @@ def _write_task_07_summary(df: pd.DataFrame) -> None:
         "",
         "1. **Force vs. Kinematics/Gesture Modality Asymmetry:** On isometric finger-force decoding (`ForceBand`, `putEMG`), **sEMG carries primary causal information**—RGB video alone (`Aux_Only_RGB`) struggles to observe isometric force without joint displacement, whereas on discrete hand posture/gesture classification (`NinaPro DB5`, `NinaPro DB2`), **CyberGlove kinematics (`Aux_Only_Glove`) carries strong posture information** while wrist/arm IMU (`Aux_Only_IMU_Acc`) provides complementary orientation cues.",
         "2. **L3 Gated Residual Fusion vs. Naive Early Concatenation Under Sensor Faults:** Under `aux_dropout_nan_fallback` and `aux_noise_3sigma`, `L3_GatedResidual` maintains stable EMG-backed fallback whereas naive `Early_Concat` degrades more steeply when auxiliary channels fail or carry 3σ noise.",
-        "3. **EMG Dropout & Task 06 Repair Resilience:** Under `emg_dropout_zero` (total EMG loss), multimodal models retain partial predictive signal wherever auxiliary kinematics/RGB are informative, while under realistic mixed EMG corruptions (`emg_corrupt_unmitigated` -> `emg_corrupt_task06_repaired`), Task 06's strictly causal notch/HPF/spatial repair pipeline directly reduces downstream degradation without retraining.",
+        "3. **EMG Dropout & quality-stage Repair Resilience:** Under `emg_dropout_zero` (total EMG loss), multimodal models retain partial predictive signal wherever auxiliary kinematics/RGB are informative, while under realistic mixed EMG corruptions (`emg_corrupt_unmitigated` -> `emg_corrupt_task06_repaired`), quality-stage's strictly causal notch/HPF/spatial repair pipeline directly reduces downstream degradation without retraining.",
         "4. **Provenance Honesty:** `EMG-1` targets are estimated model predictions (`estimated_model_predictions_not_independent_ground_truth`), and `EgoEMG` / `Kaiwu Kitchen` remain `BLOCKED_EXTERNAL` with zero bypass.",
     ]
     (REPORTS_DIR / "Modality_Ablation_Summary.md").write_text("\n".join(lines) + "\n")
