@@ -1,0 +1,307 @@
+"""Recompute every number quoted in README.md and docs/RESULTS.md from the committed tables.
+
+For each claim: read the source table, select the row, format the value exactly
+as it is written in the doc, and check that the doc contains that text. Also
+checks that every number appearing in README.md is covered by a claim (or is a
+listed non-result such as a port number). Writes docs/CLAIMS.md.
+
+Usage: python scripts/check_claims.py          (exit code 1 on any mismatch)
+"""
+from __future__ import annotations
+
+import re
+import sys
+from dataclasses import dataclass, field
+from functools import lru_cache
+from typing import Callable
+
+import pandas as pd
+
+from emgqlab.paths import REPO_ROOT
+
+README = REPO_ROOT / "README.md"
+RESULTS = REPO_ROOT / "docs" / "RESULTS.md"
+CLAIMS_MD = REPO_ROOT / "docs" / "CLAIMS.md"
+
+MASTER = "results/methods/Unified_Benchmark_Master.csv"
+E2P = "results/methods/emg2pose_per_dof_metrics.csv"
+COND = "results/shift/Conditioning_Shift_Benchmark.csv"
+SHIFT = "results/shift/Shift_Diagnostics_Summary.csv"
+CORR = "results/shift/HySER_Shift_Error_Correlation.csv"
+RAIL = "results/shift/Rail_vs_Burst_Diagnostics.csv"
+DET = "results/quality/Controlled_Artifact_Detection_Benchmark.csv"
+NAT = "results/quality/Natural_Candidate_Anomaly_Audit.csv"
+RC = "results/quality/Risk_Coverage_Curves.csv"
+INT = "results/quality/Artifact_Detection_And_Intervention_Benchmark.csv"
+FUS = "results/fusion/Modality_Ablations.csv"
+CUR = "results/curation/Data_Selection_Benchmark.csv"
+
+
+@lru_cache(maxsize=None)
+def _table(path: str) -> pd.DataFrame:
+    return pd.read_csv(REPO_ROOT / path)
+
+
+def cell(path: str, col: str, **flt) -> float:
+    d = _table(path)
+    for k, v in flt.items():
+        d = d[d[k] == v]
+    if len(d) != 1:
+        raise ValueError(f"{path} {flt}: expected 1 row, got {len(d)}")
+    return float(d[col].iloc[0])
+
+
+def where(**flt) -> str:
+    return ", ".join(f"{k}={v}" for k, v in flt.items())
+
+
+# ------------------------------------------------------------------ formatters
+def f(n: int) -> Callable[[float], str]:
+    return lambda v: f"{v:.{n}f}".replace("-", "−")
+
+
+def comma(n: int) -> Callable[[float], str]:
+    return lambda v: f"{v:,.{n}f}"
+
+
+def pct(n: int) -> Callable[[float], str]:  # value is a fraction
+    return lambda v: f"{100 * v:.{n}f}%".replace("-", "−")
+
+
+def pctv(n: int) -> Callable[[float], str]:  # value already in percent
+    return lambda v: f"{v:.{n}f}%".replace("-", "−")
+
+
+@dataclass
+class Claim:
+    shown: str               # text as written in the doc
+    value: float
+    fmt: Callable[[float], str]
+    source: str
+    row: str
+    column: str
+    docs: tuple = ("RESULTS",)
+    errors: list = field(default_factory=list)
+
+
+CLAIMS: list[Claim] = []
+CHECKS: list[tuple[str, bool, str]] = []  # qualitative statements: (text, holds, how checked)
+
+
+def C(shown, value, fmt, source, row, column, docs=("RESULTS",)):
+    CLAIMS.append(Claim(shown, value, fmt, source, row, column, tuple(docs)))
+    return value
+
+
+def lower_pct(x: float, base: float) -> float:
+    return 100 * (base - x) / base
+
+
+def build() -> None:
+    R, B = ("RESULTS",), ("README", "RESULTS")
+    # ---------------------------------------------------------------- 1. shift
+    dev = dict(protocol="dev_train_01_08_to_val_17_18", fold_or_group="all_val_17_18")
+    C("4,601.3", cell(SHIFT, "train_cond_number", **dev), comma(1), SHIFT, where(**dev), "train_cond_number")
+    C("2.28", cell(SHIFT, "train_effective_rank", **dev), f(2), SHIFT, where(**dev), "train_effective_rank")
+    C("87.0%", cell(SHIFT, "window_rate_gt_10sd", **dev), pct(1), SHIFT, where(**dev), "window_rate_gt_10sd")
+    C("180.95", cell(SHIFT, "abs_z_max", **dev), f(2), SHIFT, where(**dev), "abs_z_max")
+    agg = lambda p, m: dict(protocol=p, method=m, is_aggregate=True)  # noqa: E731
+    DEVP, LOPOP = "hyser_dev_01_08_to_17_18", "hyser_train_lopo_01_08"
+    unc_dev = C("0.35257", cell(COND, "mae_primary", **agg(DEVP, "standard_ridge_alpha10")), f(5), COND, where(**agg(DEVP, "standard_ridge_alpha10")), "mae_primary", B)
+    naive_dev = C("0.03500", cell(MASTER, "mae", protocol=DEVP, model_name="training_median__D2_mav_rms"), f(5), MASTER, "protocol=hyser_dev_01_08_to_17_18, model_name=training_median__D2_mav_rms", "mae", B)
+    CHECKS.append(("unconditioned Ridge is about ten times the naive baseline on Dev", 9.5 <= unc_dev / naive_dev <= 10.5, f"ratio = {unc_dev / naive_dev:.2f}"))
+    C("61", cell(RAIL, "non_rail_extreme_rms_burst_count", scope=_table(RAIL)["scope"].iloc[0]), f(0), RAIL, "row 0 (HySER val 17-18 raw scan)", "non_rail_extreme_rms_burst_count")
+    C("64", cell(RAIL, "extreme_rms_gt_5x_median_count", scope=_table(RAIL)["scope"].iloc[0]), f(0), RAIL, "row 0", "extreme_rms_gt_5x_median_count")
+    C("95.3%", 61 / 64, pct(1), RAIL, "row 0", "non_rail / extreme count")
+    C("4,831.2", cell(COND, "train_cond_before", **agg(LOPOP, "zclip5_pca_var95_ridge_inner_cv")), comma(1), COND, where(**agg(LOPOP, "zclip5_pca_var95_ridge_inner_cv")), "train_cond_before")
+    C("16.4", cell(COND, "train_cond_after", **agg(LOPOP, "zclip5_pca_var95_ridge_inner_cv")), f(1), COND, where(**agg(LOPOP, "zclip5_pca_var95_ridge_inner_cv")), "train_cond_after")
+    C("0.08207", cell(COND, "mae_primary", **agg(LOPOP, "standard_ridge_alpha10")), f(5), COND, where(**agg(LOPOP, "standard_ridge_alpha10")), "mae_primary")
+    cr_lopo = C("0.04568", cell(COND, "mae_primary", **agg(LOPOP, "zclip5_pca_var95_ridge_inner_cv")), f(5), COND, where(**agg(LOPOP, "zclip5_pca_var95_ridge_inner_cv")), "mae_primary")
+    cr_dev = C("0.03549", cell(COND, "mae_primary", **agg(DEVP, "zclip5_pca_var95_ridge_inner_cv")), f(5), COND, where(**agg(DEVP, "zclip5_pca_var95_ridge_inner_cv")), "mae_primary", B)
+    cm = lambda m: dict(distance_metric=m, protocol="train_only_lopo_01_08", fold_or_group="pooled_8_folds", model="ridge_alpha10_instructed")  # noqa: E731
+    C("0.751", cell(CORR, "pearson_r", **cm("mahalanobis_reg")), f(3), CORR, where(**cm("mahalanobis_reg")), "pearson_r")
+    C("8.44×", cell(CORR, "tail_error_explosion_ratio", **cm("mahalanobis_reg")), lambda v: f"{v:.2f}×", CORR, where(**cm("mahalanobis_reg")), "tail_error_explosion_ratio")
+    C("10.41×", cell(CORR, "tail_error_explosion_ratio", **cm("knn_dist_ratio")), lambda v: f"{v:.2f}×", CORR, where(**cm("knn_dist_ratio")), "tail_error_explosion_ratio")
+
+    # ---------------------------------------------------------------- 2. benchmark table
+    def m(proto, model, col="mae", fmt=f(5), docs=R):
+        return C(fmt(cell(MASTER, col, protocol=proto, model_name=model)), cell(MASTER, col, protocol=proto, model_name=model), fmt, MASTER, f"protocol={proto}, model_name={model}", col, docs)
+    LOPO = "hyser_lopo_01_08"
+    d_dev = m(DEVP, "D6_D7_combined_hgb")
+    l6_dev = m(DEVP, "L6_FlowMatch_Det_Heun8")
+    naive_lopo = m(LOPO, "training_median__D2_mav_rms")
+    m(LOPO, "svr_rbf_inner_cv__D2_mav_rms")
+    l6_lopo = m(LOPO, "L6_FlowMatch_Det_Heun8")
+    FB = "forceband_4block_cv"
+    naive_fb = m(FB, "training_median__D1_D2_D3_D4_raw_1000hz", fmt=f(3))
+    m(FB, "causal_lag3_hist_gradient_boosting__D1_D2_D3_D4_raw_1000hz", fmt=f(3))
+    l6_fb = m(FB, "L6_FlowMatch_Det_Heun8", fmt=f(3))
+    EP = "emg2pose_4block_20dof_cv"
+    m(EP, "training_median__D1_D2_D3_D4_raw_2000hz", docs=B)
+    m(EP, "D1_D4_D6_D7_fused_ridge", docs=B)
+    m(EP, "L2a_CausalEMGTCN")
+    m("ninapro_db5_12class_rep_cv", "majority_dummy__D1_D2_D3_D4_raw_200hz_nyquist_guarded", "macro_f1", f(4))
+    m("ninapro_db5_12class_rep_cv", "logreg_causal_ema__D1_D2_D3_D4_raw_200hz_nyquist_guarded", "macro_f1", f(4))
+    m("ninapro_db5_12class_rep_cv", "L4_TinyMyo_Scratch", "macro_f1", f(4))
+    m("ninapro_db2_17class_rep_cv", "majority_dummy__D1_D2_D3_D4_raw_2000hz", "macro_f1", f(4))
+    m("ninapro_db2_17class_rep_cv", "causal_lag3_lda__D1_D2_D3_D4_raw_2000hz", "macro_f1", f(4))
+    NM = "generic_neuromotor_wrist_2user_cv"
+    naive_nm = m(NM, "05C_training_mean")
+    m(NM, "05C_robust_clip_5iqr_ridge_alpha1000")
+    m(NM, "L5_ZeroShot_Full10")
+    k5 = m(NM, "L5_Personalize_K5")
+    for name, x, base, docs in [("L6 vs naive, Dev", l6_dev, naive_dev, B), ("L6 vs naive, LOPO", l6_lopo, naive_lopo, R),
+                                ("L6 vs naive, ForceBand", l6_fb, naive_fb, R), ("L6 vs conditioned Ridge, Dev", l6_dev, cr_dev, B),
+                                ("L6 vs conditioned Ridge, LOPO", l6_lopo, cr_lopo, R), ("L5 K=5 vs naive, Neuromotor", k5, naive_nm, R)]:
+        C(pctv(1)(lower_pct(x, base)), lower_pct(x, base), pctv(1), MASTER + " / " + COND, name, "100 × (baseline − x) / baseline", docs)
+    # best zero-shot per family vs naive (the "none beat the baseline" statements)
+    mm = _table(MASTER)
+    for proto, naive in [(EP, "training_median__D1_D2_D3_D4_raw_2000hz"), (NM, "05C_training_mean")]:
+        g = mm[(mm["protocol"] == proto) & (mm["calibration_shots_k"] == 0) & mm["mae"].notna()]
+        best = g[~g["model_name"].str.contains("training_mean|training_median|reference", case=False)]["mae"].min()
+        CHECKS.append((f"{proto}: no zero-shot model beats {naive}", best > g[g["model_name"] == naive]["mae"].iloc[0], f"best other MAE {best:.5f}"))
+    CHECKS.append(("D6_D7_combined_hgb is the best zero-shot D model on HySER Dev", abs(d_dev - mm[(mm.protocol == DEVP) & mm.method_family.str.startswith("D") & (mm.calibration_shots_k == 0)].mae.min()) < 1e-12, "min over D families"))
+
+    # emg2pose per-DoF
+    e = _table(E2P)
+    ea = e[e["fold"] == "AGGREGATE_MEAN_4_BLOCKS"]
+    med = dict(fold="AGGREGATE_MEAN_4_BLOCKS", model_name="training_median__D1_D2_D3_D4_raw_2000hz")
+    C("0.935", cell(E2P, "r2_pooled", **med), f(3), E2P, where(**med), "r2_pooled", B)
+    C("−0.530", cell(E2P, "r2_per_dof_mean", **med), f(3), E2P, where(**med), "r2_per_dof_mean", B)
+    nonref = ea[~ea["model_name"].str.startswith("training_")]
+    C("−0.483", nonref["r2_per_dof_mean"].max(), f(3), E2P, "aggregate rows, excluding training_mean/median", "max r2_per_dof_mean", B)
+    C("−0.002", ea["r2_delta_per_dof_mean"].max(), f(3), E2P, "aggregate rows, all models", "max r2_delta_per_dof_mean")
+    C("21", len(ea), f(0), E2P, "aggregate rows", "row count", B)
+    C("125", float(ea["n_eval"].iloc[0]), f(0), E2P, "aggregate rows", "n_eval")
+    CHECKS.append(("per-DoF R² < 0 for all 21 emg2pose models", bool((ea["r2_per_dof_mean"] < 0).all()), "all aggregate rows"))
+    C("0.07510", k5, f(5), MASTER, f"protocol={NM}, model_name=L5_Personalize_K5", "mae")
+
+    # ---------------------------------------------------------------- 3. quality
+    for ds, proto, n_show, k_show, au in [("NinaPro DB5", "ninapro_db5_12class_3rep_cv", "706", "353", "0.964"),
+                                          ("ForceBand", "forceband_4block_cv", "359", "179", "0.868"),
+                                          ("HySER 2.0.0", "hyser_lopo_01_08", "1980", "992", "0.824"),
+                                          ("HySER 2.0.0", "hyser_dev_01_08_to_17_18", "990", "495", "0.715"),
+                                          ("EMG-1 8ch-mocap", "emg1_8ch_imu_multimodal_fault", "33", "16", "1.000"),
+                                          ("putEMG", "putemg_576p_rgb_multimodal_fault", "9", "5", "1.000")]:
+        q = dict(protocol=proto, artifact_slice="all_5_combined", severity_tier="all_severities", detector="Ensemble_QualityScorer")
+        docs = B if ds in ("NinaPro DB5", "ForceBand", "HySER 2.0.0") and proto != "hyser_lopo_01_08" else R
+        C(au, cell(DET, "auroc", **q), f(3), DET, where(**q), "auroc", docs)
+        C(n_show, cell(DET, "n_windows", **q), f(0), DET, where(**q), "n_windows")
+        C(k_show, cell(DET, "n_corrupted", **q), f(0), DET, where(**q), "n_corrupted")
+    for rec, show in [("putemg_p03_block3_unmodified", "0.0%"), ("emg1_3ch_ego_right_second_half", "2.0%"),
+                      ("generic_neuromotor_wrist_unmodified", "5.0%"), ("ninapro_db5_reps5_6_unmodified", "5.5%"),
+                      ("forceband_block3_unmodified", "28.1%"), ("hyser_dev_17_18_unmodified", "77.6%")]:
+        C(show, cell(NAT, "candidate_flag_rate_any", recording_id=rec), pct(1), NAT, f"recording_id={rec}", "candidate_flag_rate_any")
+    rcq = lambda p, s: cell(RC, "aurc", protocol=p, scorer=s, target_coverage=1.0)  # noqa: E731
+    for p, s, show, fm, docs in [("forceband_4block_cv", "Ensemble_QualityScorer_Unrepaired", "32.92", f(2), B),
+                                 ("forceband_4block_cv", "Random_Abstention_Baseline", "37.98", f(2), B),
+                                 ("ninapro_db5_12class_3rep_cv", "Ensemble_QualityScorer_Unrepaired", "0.2556", f(4), B),
+                                 ("ninapro_db5_12class_3rep_cv", "Random_Abstention_Baseline", "0.3463", f(4), B),
+                                 ("hyser_dev_01_08_to_17_18", "Ensemble_QualityScorer_Unrepaired", "0.0160", f(4), R),
+                                 ("hyser_dev_01_08_to_17_18", "Random_Abstention_Baseline", "0.0172", f(4), R),
+                                 ("hyser_dev_01_08_to_17_18", "L6_FlowUncertainty_Unrepaired", "0.0135", f(4), R)]:
+        C(show, rcq(p, s), fm, RC, f"protocol={p}, scorer={s} (any coverage row)", "aurc", docs)
+    for p, cond, show in [("ninapro_db5_12class_3rep_cv", "Intervention_A_CausalNotchBP", "21.5%"),
+                          ("hyser_lopo_01_08", "Intervention_B_SpatialChannelRepair", "60.9%"),
+                          ("hyser_dev_01_08_to_17_18", "Intervention_B_SpatialChannelRepair", "−80.2%"),
+                          ("forceband_4block_cv", "Intervention_B_SpatialChannelRepair", "−2.3%")]:
+        C(show, cell(INT, "degradation_recovered_pct", protocol=p, condition=cond), pctv(1), INT, f"protocol={p}, condition={cond}", "degradation_recovered_pct")
+
+    # ---------------------------------------------------------------- 4. fusion
+    def fu(ds, cfg, cond, col, fm, docs=R):
+        v = cell(FUS, col, dataset_id=ds, modality_config=cfg, stress_condition=cond)
+        return C(fm(v), v, fm, FUS, f"dataset_id={ds}, modality_config={cfg}, stress_condition={cond}", col, docs)
+    fu("ForceBand", "Aux_Only_RGB", "clean", "mae", f(2), B)
+    fu("ForceBand", "EMG_Only", "clean", "mae", f(2), B)
+    fu("ForceBand", "L3_GatedResidual_EMG+RGB", "clean", "mae", f(2), B)
+    for ds, aux in [("NinaPro DB5", "EMG+Glove+IMU"), ("NinaPro DB2", "EMG+Glove+IMU")]:
+        fu(ds, f"Early_Concat_{aux}", "clean", "macro_f1", f(4), B if ds == "NinaPro DB5" else R)
+        fu(ds, f"Early_Concat_{aux}", "aux_dropout_nan_fallback", "macro_f1", f(4), B if ds == "NinaPro DB5" else R)
+        fu(ds, f"L3_GatedResidual_{aux}", "aux_dropout_nan_fallback", "macro_f1", f(4), B if ds == "NinaPro DB5" else R)
+        fu(ds, "EMG_Only", "clean", "macro_f1", f(4))
+    fu("ForceBand", "Early_Concat_EMG+RGB", "clean", "mae", f(2))
+    fu("ForceBand", "Early_Concat_EMG+RGB", "aux_dropout_nan_fallback", "mae", f(2))
+    fu("ForceBand", "L3_GatedResidual_EMG+RGB", "aux_dropout_nan_fallback", "mae", f(2))
+
+    # ---------------------------------------------------------------- 5. curation
+    def cu(proto, regime, b, strat, col, fm, docs=R):
+        v = cell(CUR, col, protocol=proto, pool_regime=regime, budget_fraction=b, strategy=strat)
+        return C(fm(v), v, fm, CUR, f"protocol={proto}, pool_regime={regime}, budget={b}, strategy={strat}", col, docs)
+    FBc, DB5c, CORR40 = "forceband_4block_cv", "ninapro_db5_12class_3rep_cv", "corrupted_pool_40pct"
+    q = cu(FBc, CORR40, 0.5, "Quality_TopK", "mae", f(2), B)
+    rnd = cu(FBc, CORR40, 0.5, "Random_Uniform", "mae", f(2), B)
+    qd = cu(FBc, CORR40, 0.5, "Quality_Plus_Diversity", "mae", f(2))
+    C(pctv(1)(lower_pct(q, rnd)), lower_pct(q, rnd), pctv(1), CUR, "ForceBand, corrupted pool, 50%: Quality_TopK vs Random", "100 × (random − x) / random", B)
+    C(pctv(1)(lower_pct(qd, rnd)), lower_pct(qd, rnd), pctv(1), CUR, "ForceBand, corrupted pool, 50%: Quality_Plus_Diversity vs Random", "100 × (random − x) / random")
+    a = cu(DB5c, CORR40, 0.5, "Quality_Plus_Diversity", "macro_f1", f(4))
+    b = cu(DB5c, CORR40, 0.5, "Random_Uniform", "macro_f1", f(4))
+    C(f"+{a - b:.3f}", a - b, lambda v: f"+{v:.3f}", CUR, "DB5, corrupted pool, 50%: Q+D − Random", "macro_f1 difference")
+    cu(DB5c, "clean_pool", 0.1, "Quality_TopK", "group_coverage_frac", pct(0), B)
+    cu(DB5c, "clean_pool", 0.1, "L4_MaskedRecon_TopK", "group_coverage_frac", pct(0))
+    cu(DB5c, "clean_pool", 0.1, "Quality_Plus_Diversity", "group_coverage_frac", pct(0), B)
+    cu(DB5c, "clean_pool", 0.25, "Random_Uniform", "macro_f1", f(4), B)
+    cu(DB5c, "clean_pool", 0.25, "Quality_Plus_Diversity", "macro_f1", f(4), B)
+    c = _table(CUR)
+    fb = c[(c.protocol == FBc) & (c.pool_regime == "clean_pool")].pivot(index="budget_fraction", columns="strategy", values="mae")
+    ok = all(fb.loc[x, "Random_Uniform"] < min(fb.loc[x, "Quality_TopK"], fb.loc[x, "Quality_Plus_Diversity"]) for x in (0.1, 0.25, 0.5))
+    CHECKS.append(("ForceBand clean pool: random beats quality-only and quality+diversity at 10/25/50% budgets", ok, "pivot of mae"))
+
+
+# Numbers in README.md that are not results (ports, versions, counts of things in the repo).
+README_NON_RESULTS = {
+    "8059", "3.11", "60",                       # port, Python version, "60 seconds"
+    "10", "25", "40", "50",                      # budgets / corruption share (experiment settings)
+    "2", "8", "19", "20", "21",                  # subject ids/counts, joint count, model count
+    "156", "15",                                 # test counts: verified by scripts/run_tests.sh, not a results table
+}
+
+
+def main() -> int:
+    build()
+    texts = {"README": README.read_text(), "RESULTS": RESULTS.read_text()}
+    bad = []
+    for c in CLAIMS:
+        got = c.fmt(c.value)
+        if got != c.shown:
+            bad.append(f"value mismatch: shown {c.shown!r}, recomputed {got!r} ({c.source}: {c.row})")
+        for d in c.docs:
+            if c.shown not in texts[d]:
+                bad.append(f"{c.shown!r} not found in {d}")
+    for text, holds, how in CHECKS:
+        if not holds:
+            bad.append(f"statement false: {text} ({how})")
+    readme_claims = {c.shown for c in CLAIMS if "README" in c.docs}
+    body = re.sub(r"```.*?```", "", texts["README"], flags=re.S)
+    body = re.sub(r"\(([^)]*\.(?:md|png|gif|svg|yml|csv)|https?://[^)]*)\)", "", body)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"\b[DL][1-7](?:[–-][DL]?[1-7])?\b", "", body)
+    body = re.sub(r"\bDB\d+|\b\d+\.\d+\.\d+\b|EMG-1", "", body)  # dataset names and versions
+    for tok in re.findall(r"[−+]?\d[\d,]*(?:\.\d+)?[%×]?", body):
+        if tok in readme_claims or tok.strip("−+%×") in README_NON_RESULTS:
+            continue
+        if any(tok in s for s in readme_claims):
+            continue
+        bad.append(f"README number {tok!r} is not a registered claim")
+
+    lines = ["# Claims", "",
+             "Every number quoted in [`README.md`](../README.md) and [`RESULTS.md`](RESULTS.md), where it comes from,",
+             "and the value recomputed from that file. Generated by `python scripts/check_claims.py`,",
+             "which fails if any shown value no longer matches its source. Percentages follow the",
+             "convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-better metrics.", "",
+             "| Shown | In | Source file | Row | Column / formula |", "|---|---|---|---|---|"]
+    for c in CLAIMS:
+        lines.append(f"| {c.shown} | {', '.join(c.docs)} | `{c.source}` | {c.row} | `{c.column}` |")
+    lines += ["", "## Qualitative statements checked", "", "| Statement | Holds | How |", "|---|---|---|"]
+    lines += [f"| {t} | {'yes' if h else '**NO**'} | {how} |" for t, h, how in CHECKS]
+    CLAIMS_MD.write_text("\n".join(lines) + "\n")
+
+    print(f"{len(CLAIMS)} claims, {len(CHECKS)} statements checked; wrote {CLAIMS_MD.relative_to(REPO_ROOT)}")
+    if bad:
+        print("\n".join(bad))
+        return 1
+    print("all claims match their sources")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

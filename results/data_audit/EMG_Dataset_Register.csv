@@ -1,0 +1,198 @@
+id,name,original_group,landing_url,repository_url,release_version,data_license,license_status,license_constraints,code_license,weights_license,modalities,native_labels,size_notes,acquisition_steps,analysis_setup_steps,pre_use_todos,caveats,license_evidence_urls,source_ids,checked_on,acquisition_status,local_path,files_verified,setup_executed,commands_status
+forceband,ForceBand / EMG2Force,primary,https://huggingface.co/datasets/boootaooo/forceband-emg2force,https://github.com/Bottle101/ForceBand,pin on acquisition,Apache-2.0,VERIFIED_DATA_CARD,Preserve licence/NOTICE and attribution; mark modifications; inspect checkpoint and dependency notices separately.,Apache-2.0 (repository notice),Released DINOv2 checkpoint labelled Apache-2.0 by README; retain checkpoint-specific notices.,"sEMG
+IMU
+fingertip force
+RGB subset",Measured finger forces; calibration/demo partitions; validity metadata,8.6 h cleaned; exact download bytes not verified,"Clone repository; obtain validation/demo assets and checkpoint; inspect actual Git LFS pointers.
+For complete released corpus use Hugging Face Files / snapshot_download; keep original directories; RGB overlays are optional.","AUTHOR MODEL WORKFLOW (repository root):
+conda env create -f environment.yml && conda activate emg2force
+pip install -e .
+# documented alternative: pip install -r requirements.txt
+python scripts/evaluate.py
+# optional calibration after inspecting split: python scripts/finetune.py","Save data card, commit, checksums and file listing.
+Audit teacher forcing and previous-force input; distinguish measured history from recursive predictions.
+Inspect calibration split and force-unit conversion before scoring.
+GPU recommended by authors; check CPU/MPS support rather than assuming CUDA on Mac.","Paper describes 10 h; current code README reports 8.6 h cleaned and 6.4 h with RGB.
+Reference evaluation directory is teacher_forced.
+Published sensor-unit conversion is approximate; verify per-recording calibration.","https://huggingface.co/datasets/boootaooo/forceband-emg2force
+https://github.com/Bottle101/ForceBand/blob/main/README.md","S01
+S02
+S03",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+egoemg,EgoEMG,primary,https://github.com/zhenqis123/EgoEMG/blob/main/docs/dataset/README.md,https://github.com/zhenqis123/EgoEMG,V1 (current guide),CC-BY-NC-4.0,VERIFIED_OFFICIAL_DATA_GUIDE,"Attribution and licence link; identify changes; noncommercial use only. Do not assume a startup-facing application, company training or model redistribution is automatically covered.",MIT for EgoEMG-authored software; third-party assets have separate terms.,NOT_VERIFIED; inspect checkpoint terms before use,"bilateral sEMG
+IMU where available
+RGB
+mocap-derived pose
+object annotations","Hand articulation, gesture/object identities and validity/evaluation roles",Demo 10.35 GB compressed; ~13.1 GB extracted plus caches,"Use current Baidu V1 links in dataset guide; extraction code eg8m.
+Demo is two 10-minute clips; full version and model assets are separate downloads; preserve dataset.json and manifest.","STANDALONE READER (dataset root), Python >=3.10:
+python -m pip install -r readers/requirements.txt
+python readers/inspect_dataset.py --root . --all-sessions --media
+AUTHOR MODEL WORKFLOW (repository root): install FFmpeg and ffprobe first.
+conda env create -f environment.yml
+conda activate egoemg
+python -m pip install -e "".[train,vision,viz]""
+Set EGOEMG_ROOT and EGOEMG_CHECKPOINT_ROOT to chosen local directories; copy supplied normalization assets following current README; build image caches only if needed.","Match checkpoint format to release; snapshot current dataset.json and RELEASE_MANIFEST.json.
+Check MANO and vision-backbone terms independently; MANO model is not required to read stored parameters.
+Use only training normalization statistics.","Original v1 preprint: 41 people/>10 h; current V1 guide: 68 people/25.9 h.
+Do not call model-reconstructed pose parameters raw force measurements.",https://github.com/zhenqis123/EgoEMG/blob/main/docs/dataset/README.md,"S04
+S05
+S06
+S07",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+ninapro_db2,Ninapro DB2,primary,https://ninapro.hevs.ch/instructions/DB2.html,,pin on acquisition,UNRESOLVED,UNRESOLVED_OFFICIAL_PAGE,"No dataset-specific licence verified in the accessible official pages. Preserve citation requests; resolve terms in deposit/archive before training, relabelling or redistribution. Do not substitute the article or third-party code licence.",see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"sEMG
+accelerometry
+glove
+force in E3",Gesture/repetition labels; glove signals; measured finger forces in E3,not verified,"Download all participant ZIP/MAT links from official DB guide; keep filenames and exercise IDs.
+Original archival DB2 files also listed in Dryad deposit; verify equivalence before choosing mirror.","No required training-package installation specified by the data page.
+PROPOSED PYTHON READER ENVIRONMENT, not an author prerequisite: NumPy + SciPy loadmat; h5py only for HDF5/v7.3 MAT files. MATLAB is an alternative, not mandatory for a Python reader.","Resolve dataset-specific licence from archive/deposit before analysis; page citation request is not a complete licence.
+Inspect native units, original filtering, label dictionaries, padded channels and actual rates.
+Preserve stimulus versus restimulus and repetition versus rerepetition; document provenance of relabelling.","40 participants; 12-channel EMG at 2 kHz. Force is exercise-specific; glove is not tactile pressure.
+Official web descriptions contain occasional inconsistencies; actual files and cited protocol must resolve them.","https://ninapro.hevs.ch/instructions/DB2.html
+https://ninapro.hevs.ch/
+https://datadryad.org/dataset/doi:10.5061/dryad.1k84r","S18
+N2
+S39",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+ninapro_db5,Ninapro DB5,secondary,https://ninapro.hevs.ch/instructions/DB5.html,,pin on acquisition,UNRESOLVED,UNRESOLVED_OFFICIAL_PAGE,"No dataset-specific licence verified in the accessible official pages. Preserve citation requests; resolve terms in deposit/archive before training, relabelling or redistribution. Do not substitute the article or third-party code licence.",see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"sEMG
+inertial",Gesture/rest and repetition IDs,not verified,Download all participant ZIP/MAT links from official DB guide; keep filenames and exercise IDs.,"No required training-package installation specified by the data page.
+PROPOSED PYTHON READER ENVIRONMENT, not an author prerequisite: NumPy + SciPy loadmat; h5py only for HDF5/v7.3 MAT files. MATLAB is an alternative, not mandatory for a Python reader.","Resolve dataset-specific licence from archive/deposit before analysis; page citation request is not a complete licence.
+Inspect native units, original filtering, label dictionaries, padded channels and actual rates.
+Preserve stimulus versus restimulus and repetition versus rerepetition; document provenance of relabelling.","Dual Myo armbands; 16 channels; 200 Hz acquisition. Do not apply a 450-Hz low-pass to 200-Hz data.
+Official web descriptions contain occasional inconsistencies; actual files and cited protocol must resolve them.","https://ninapro.hevs.ch/instructions/DB5.html
+https://ninapro.hevs.ch/","S18
+N5",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+ninapro_db6,Ninapro DB6,secondary,https://ninapro.hevs.ch/instructions/DB6.html,,pin on acquisition,UNRESOLVED,UNRESOLVED_OFFICIAL_PAGE,"No dataset-specific licence verified in the accessible official pages. Preserve citation requests; resolve terms in deposit/archive before training, relabelling or redistribution. Do not substitute the article or third-party code licence.",see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"sEMG
+inertial
+object labels","Grasp/object labels; days, morning/afternoon, repetitions",not verified,Download all participant ZIP/MAT links from official DB guide; keep filenames and exercise IDs.,"No required training-package installation specified by the data page.
+PROPOSED PYTHON READER ENVIRONMENT, not an author prerequisite: NumPy + SciPy loadmat; h5py only for HDF5/v7.3 MAT files. MATLAB is an alternative, not mandatory for a Python reader.","Resolve dataset-specific licence from archive/deposit before analysis; page citation request is not a complete licence.
+Inspect native units, original filtering, label dictionaries, padded channels and actual rates.
+Preserve stimulus versus restimulus and repetition versus rerepetition; document provenance of relabelling.","10 participants, twice daily for five days; 14 real EMG channels with padded empty columns described in guide.
+Official web descriptions contain occasional inconsistencies; actual files and cited protocol must resolve them.","https://ninapro.hevs.ch/instructions/DB6.html
+https://ninapro.hevs.ch/","S18
+N6",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+ninapro_db7,Ninapro DB7,secondary,https://ninapro.hevs.ch/instructions/DB7.html,,pin on acquisition,UNRESOLVED,UNRESOLVED_OFFICIAL_PAGE,"No dataset-specific licence verified in the accessible official pages. Preserve citation requests; resolve terms in deposit/archive before training, relabelling or redistribution. Do not substitute the article or third-party code licence.",see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"sEMG
+accelerometer
+gyroscope
+magnetometer
+glove",Gesture/repetition IDs; glove measurements,not verified,Download all participant ZIP/MAT links from official DB guide; keep filenames and exercise IDs.,"No required training-package installation specified by the data page.
+PROPOSED PYTHON READER ENVIRONMENT, not an author prerequisite: NumPy + SciPy loadmat; h5py only for HDF5/v7.3 MAT files. MATLAB is an alternative, not mandatory for a Python reader.","Resolve dataset-specific licence from archive/deposit before analysis; page citation request is not a complete licence.
+Inspect native units, original filtering, label dictionaries, padded channels and actual rates.
+Preserve stimulus versus restimulus and repetition versus rerepetition; document provenance of relabelling.","20 intact participants and 2 amputees; 12 sensor units; identify missing tasks and phantom-limb labels.
+Official web descriptions contain occasional inconsistencies; actual files and cited protocol must resolve them.","https://ninapro.hevs.ch/instructions/DB7.html
+https://ninapro.hevs.ch/","S18
+N7",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+ninapro_db8,Ninapro DB8,secondary,https://ninapro.hevs.ch/instructions/DB8.html,,pin on acquisition,UNRESOLVED,UNRESOLVED_OFFICIAL_PAGE,"No dataset-specific licence verified in the accessible official pages. Preserve citation requests; resolve terms in deposit/archive before training, relabelling or redistribution. Do not substitute the article or third-party code licence.",see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"sEMG
+IMU
+contralateral glove",Continuous opposite-hand finger-position signals; mirrored movements,not verified,Download all participant ZIP/MAT links from official DB guide; keep filenames and exercise IDs.,"No required training-package installation specified by the data page.
+PROPOSED PYTHON READER ENVIRONMENT, not an author prerequisite: NumPy + SciPy loadmat; h5py only for HDF5/v7.3 MAT files. MATLAB is an alternative, not mandatory for a Python reader.","Resolve dataset-specific licence from archive/deposit before analysis; page citation request is not a complete licence.
+Inspect native units, original filtering, label dictionaries, padded channels and actual rates.
+Preserve stimulus versus restimulus and repetition versus rerepetition; document provenance of relabelling.","16 EMG sensors; native EMG 1111 Hz, glove 100 Hz; streams upsampled to 2 kHz. Opposite-hand labels are proxy correspondence, not direct ipsilateral ground truth.
+Official web descriptions contain occasional inconsistencies; actual files and cited protocol must resolve them.","https://ninapro.hevs.ch/instructions/DB8.html
+https://ninapro.hevs.ch/","S18
+N8",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+hyser,HySER HD-sEMG,primary,https://physionet.org/content/hd-semg/2.0.0/,,2.0.0,ODC-By-1.0,VERIFIED_OFFICIAL_RELEASE,Attribute the database; retain licence/notices; public use of derived databases must carry required attribution. No NC condition stated; individual contents may carry separate rights.,see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"256-channel HD-sEMG
+finger force",Gestures; MVC; 1-DoF/N-DoF/random force traces,Folders: 37.1 + 7.8 + 29.3 + 58.6 + 9.8 GB per release documentation,"Download from PhysioNet file tree, ZIP, or documented public S3 route; keep .hea with .dat.
+Acquire all five subdatasets for full scope: PR, MVC, 1dof, ndof, random.","Data reader recommendation: isolated Python environment with wfdb and NumPy.
+AUTHOR TOOLBOX: MATLAB licence required to reproduce the full supplied toolbox. Python data access does not require MATLAB.","Read .hea scaling factors; retain raw versus preprocessed versus force files.
+Keep participant/session/finger/contraction identities; inspect equipment_info.pdf and readme.txt.
+Check SHA256SUMS; budget disk space before bulk transfer.",High-density array does not match a sparse wristband; electrode geometry must remain explicit.,https://physionet.org/content/hd-semg/2.0.0/,S16,2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+emg2pose,emg2pose,primary,https://github.com/facebookresearch/emg2pose/blob/main/README.md,https://github.com/facebookresearch/emg2pose,pin on acquisition,CC-BY-NC-SA-4.0,VERIFIED_PROJECT_LICENSE_SCOPE,"Attribution and licence link; identify changes; noncommercial use only. Do not assume a startup-facing application, company training or model redistribution is automatically covered. ShareAlike applies to shared adapted material where the licence requires it; inspect downloaded data and checkpoint notices for scope.",CC-BY-NC-SA-4.0; UmeTrack CC-BY-NC-4.0.,NOT_VERIFIED; inspect checkpoint terms before use,"16-channel wrist sEMG
+mocap-derived hand angles",Continuous hand joint angles; user/stage/session generalization splits,431 GiB full; ~600 MiB mini,"Official mini tar endpoint: https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar
+Metadata-only endpoint: https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_metadata.csv
+Full data link and checkpoints are in README; distinguish mini/full completeness.","AUTHOR WORKFLOW:
+conda env create -f environment.yml
+conda activate emg2pose
+pip install -e .
+pip install -e emg2pose/UmeTrack
+UmeTrack is used for kinematics/mesh; simple HDF5 inspection can instead use h5py and NumPy (proposed reader path).","Check dataset/checkpoint permissions inside downloads; UmeTrack has its own CC-BY-NC-4.0 notice.
+Preserve angle order, side, coordinate conventions, user and stage split files.
+Audit tracking versus pose-estimation initialization, temporal context and pretraining overlap.","No synchronized first-person manipulation video in this corpus.
+Mini is for functional checks; never present it as full-benchmark evaluation.","https://github.com/facebookresearch/emg2pose/blob/main/README.md
+https://github.com/facebookresearch/emg2pose/blob/main/LICENSE","S08
+S09
+S10",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+emg1,EMG-1 (3ch-ego AND 8ch-mocap),primary,https://github.com/encord-team/EMG-1/blob/main/README.md,https://github.com/encord-team/EMG-1,v1.0.1 for both,CC-BY-4.0,VERIFIED_OFFICIAL_CURRENT_RELEASE,Attribution and licence link; identify changes; commercial reuse is not prohibited by this licence; preserve third-party terms. Read release TERMS; do not attempt to identify recorded workers. Model predictions and proximity proxies are not measured contact or force.,Apache-2.0 for specified code/build files; recordings/docs/indexes/supplement CC-BY-4.0.,NOT_VERIFIED; inspect checkpoint terms before use,"wrist EMG
+IMU
+PPG
+video in MCAP
+8ch mocap
+QC metadata","3ch weak vendor tasks/automatic wrist poses; 8ch measured markers, derived proximity labels; separate prediction supplement","Starters ~1.5/1.3 GB; 3ch extracted 313.6 GB, raw 43.22 TB; 8ch full ~217 GB","Clone repository, then run documented standard-library downloader (Python >=3.8; no packages for download):
+python3 scripts/download.py 3ch-ego starter
+python3 scripts/download.py 8ch-mocap starter
+Full extracted and raw-video tiers are distinct. Use index manifests to plan all required files before selecting training/benchmark/full/raw. Public HTTPS requires no account/key.","Download itself requires no pip install. Read the loader requirements inside each release after starter acquisition.
+Likely analysis libraries depend on path: HDF5/NumPy, parquet readers, PyTorch for supplied datasets; confirm release requirements rather than assume versions.
+3ch video decoder specifically needs mcap-protobuf-support; fetch matching MCAPs for actual RGB frames.","Pin both release versions and checksums. Inspect SCHEMA, CLOCKS, QUALITY_TIERS, TERMS, KNOWN_ISSUES and EVALUATION.
+Use masks and segment-level tiers; station/day splits are not person-disjoint.
+Keep prediction supplement separate from independent mocap targets.
+Plan storage before raw-video tier; no silent starter-only claim of full sourcing.","Current repository supersedes older launch totals: 3ch ~397 clip-h, 8ch 15 h.
+3ch extracted layer has frame-time tables, not decoded video; 8ch contact_est is a fingertip-proximity proxy.","https://github.com/encord-team/EMG-1/blob/main/README.md
+https://github.com/encord-team/EMG-1/blob/main/docs/3ch-ego.md
+https://github.com/encord-team/EMG-1/blob/main/docs/8ch-mocap.md","S11
+S12
+S13
+S14
+S15",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+reach_grasp,Reach&Grasp,secondary,https://doi.org/10.48557/L6OWMM,https://github.com/DarioDiDomenico/SData_ReachGrasp,pin on acquisition,CC-BY-4.0 reported by mirror; primary terms unresolved,PARTIAL_SECONDARY_ONLY,Official deposit was inaccessible in this session. A mirror claims CC-BY-4.0; verify primary deposit/embedded licence before treating that as permission. Article CC-BY does not settle data rights.,Author repository MIT; independent of data licence.,NOT_VERIFIED; inspect checkpoint terms before use,"bipolar and HD-sEMG
+motion
+tactile",Simple/complex task identity; kinematic and tactile measurements,not verified,"Author downloader requires curl and jq:
+bash tools/download/download_dataset.sh
+# run from cloned author repository; inspect script before execution
+Alternative: official IIT Dataverse deposit through DOI; preserve BIDS-style sidecars.","Authors supply MATLAB analysis code; Python reading of CSV/TSV/JSON can be implemented without MATLAB.
+FieldTrip was used for original conversion; do not install it merely to read already converted data.","Verify primary licence and deposit file listing.
+Read channels.tsv for channel names/units; CSV has timestamps first and no header.
+Retain EMG density, task and device distinctions.",Do not equate sensorized glove joint measurements with tactile taxels.,"https://doi.org/10.48557/L6OWMM
+https://huggingface.co/datasets/zhuyu-cs/reach_grasp_dataset","S19
+S20",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+grabmyo,GRABMyo,secondary,https://physionet.org/content/grabmyo/1.1.0/,,1.1.0,CC-BY-4.0,VERIFIED_OFFICIAL_RELEASE,Attribution and licence link; identify changes; commercial reuse is not prohibited by this licence; preserve third-party terms.,see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,wrist and forearm sEMG,Gesture/rest identities; subject/day/trial,9.4 GB uncompressed; ZIP ~9.1 GB,"Official ZIP, individual files or resumable public S3 download.
+# optional AWS CLI route:
+aws s3 sync --no-sign-request s3://physionet-open/grabmyo/1.1.0/ DESTINATION",Data reader recommendation: wfdb + NumPy; supplied Python converters are optional. AWS CLI only needed for S3 method; ZIP download needs no AWS installation.,"Preserve .hea/.dat pairs and SHA256SUMS.
+Read electrode-location, motion-sequence and device documentation.
+Retain participant and session identities for cross-day evaluation.","43 participants over three days; 28 monopolar electrodes in acquisition.
+Gesture labels do not supply continuous measured force.",https://physionet.org/content/grabmyo/1.1.0/,S17,2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+putemg,putEMG,secondary,https://biolab.put.poznan.pl/putemg-dataset/,https://github.com/biolab-put/putemg-downloader,pin on acquisition,CC-BY-NC-4.0,VERIFIED_AUTHOR_LICENSE_NOTES,"Attribution and licence link; identify changes; noncommercial use only. Do not assume a startup-facing application, company training or model redistribution is automatically covered.",MIT for author downloader/examples.,NOT_VERIFIED; inspect checkpoint terms before use,"24-channel sEMG
+RGB/depth where available
+force experiment subset",Gesture IDs and force-experiment labels; verify physical force fields per file,not verified,"Author downloader accepts emg_gestures,emg_force and data-hdf5,data-csv,depth,video-1080p,video-576p.
+Example targeted request:
+python3 putemg_downloader.py emg_gestures,emg_force data-hdf5 03
+# from downloader repository; omit IDs only for all-participant transfer","Bash downloader requires wget; Python downloader is alternative.
+Optional examples:
+git clone --recursive https://github.com/biolab-put/putemg_examples.git
+# proposed modern dependency spelling:
+python3 -m pip install numpy scipy pandas matplotlib scikit-learn tables
+Original README says sklearn; use scikit-learn distribution and log compatibility adaptation. HDF5 reader backend depends on file layout.","Inspect actual emg_force availability before claiming continuous measured force.
+Keep repeated sessions, video time and ADC scaling; inspect recursive submodule dependencies.
+Record inaccessible publisher host as blocker if downloader fails; do not substitute unrelated data.","Example filtering is illustrative, not a universally valid recipe for all datasets.",https://github.com/biolab-put/putemg_examples,"S21
+S22
+S23",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+kaiwu_kitchen,Kaiwu Kitchen,secondary,https://doi.org/10.1038/s41597-025-04798-z,,pin on acquisition,UNRESOLVED,UNRESOLVED_DATA_DEPOSIT,"No dataset-specific licence verified in the accessible official pages. Preserve citation requests; resolve terms in deposit/archive before training, relabelling or redistribution. Do not substitute the article or third-party code licence.",see separate licence notes,NOT_VERIFIED; inspect checkpoint terms before use,"EMG
+tactile
+video/depth
+body/hand motion
+audio
+gaze",Manipulation/task annotations and modality-specific measurements,not verified,"Resolve data-repository link from Data Records/Data Availability and reference list in the primary paper.
+Download repository manifest/licence first. Actual data deposit and its transfer instructions were not verified; no invented command supplied.","No dataset-specific installation command verified. Inspect released README, native signal format and dependency files after locating deposit.
+Do not assume paper acquisition hardware/software is needed to read the released files.","Resolve data access and data licence; article CC-BY-NC-ND is not a data licence.
+Check whether released EMG is raw, enveloped or downsampled; establish synchronization and units.
+Separate this kitchen collection from similarly named Kaiwu assembly/manipulation releases.","Paper reports 20 participants, 17 tools and ~11 h.
+Re-access to full text/deposit blocked in this session; all gaps explicitly retained.",https://pmc.ncbi.nlm.nih.gov/articles/PMC11928623/,S24,2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+generic_neuromotor,Meta generic neuromotor interface (all 3 tasks),additional,https://github.com/facebookresearch/generic-neuromotor-interface,https://github.com/facebookresearch/generic-neuromotor-interface,pin on acquisition,CC-BY-NC-4.0,VERIFIED_AUTHOR_README,"Attribution and licence link; identify changes; noncommercial use only. Do not assume a startup-facing application, company training or model redistribution is automatically covered.",CC-BY-NC-4.0 per author README.,NOT_VERIFIED; inspect checkpoint terms before use,"wrist sEMG
+task-specific wrist angle / events / text",discrete_gestures; handwriting; wrist-angle targets,not verified,"After package setup, run download_data for EACH task: discrete_gestures, handwriting, wrist.
+python -m generic_neuromotor_interface.scripts.download_data --task wrist --output-dir ./emg_data
+# repeat with the other two task names; --small-subset is 3 users/task, not full corpus
+Optional matching checkpoints: python -m generic_neuromotor_interface.scripts.download_models --task wrist --output-dir ./emg_models","AUTHOR WORKFLOW:
+conda env create -f environment.yml
+conda activate neuromotor
+pip install -e .","Preserve per-task corpus.csv and stage metadata.
+Read existing 40-Hz high-pass and upsampled wrist-angle provenance before choosing filters.
+Inspect checkpoint licences and training population; public release is not entire large-scale paper corpus.","100 released users per task. Do not assume participants are disjoint between tasks without metadata.
+Text targets do not become physical force labels through renaming.",https://github.com/facebookresearch/generic-neuromotor-interface,"S25
+S26",2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
+emg2qwerty,emg2qwerty,additional,https://github.com/facebookresearch/emg2qwerty/blob/main/README.md,https://github.com/facebookresearch/emg2qwerty,pin on acquisition,CC-BY-NC-4.0,VERIFIED_PROJECT_LICENSE,"Attribution and licence link; identify changes; noncommercial use only. Do not assume a startup-facing application, company training or model redistribution is automatically covered.",CC-BY-NC-4.0; language-model assets and dependencies require separate review.,NOT_VERIFIED; inspect checkpoint terms before use,"bilateral wrist sEMG
+key events
+prompt text",Timestamped keylogger/text sequence labels,not verified,"Official archive: https://fb-ctrl-oss.s3.amazonaws.com/emg2qwerty/emg2qwerty-data-2021-08.tar.gz
+Extract archive and configure repository data path; authors show a symlink. No need to install training stack merely to download.","AUTHOR WORKFLOW: Git LFS for checkpoints, then conda package environment.
+git lfs install
+conda env create -f environment.yml
+conda activate emg2qwerty
+pip install -e .
+KenLM build is ONLY needed to rebuild language-model assets, not to read EMG/HDF5 or use greedy CTC.
+Supplied multi-GPU training commands are examples, not prerequisites for data inspection.","Verify actual Git LFS checkpoint bytes.
+Read metadata.csv and EMGSessionData schema; preserve prompt versus executed text.
+Audit language-model and personalization contributions separately from EMG decoder.","Official repository archived Aug 1, 2026; dependency compatibility may need a logged adaptation.
+108 users, 346 h in release README; no force/contact ground truth.",https://github.com/facebookresearch/emg2qwerty/blob/main/README.md,S27,2026-11-27,NOT_STARTED,,False,False,DOCUMENTED_NOT_EXECUTED
