@@ -11,7 +11,7 @@ Tools and benchmarks for deciding which wearable-EMG demonstrations are good eno
 - Multimodal rigs lose sensors mid-session, so fusion models have to keep working when one stream disappears.
 - Video misses isometric force (pressing without visible motion); EMG sees it. And picking *which* recordings to train on matters as much as filtering bad ones.
 
-## Three findings
+## Findings
 
 **1. Filtering by quality alone starves rare classes; adding diversity fixes coverage, but random is a strong baseline.**
 On NinaPro DB5 gestures, keeping the top 10% of a clean pool by quality score keeps only 69% of gesture classes; adding a diversity term raises that to 81%. In a clean pool, random selection still wins at small budgets (macro-F1 0.7360 vs 0.5747 at 25%). Quality ranking pays off when the pool is dirty: with 40% corrupted recordings, it cuts ForceBand force MAE to 30.14 vs 34.76 for random at a 50% budget (13.3% lower).
@@ -27,6 +27,11 @@ When the glove/IMU stream drops out on NinaPro DB5, an early-concatenation model
 On ForceBand, predicting finger force from RGB video alone gives MAE 60.27, EMG alone 35.89, and EMG + RGB 34.72.
 
 ![ForceBand force from RGB vs EMG](docs/figures/forceband_force.png)
+
+**4. Armband EMG tells when the hand is touching something better than hand motion does.**
+On ActionSense (5 subjects wearing Myo armbands and tactile gloves, kitchen tasks), a classifier trained on other people detects right-hand contact from EMG alone with AUROC 0.886, against 0.773 from hand motion and 0.500 for the naive baseline; fusing EMG with hand motion reaches 0.901. EMG mostly reads the current grip rather than anticipating it: current glove pressure alone predicts contact 1.5 s ahead with AUROC 0.936. Details, sync audit and tactile-glove fault detection: [reports/actionsense_trimodal.md](reports/actionsense_trimodal.md).
+
+![EMG predicts tactile contact](docs/figures/actionsense_emg_lead.png)
 
 Also in [docs/RESULTS.md](docs/RESULTS.md): the quality scorer detects injected faults with AUROC 0.964 on NinaPro DB5, 0.868 on ForceBand and 0.715 on HySER cross-subject data, and quarantining low-quality windows beats random abstention (risk–coverage area 32.92 vs 37.98 on ForceBand, 0.2556 vs 0.3463 on DB5). A flow-matching decoder (L6) has 26.3% lower MAE than the naive baseline on HySER cross-subject force, and 27.3% lower than the best train-only conditioned linear decoder (0.03549 V).
 
@@ -71,7 +76,7 @@ flowchart LR
 
 ## Limitations
 
-- **Public datasets only.** No tactile glove and no egocentric video from a real collection rig yet; the closest stand-ins are NinaPro's CyberGlove and ForceBand's RGB camera.
+- **Public datasets only.** No data from our own collection rig yet. Tactile-glove results come from ActionSense (5 subjects, ~6 Hz gloves, Myo EMG) and egocentric video was not used (world-camera timing only); see the report's limitations.
 - **Negative result on emg2pose.** No method beat a constant training-median predictor on our emg2pose protocol (MAE 0.04318 vs 0.04334 for the best model). Its R² looked like 0.935 only because it was pooled across 20 joints; per joint it is −0.530 for the median and at best −0.483 across all 21 models. See [RESULTS §2](docs/RESULTS.md#2-decoder-benchmark).
 - **Small subject counts.** HySER uses 8 training and 2 development subjects; NinaPro and ForceBand results come from one subject or recording split into blocks.
 - **Development splits.** All numbers are on development splits unless stated. HySER subjects 19–20 and a held-out evaluation reserve were never touched.
