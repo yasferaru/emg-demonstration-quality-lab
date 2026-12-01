@@ -117,7 +117,7 @@ auxiliary, so on OpenTouch and EgoTouch its EMG input is genuinely `None`; early
 
 There is no consistent winner. With current tactile pressure as an input, EMG adds little for this target,
 so removing it barely matters on ActionSense; across datasets the gated model is better on OpenTouch and worse
-on EgoTouch. The graceful-degradation advantage seen with simulated sensor dropout (README finding 2) does not
+on EgoTouch. The graceful-degradation advantage seen with simulated sensor dropout ([RESULTS §4](../docs/RESULTS.md)) does not
 reproduce here, where the missing modality is accompanied by a change of glove, camera and task.
 
 ![Missing-EMG fusion](../docs/figures/generalization_missing_emg.png)
