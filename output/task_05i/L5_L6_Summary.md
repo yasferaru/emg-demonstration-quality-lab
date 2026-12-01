@@ -61,6 +61,18 @@ All L5 (`CausalNeuromotorPersonalizer`) and L6 (`CausalEMGFlowMatcher`) models w
 | `hyser_l6_dev_01_08_to_17_18` | `L6_FlowMatch_Det_Heun8` | 81,573 | **`0.02579`** | `0.04109` | 0.765 | 0.524 | `0.00916` | `0.381` | `0.432` | 3.25 | 0.269 |
 | `hyser_l6_dev_01_08_to_17_18` | `L6_FlowMatch_Ens8_Heun8` | 81,573 | **`0.02627`** | `0.04204` | 0.761 | 0.502 | `0.00916` | `0.376` | `0.441` | 3.25 | 0.269 |
 
+> **Correction (per-DoF R²).** For the two `emg2pose` rows above, `R²` and Pearson `r` pool all 20 joints together, so between-joint
+> differences in mean angle dominate: a constant training-median predictor already scores pooled `R² = 0.935`.
+> Recomputed per joint and averaged over the 20 DoFs (`scripts/recompute_emg2pose_metrics.py`, which first reproduces
+> every stored per-fold MAE), every model is below zero and none tracks window-to-window joint changes.
+> **No method beat the training median (MAE `0.04318`) on this protocol.**
+
+| Model | MAE | pooled `R²` (old) | per-DoF `R²` | per-DoF `R²` on changes |
+|---|---:|---:|---:|---:|
+| `training_median (05E)` | `0.04318` | 0.935 | **-0.530** | -0.004 |
+| `L6_FlowMatch_Ens8_Heun8` | `0.04807` | 0.930 | **-0.668** | -0.590 |
+| `L6_FlowMatch_Det_Heun8` | `0.05011` | 0.926 | **-0.796** | -0.868 |
+
 ## 4. Scientific Findings & Interpretation
 
 - **L5 Few-Shot Personalization vs. Cross-Day Non-Stationarity:** Updating ONLY the identity-initialized lightweight FiLM+LoRA adapter (`558–912` params, `< 1 s` CPU) with 100% frozen population backbone weights yields dramatic cross-user gains on **Meta Generic Neuromotor Wrist** (`MAE: 0.27375 -> 0.09155` at `K=1` [`-66.6%`] -> `0.07510` at `K=5` [`-72.6%`], `r: 0.430 -> 0.629`), consistent cross-day gains on **HySER 8-fold LOPO (`01–08`)** (`MAE: 0.04848 -> 0.04670 V` and `R²: 0.284 -> 0.384` at `K=1`, `0.04613 V` at `K=5`), and **`+8.08` Macro-F1** on **NinaPro DB5** once all 12 classes are represented (`K=12`: `0.6495 -> 0.7303`, whereas class-incomplete `K=3` calibration introduces partial-class bias to `0.4953`). Conversely, on severe-shift **HySER Dev (`17–18`)**, zero-shot `L5_ZeroShot_Full20` reaches `0.02953 V` (`r = 0.659`, `R² = 0.304`), while calibrating on Session 1 (`d1`) slightly degrades disjoint Session 2 (`d2`) (`0.02996 -> 0.03085–0.03542 V`), revealing non-stationary cross-day donning shift between `d1` and `d2` on subjects `17–18`.

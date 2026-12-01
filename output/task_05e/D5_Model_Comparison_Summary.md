@@ -102,6 +102,24 @@ All models were evaluated under strictly matched sensor-free input privileges (`
 | `D1_D2_D3_D4_raw_2000hz` | `pls_inner_cv` | `latent_space` | 346.0 | `0.05178` | `0.08003` | 0.963 | 0.925 | 0.18 | 0.001 |
 | `D1_D2_D3_D4_raw_2000hz` | `svr_linear_inner_cv` | `kernel_regression` | 32.0 | `0.05499` | `0.08240` | 0.961 | 0.921 | 0.27 | 0.002 |
 
+> **Correction (per-DoF R²).** The `R²` and Pearson `r` columns above pool all 20 joints together, so between-joint
+> differences in mean angle dominate: a constant training-median predictor already scores pooled `R² = 0.935`.
+> Recomputed per joint and averaged over the 20 DoFs (`scripts/recompute_emg2pose_metrics.py`, which first reproduces
+> every stored per-fold MAE), every model is below zero and none tracks window-to-window joint changes.
+> **No method beat the training median (MAE `0.04318`) on this protocol.**
+
+| Model | MAE | pooled `R²` (old) | per-DoF `R²` | per-DoF `R²` on changes |
+|---|---:|---:|---:|---:|
+| `training_median` | `0.04318` | 0.935 | **-0.530** | -0.004 |
+| `training_mean` | `0.04348` | 0.936 | **-0.501** | -0.004 |
+| `random_forest` | `0.04335` | 0.936 | **-0.483** | -0.046 |
+| `ridge_inner_cv` | `0.04345` | 0.936 | **-0.506** | -0.004 |
+| `causal_lag3_ridge_inner_cv` | `0.04355` | 0.936 | **-0.517** | -0.013 |
+| `elastic_net_inner_cv` | `0.04388` | 0.935 | **-0.517** | -0.003 |
+| `hist_gradient_boosting` | `0.04668` | 0.933 | **-0.650** | -0.506 |
+| `pls_inner_cv` | `0.05178` | 0.925 | **-0.981** | -1.281 |
+| `svr_linear_inner_cv` | `0.05499` | 0.921 | **-1.130** | -1.892 |
+
 ## Discrete & Causal Temporal Classification Benchmarks
 
 ### NinaPro DB5 (200 Hz, Nyquist-Guarded) — 12-Class Active Gestures (3-Fold Rep CV)

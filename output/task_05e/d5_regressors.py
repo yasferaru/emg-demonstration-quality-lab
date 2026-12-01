@@ -157,6 +157,10 @@ def _score_regression(
     y_true: np.ndarray,
     tasks_eval: np.ndarray | None = None,
 ) -> dict[str, float]:
+    # NOTE: with no `tasks`, multi-output targets are flattened, so R² and r are POOLED across outputs.
+    # For emg2pose (20 DoFs) a constant per-joint predictor scores pooled R² ≈ 0.935; use per-output R²
+    # instead (scripts/recompute_emg2pose_metrics.py). ForceBand (5 fingers) and Neuromotor (2 angles) are
+    # also pooled here.
     p = np.asarray(pred, dtype=np.float64)
     y = np.asarray(y_true, dtype=np.float64)
     if p.ndim == 1:

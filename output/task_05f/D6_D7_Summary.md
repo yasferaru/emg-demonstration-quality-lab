@@ -64,6 +64,22 @@ All models and decompositions were fit strictly inside training folds (`zero_val
 | `D7_motor_unit_bss_ridge` | `D7_alone` | `ridge_inner_cv` | 28 | **`0.04470`** | `0.07505` | 0.966 | 0.933 | 0.15 |
 | `D1_D4_D6_D7_fused_hgb` | `D6+D7_fused` | `hist_gradient_boosting` | 421 | **`0.04657`** | `0.07595` | 0.966 | 0.932 | 4.24 |
 
+> **Correction (per-DoF R²).** The `R²` and Pearson `r` columns above pool all 20 joints together, so between-joint
+> differences in mean angle dominate: a constant training-median predictor already scores pooled `R² = 0.935`.
+> Recomputed per joint and averaged over the 20 DoFs (`scripts/recompute_emg2pose_metrics.py`, which first reproduces
+> every stored per-fold MAE), every model is below zero and none tracks window-to-window joint changes.
+> **No method beat the training median (MAE `0.04318`) on this protocol.**
+
+| Model | MAE | pooled `R²` (old) | per-DoF `R²` | per-DoF `R²` on changes |
+|---|---:|---:|---:|---:|
+| `training_median (05E)` | `0.04318` | 0.935 | **-0.530** | -0.004 |
+| `D1_D4_D6_D7_fused_ridge` | `0.04334` | 0.936 | **-0.499** | -0.002 |
+| `D1_D4_baseline_ridge` | `0.04345` | 0.936 | **-0.506** | -0.004 |
+| `D6_biomechanics_hill_ridge` | `0.04384` | 0.936 | **-0.525** | -0.019 |
+| `D6_D7_combined_ridge` | `0.04387` | 0.935 | **-0.513** | -0.011 |
+| `D7_motor_unit_bss_ridge` | `0.04470` | 0.933 | **-0.527** | -0.019 |
+| `D1_D4_D6_D7_fused_hgb` | `0.04657` | 0.932 | **-0.650** | -0.497 |
+
 ### NinaPro DB5 — 12-Class Active Gestures (3-Fold Rep CV, Raw 200 Hz)
 
 | Method | Family | Readout | Dim | Accuracy | Balanced Acc | Macro-F1 | Fit (s) |

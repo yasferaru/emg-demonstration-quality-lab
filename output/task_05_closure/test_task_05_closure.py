@@ -74,6 +74,7 @@ from schema_validator import (
     REQUIRED_SCHEMA_COLUMNS,
     validate_benchmark_dataframe,
 )
+from run_unified_05k_synthesis import PER_DOF_COLUMNS
 from unified_benchmark_harness import METHOD_REGISTRY, UnifiedBenchmarkHarness
 
 
@@ -170,7 +171,12 @@ class TestTask05Closure(unittest.TestCase):
             self.assertTrue(fp.is_file() and fp.stat().st_size > 0, msg=f"Missing/empty {fp.name}")
 
         master_df = pd.read_csv(master_path)
-        self.assertEqual(tuple(master_df.columns), REQUIRED_SCHEMA_COLUMNS)
+        # The 24 schema columns, plus the per-DoF R² correction columns (NaN outside emg2pose).
+        self.assertEqual(tuple(master_df.columns), REQUIRED_SCHEMA_COLUMNS + PER_DOF_COLUMNS)
+        e2p = master_df[master_df["protocol"] == "emg2pose_4block_20dof_cv"]
+        self.assertEqual(len(e2p), 21)
+        self.assertTrue(e2p["r2_per_dof_mean"].notna().all())
+        self.assertTrue(master_df.loc[master_df["protocol"] != "emg2pose_4block_20dof_cv", "r2_per_dof_mean"].isna().all())
         v_master = validate_benchmark_dataframe(master_df)
         self.assertTrue(v_master["valid"], msg=str(v_master))
         self.assertTrue(v_master["all_13_families_covered"], msg=str(v_master))

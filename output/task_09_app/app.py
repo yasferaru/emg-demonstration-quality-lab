@@ -193,6 +193,9 @@ HTML_TEMPLATE = """<!doctype html>
           <tbody></tbody>
         </table>
       </div>
+      <p style="font-size:12px;margin-top:8px;color:#94a3b8;">† emg2pose: R² computed per joint and averaged over the 20 DoFs.
+        Pooled R² across joints is not meaningful there (a constant training-median predictor scores 0.935 pooled, &minus;0.530 per-DoF).
+        No method beat the training median on this protocol.</p>
     </div>
   </section>
 
@@ -350,7 +353,7 @@ async function loadBenchmarks() {
   tb.innerHTML = d.rows.slice(0, 150).map(r => `<tr>
     <td>${r.task_id}</td><td>${r.dataset_id}</td><td><code>${r.protocol}</code></td><td><b>${r.method_family}</b></td>
     <td>${r.model_name}</td><td>${r.calibration_shots_k}</td><td>${r.target_units}</td>
-    <td>${fmt(r.mae)}</td><td>${fmt(r.rmse)}</td><td>${fmt(r.r2,3)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.uncertainty_or_anomaly_metric,3)}</td>
+    <td>${fmt(r.mae)}</td><td>${fmt(r.rmse)}</td><td>${(r.r2_per_dof_mean !== null && r.r2_per_dof_mean !== undefined) ? fmt(r.r2_per_dof_mean,3) + '&nbsp;†' : fmt(r.r2,3)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.uncertainty_or_anomaly_metric,3)}</td>
   </tr>`).join('');
   // Draw top-10 bar chart for filtered rows
   const svg = document.getElementById('bm-chart');
