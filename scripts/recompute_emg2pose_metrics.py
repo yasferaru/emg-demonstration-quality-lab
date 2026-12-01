@@ -31,17 +31,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[1]
-OUT = REPO / "output"
-for d in ("task_05i", "task_05h", "task_05g", "task_05f", "task_05e", "task_05d", "task_05c", "task_05_methods"):
-    sys.path.insert(0, str(OUT / d))
+import h5py
 
-import h5py  # noqa: E402
-
-from data_requirements import READER_SAMPLES_DIR  # noqa: E402
+from emgqlab.paths import READER_SAMPLES_DIR, REPO_ROOT as REPO, RESULTS_METHODS
 
 E2P_PATH = READER_SAMPLES_DIR / "emg2pose.hdf5"
-RESULT_CSV = OUT / "task_05_closure" / "emg2pose_per_dof_metrics.csv"
+RESULT_CSV = RESULTS_METHODS / "emg2pose_per_dof_metrics.csv"
 VAR_EPS = 1e-10
 
 
@@ -105,8 +100,8 @@ def load_windows(slice_windows) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 
 # ---------------------------------------------------------------- stages
 def stage_d5() -> list[dict[str, Any]]:
-    import d5_regressors
-    import run_d5_benchmark as rb
+    from emgqlab.experiments import run_d5_benchmark as rb
+    from emgqlab.methods import d5_regressors
 
     cap = Capture(d5_regressors, "_score_regression")
     X, Y, blocks = load_windows(rb._slice_windows)
@@ -135,8 +130,8 @@ def stage_d5() -> list[dict[str, Any]]:
 
 
 def stage_d6d7() -> list[dict[str, Any]]:
-    import d5_regressors
-    import run_d6_d7_benchmark as r6
+    from emgqlab.experiments import run_d6_d7_benchmark as r6
+    from emgqlab.methods import d5_regressors
 
     cap = Capture(d5_regressors, "_score_regression")
     X, Y, blocks = load_windows(r6._slice_windows)
@@ -176,7 +171,7 @@ def _e2p_blocks_float32(slice_windows):
 
 def stage_l1l2() -> list[dict[str, Any]]:
     import inspect
-    import run_l1_l2_benchmark as rl
+    from emgqlab.experiments import run_l1_l2_benchmark as rl
 
     # Re-use the exact model builders and TrainConfig from the runner source.
     src = inspect.getsource(rl.run_l1_l2_benchmark)
@@ -199,7 +194,7 @@ def stage_l1l2() -> list[dict[str, Any]]:
 
 
 def stage_l6() -> list[dict[str, Any]]:
-    import run_l5_l6_benchmark as r5
+    from emgqlab.experiments import run_l5_l6_benchmark as r5
 
     cap = Capture(r5, "_score_regression")
     bx, by = _e2p_blocks_float32(r5._slice_windows)
@@ -227,10 +222,10 @@ def stage_l6() -> list[dict[str, Any]]:
 
 # ---------------------------------------------------------------- reproduction check
 STORED = {
-    "D5": (OUT / "task_05e" / "D5_Classical_Benchmark.csv", "model", "emg2pose_train_4block_20dof_cv"),
-    "D6D7": (OUT / "task_05f" / "D6_D7_Benchmark.csv", "method", "emg2pose_train_4block_20dof_cv"),
-    "L1L2": (OUT / "task_05g" / "L1_L2_Benchmark.csv", "method", "emg2pose_train_4block_20dof_cv"),
-    "L6": (OUT / "task_05i" / "L5_L6_Benchmark.csv", "method", "emg2pose_l6_4block_20dof_cv"),
+    "D5": (RESULTS_METHODS / "D5_Classical_Benchmark.csv", "model", "emg2pose_train_4block_20dof_cv"),
+    "D6D7": (RESULTS_METHODS / "D6_D7_Benchmark.csv", "method", "emg2pose_train_4block_20dof_cv"),
+    "L1L2": (RESULTS_METHODS / "L1_L2_Benchmark.csv", "method", "emg2pose_train_4block_20dof_cv"),
+    "L6": (RESULTS_METHODS / "L5_L6_Benchmark.csv", "method", "emg2pose_l6_4block_20dof_cv"),
 }
 
 
