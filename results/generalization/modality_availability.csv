@@ -1,0 +1,4 @@
+dataset,emg,tactile_native,hands,regions,tip_proximal,video,pose_or_motion,labels,heldout_unit,tactile_rate_hz,episodes,frames,heldout_units,contact_frame_rate
+ActionSense,Myo 2x8 ch,32x32 per hand (thread matrix),both (right used),no (layout undocumented),no,world-camera timestamps only (video not downloaded),Xsens hand-segment speed,activity start/stop,subject (leave-one-out),6.25,299,64926,5,0.1929
+OpenTouch,none,"16x16 right hand (FPC), 169 used",right,yes (vendor 2D layout),yes,egocentric RGB 480x640,21-joint hand pose (source not stated),"object, action, grip type, onset/peak/post",environment (leave-one-out; no participant IDs),30.01,2958,327030,7,0.3098
+EgoTouch,none,"21x21 per hand (processed), 217 cells; raw 16x16",both (right used),yes (hand template),yes,chest + 2 wrist RGB 640x480 (Workbench only),WiLoR vision hand pose; Vive wrist trackers,"task, per-episode contact flags",split.json train+val -> test_seen,30.0,308,246923,2,0.4006
