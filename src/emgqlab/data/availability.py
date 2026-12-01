@@ -11,6 +11,7 @@ import hashlib
 from pathlib import Path
 
 from emgqlab.paths import (
+    EMG_DATA_ROOT,
     HYSER_DIR,
     LEGACY_OUTPUT_DIR,
     READER_SAMPLES_DIR,
@@ -23,6 +24,8 @@ HAS_HYSER_RAW = (HYSER_DIR / "frozen_trial_manifest.csv").is_file()
 HAS_HYSER_SMOKE = (HYSER_DIR / "smoke" / "1dof_raw_finger1_sample1.hea").is_file()
 HAS_READER_SAMPLES = (READER_SAMPLES_DIR / "more" / "fetch_results.json").is_file()
 HAS_RESERVE_MANIFEST = RESERVE_MANIFEST.is_file()
+# ActionSense needs EMG_DATA_ROOT explicitly (no legacy default) plus modality_availability.csv.
+HAS_ACTIONSENSE = EMG_DATA_ROOT is not None and (EMG_DATA_ROOT / "actionsense" / "modality_availability.csv").is_file()
 
 # Development-workspace "preservation" checks hash the original agent workspace and the
 # per-stage Completion_Gate ledgers (archived on the archive/dev-log branch). They are only
@@ -41,6 +44,8 @@ NEEDS_HYSER = "requires HySER raw data at $EMG_DATA_ROOT/hyser_confirmation"
 NEEDS_HYSER_SMOKE = "requires HySER smoke recording at $EMG_DATA_ROOT/hyser_confirmation/smoke"
 NEEDS_RESERVE = "requires the private evaluation-reserve manifest (not redistributed)"
 NEEDS_READER_SAMPLES = "requires raw reader samples at $EMG_DATA_ROOT/reader_samples"
+NEEDS_ACTIONSENSE = ("requires ActionSense wearables at $EMG_DATA_ROOT/actionsense/wearables and "
+                     "modality_availability.csv (scripts/actionsense_modality_availability.py)")
 NEEDS_WORKSPACE = (
     "development-workspace preservation check: requires the original workspace snapshot "
     "and Completion_Gate ledgers (archived on archive/dev-log; not redistributed)"
