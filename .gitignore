@@ -64,10 +64,12 @@ MAIN_EXPERIMENT_READINESS.md
 
 # --- Excluded raw acquisition, historical snapshot, vendored & confirmation trees ---
 data/
-output/acquisition/
+output/acquisition/*
+!output/acquisition/current_scope.csv
 output/audit/
 output/benchmark/
-output/emg_research/
+output/emg_research/*
+!output/emg_research/EMG_Dataset_Register.csv
 output/hyser_followup_20261130/
 output/methods/
 output/preliminary/
