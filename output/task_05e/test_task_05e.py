@@ -40,6 +40,11 @@ from d5_temporal_classifiers import (
     verify_causal_lag_boundaries,
 )
 from hyser_data import EXPECTED_RESERVE_SHA256, sha256_file
+from data_requirements import (
+    HAS_HYSER_RAW, HAS_HYSER_SMOKE, HAS_RESERVE_MANIFEST, HAS_WORKSPACE_SNAPSHOT, HAS_READER_SAMPLES,
+    NEEDS_HYSER, NEEDS_HYSER_SMOKE, NEEDS_RESERVE, NEEDS_WORKSPACE, NEEDS_READER_SAMPLES,
+    assert_reserve_manifest_unchanged,
+)
 
 
 class ZeroLeakageAndNaNSafetyTests(unittest.TestCase):
@@ -192,6 +197,7 @@ class CausalBoundaryTests(unittest.TestCase):
 class PreservationAndDeliverablesTests(unittest.TestCase):
     """Verify non-destructive preservation of Task 04/05B/05C/05D and validity of Task 05E outputs."""
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
         with (TASK_04_DIR / "current_original_output_snapshot.csv").open(newline="") as f:
             rows = list(csv.DictReader(f))
@@ -203,6 +209,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         ]
         self.assertEqual(bad, [], f"Task 04 snapshot mismatches: {bad[:5]}")
 
+    @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:
         jobs = json.loads((TASK_05_METHODS_DIR / "reader_samples/more/fetch_results.json").read_text())
         checked = [j for j in jobs if j.get("status") == "HASH_VERIFIED"]
@@ -215,11 +222,9 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         self.assertEqual(bad, [], f"Training sample mismatches: {bad}")
 
     def test_evaluation_reserve_manifest_sha256_preserved(self) -> None:
-        self.assertEqual(
-            sha256_file(TASK_05_METHODS_DIR / "Future_Evaluation_Reserve_Manifest.json"),
-            EXPECTED_RESERVE_SHA256,
-        )
+        assert_reserve_manifest_unchanged(self)
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_task05c_and_task05d_pinned_artifacts_unmodified(self) -> None:
         for gate_path, base_dir in [
             (TASK_05C_DIR / "Completion_Gate.json", TASK_05C_DIR),

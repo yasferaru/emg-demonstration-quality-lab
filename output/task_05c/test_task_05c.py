@@ -40,6 +40,11 @@ from hyser_data import (
     load_hyser_dev_dataset,
     sha256_file,
 )
+from data_requirements import (
+    HAS_HYSER_RAW, HAS_HYSER_SMOKE, HAS_RESERVE_MANIFEST, HAS_WORKSPACE_SNAPSHOT, HAS_READER_SAMPLES,
+    NEEDS_HYSER, NEEDS_HYSER_SMOKE, NEEDS_RESERVE, NEEDS_WORKSPACE, NEEDS_READER_SAMPLES,
+    assert_reserve_manifest_unchanged,
+)
 from ridge_reconciliation import run_ridge_reconciliation
 from shift_diagnostics import (
     FeatureShiftDiagnostics,
@@ -148,6 +153,7 @@ class ZeroLeakageTests(unittest.TestCase):
         self.assertEqual(d.train_knn_median_, knn_med_before)
         self.assertGreater(float(np.max(s_poison["max_abs_z"])), float(np.max(s_clean["max_abs_z"])))
 
+    @unittest.skipUnless(HAS_HYSER_RAW, NEEDS_HYSER)
     def test_hyser_loader_refuses_confirmation_and_enforces_disjoint_splits(self) -> None:
         with self.assertRaises(PermissionError):
             load_hyser_dev_dataset(splits=("confirmation_test",))
@@ -177,6 +183,7 @@ class ZeroLeakageTests(unittest.TestCase):
 class RidgeReconciliationTests(unittest.TestCase):
     """Verify exact deterministic reproduction of all three reconciled HySER Ridge results."""
 
+    @unittest.skipUnless(HAS_HYSER_RAW, NEEDS_HYSER)
     def test_exact_reproduction_of_three_prior_ridge_numbers(self) -> None:
         res1 = run_ridge_reconciliation(write_outputs=False)
         res2 = run_ridge_reconciliation(write_outputs=False)
@@ -320,6 +327,7 @@ class ShiftDiagnosticsTests(unittest.TestCase):
 class PreservationAndDeliverablesTests(unittest.TestCase):
     """Non-destructive verification of Task 04 snapshot, 15 training samples, reserve hash, and 05C artifacts."""
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
         snap_path = TASK_04_DIR / "current_original_output_snapshot.csv"
         with snap_path.open(newline="") as f:
@@ -332,6 +340,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
                 mismatches.append(row["file"])
         self.assertEqual(mismatches, [], f"Task 04 snapshot mismatches: {mismatches[:5]}")
 
+    @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:
         fetch_path = TASK_05_METHODS_DIR / "reader_samples" / "more" / "fetch_results.json"
         jobs = json.loads(fetch_path.read_text())
@@ -345,8 +354,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         self.assertEqual(bad, [], f"Training sample mismatches: {bad}")
 
     def test_evaluation_reserve_manifest_sha256_preserved(self) -> None:
-        reserve_path = TASK_05_METHODS_DIR / "Future_Evaluation_Reserve_Manifest.json"
-        self.assertEqual(sha256_file(reserve_path), EXPECTED_RESERVE_SHA256)
+        assert_reserve_manifest_unchanged(self)
 
     def test_required_task05c_deliverables_exist_and_schema_valid(self) -> None:
         for fname in (

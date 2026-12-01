@@ -39,6 +39,11 @@ from d7_motor_unit import (
     causal_spatiotemporal_extend,
 )
 from hyser_data import EXPECTED_RESERVE_SHA256, sha256_file
+from data_requirements import (
+    HAS_HYSER_RAW, HAS_HYSER_SMOKE, HAS_RESERVE_MANIFEST, HAS_WORKSPACE_SNAPSHOT, HAS_READER_SAMPLES,
+    NEEDS_HYSER, NEEDS_HYSER_SMOKE, NEEDS_RESERVE, NEEDS_WORKSPACE, NEEDS_READER_SAMPLES,
+    assert_reserve_manifest_unchanged,
+)
 
 
 class D6BiomechanicsTests(unittest.TestCase):
@@ -216,6 +221,7 @@ class D7MotorUnitBSSTests(unittest.TestCase):
 class PreservationAndDeliverablesTests(unittest.TestCase):
     """Verify preservation of Task 04/05B/05C/05D/05E and validity of Task 05F outputs."""
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
         with (TASK_04_DIR / "current_original_output_snapshot.csv").open(newline="") as f:
             rows = list(csv.DictReader(f))
@@ -227,6 +233,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         ]
         self.assertEqual(bad, [], f"Task 04 snapshot mismatches: {bad[:5]}")
 
+    @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:
         jobs = json.loads((TASK_05_METHODS_DIR / "reader_samples/more/fetch_results.json").read_text())
         checked = [j for j in jobs if j.get("status") == "HASH_VERIFIED"]
@@ -239,11 +246,9 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         self.assertEqual(bad, [], f"Training sample mismatches: {bad}")
 
     def test_evaluation_reserve_manifest_sha256_preserved(self) -> None:
-        self.assertEqual(
-            sha256_file(TASK_05_METHODS_DIR / "Future_Evaluation_Reserve_Manifest.json"),
-            EXPECTED_RESERVE_SHA256,
-        )
+        assert_reserve_manifest_unchanged(self)
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_task05c_05d_05e_pinned_artifacts_unmodified(self) -> None:
         for base_dir in (TASK_05C_DIR, TASK_05D_DIR, TASK_05E_DIR):
             gate = json.loads((base_dir / "Completion_Gate.json").read_text())

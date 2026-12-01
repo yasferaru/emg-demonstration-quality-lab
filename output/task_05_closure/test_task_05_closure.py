@@ -51,6 +51,11 @@ for p in (
         sys.path.insert(0, p)
 
 from hyser_data import EXPECTED_RESERVE_SHA256, load_hyser_dev_dataset, sha256_file
+from data_requirements import (
+    HAS_HYSER_RAW, HAS_HYSER_SMOKE, HAS_RESERVE_MANIFEST, HAS_WORKSPACE_SNAPSHOT, HAS_READER_SAMPLES,
+    NEEDS_HYSER, NEEDS_HYSER_SMOKE, NEEDS_RESERVE, NEEDS_WORKSPACE, NEEDS_READER_SAMPLES,
+    assert_reserve_manifest_unchanged,
+)
 from l1_spectrogram_transformer import (
     CausalSpectrogramTransformer,
     set_deterministic_seed,
@@ -237,9 +242,9 @@ class TestTask05Closure(unittest.TestCase):
     def test_05_hyser_confirmation_refusal_and_reserve_immutability(self) -> None:
         with self.assertRaises(PermissionError):
             load_hyser_dev_dataset(splits=("confirmation_test",), verify_hashes=False)
-        reserve_sha = sha256_file(TASK_05_METHODS_DIR / "Future_Evaluation_Reserve_Manifest.json")
-        self.assertEqual(reserve_sha, EXPECTED_RESERVE_SHA256)
+        assert_reserve_manifest_unchanged(self)
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_06_full_nondestructive_preservation_04_through_05i(self) -> None:
         # 637 Task 04 snapshot files
         with (TASK_04_DIR / "current_original_output_snapshot.csv").open(newline="") as f:

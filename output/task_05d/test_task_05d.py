@@ -34,6 +34,11 @@ from d2_time_domain import (
 from d3_spectral import extract_d3_features, verify_parseval_consistency
 from d4_spatial import TrainOnlyConditionedSpatialFilter, extract_d4_intrinsic_features
 from hyser_data import EXPECTED_RESERVE_SHA256, sha256_file
+from data_requirements import (
+    HAS_HYSER_RAW, HAS_HYSER_SMOKE, HAS_RESERVE_MANIFEST, HAS_WORKSPACE_SNAPSHOT, HAS_READER_SAMPLES,
+    NEEDS_HYSER, NEEDS_HYSER_SMOKE, NEEDS_RESERVE, NEEDS_WORKSPACE, NEEDS_READER_SAMPLES,
+    assert_reserve_manifest_unchanged,
+)
 
 
 class MathematicalInvariantsTests(unittest.TestCase):
@@ -88,6 +93,7 @@ class MathematicalInvariantsTests(unittest.TestCase):
         self.assertTrue(np.all(np.isfinite(d1_int["per_channel"]["digital_endpoint_occupancy"])))
         self.assertGreater(float(np.mean(d1_int["per_channel"]["digital_endpoint_occupancy"][:, 0])), 0.03)
 
+    @unittest.skipUnless(HAS_HYSER_SMOKE, NEEDS_HYSER_SMOKE)
     def test_d2_exact_equivalence_with_task05c_hyser_mav_rms(self) -> None:
         eq = verify_hyser_mav_rms_equivalence()
         self.assertTrue(eq["exact_match_lt_1e14"])
@@ -218,6 +224,7 @@ class ZeroLeakageTests(unittest.TestCase):
 class PreservationAndDeliverablesTests(unittest.TestCase):
     """Non-destructive preservation checks for Task 04, Task 05B, Task 05C, and Task 05D deliverables."""
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_637_task04_snapshot_files_preserved(self) -> None:
         with (TASK_04_DIR / "current_original_output_snapshot.csv").open(newline="") as f:
             rows = list(csv.DictReader(f))
@@ -229,6 +236,7 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         ]
         self.assertEqual(bad, [], f"Task 04 snapshot mismatches: {bad[:5]}")
 
+    @unittest.skipUnless(HAS_READER_SAMPLES, NEEDS_READER_SAMPLES)
     def test_15_checked_training_samples_preserved(self) -> None:
         jobs = json.loads((TASK_05_METHODS_DIR / "reader_samples/more/fetch_results.json").read_text())
         checked = [j for j in jobs if j.get("status") == "HASH_VERIFIED"]
@@ -241,11 +249,9 @@ class PreservationAndDeliverablesTests(unittest.TestCase):
         self.assertEqual(bad, [], f"Checked training sample mismatches: {bad}")
 
     def test_evaluation_reserve_manifest_sha256_preserved(self) -> None:
-        self.assertEqual(
-            sha256_file(TASK_05_METHODS_DIR / "Future_Evaluation_Reserve_Manifest.json"),
-            EXPECTED_RESERVE_SHA256,
-        )
+        assert_reserve_manifest_unchanged(self)
 
+    @unittest.skipUnless(HAS_WORKSPACE_SNAPSHOT, NEEDS_WORKSPACE)
     def test_task05c_artifacts_unmodified(self) -> None:
         gate = json.loads((TASK_05C_DIR / "Completion_Gate.json").read_text())
         for name, expected_sha in gate["artifact_sha256"].items():
