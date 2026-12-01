@@ -1,0 +1,3 @@
+dataset,frames,annotated_contact_rate,rule_contact_rate,frame_agreement,f1_vs_annotation,episodes_flagged_contact,episodes,rule_any_contact_in_flagged,rule_any_contact_in_unflagged
+OpenTouch,277491.0,0.5197,0.3259,0.5047,0.4143,,,,
+EgoTouch,,,,,,20.0,308.0,1.0,0.7361

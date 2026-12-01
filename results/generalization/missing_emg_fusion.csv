@@ -1,0 +1,37 @@
+eval_dataset,heldout,model,emg,contact_auroc_t_plus_500ms
+ActionSense,S00,L3_GatedFusion,present,0.9623379337723601
+ActionSense,S00,L3_GatedFusion,removed (simulated),0.9669439929631187
+ActionSense,S00,EarlyConcat_TCN,present,0.9507956502109508
+ActionSense,S00,EarlyConcat_TCN,removed (simulated),0.9648970778260395
+ActionSense,S00,Persistence (contact now),n/a,0.9221843912007847
+ActionSense,S02,L3_GatedFusion,present,0.9608840358739347
+ActionSense,S02,L3_GatedFusion,removed (simulated),0.9575455429891289
+ActionSense,S02,EarlyConcat_TCN,present,0.9662192699430997
+ActionSense,S02,EarlyConcat_TCN,removed (simulated),0.9746477153278338
+ActionSense,S02,Persistence (contact now),n/a,0.7452273167230331
+ActionSense,S03,L3_GatedFusion,present,0.9108497992055782
+ActionSense,S03,L3_GatedFusion,removed (simulated),0.936329942526473
+ActionSense,S03,EarlyConcat_TCN,present,0.9412070673995251
+ActionSense,S03,EarlyConcat_TCN,removed (simulated),0.9281181916299347
+ActionSense,S03,Persistence (contact now),n/a,0.8903814303099249
+ActionSense,S04,L3_GatedFusion,present,0.9525473243745048
+ActionSense,S04,L3_GatedFusion,removed (simulated),0.9685578726051026
+ActionSense,S04,EarlyConcat_TCN,present,0.9599571107681846
+ActionSense,S04,EarlyConcat_TCN,removed (simulated),0.9748694670597587
+ActionSense,S04,Persistence (contact now),n/a,0.9005669140498298
+ActionSense,S05,L3_GatedFusion,present,0.8779082022854527
+ActionSense,S05,L3_GatedFusion,removed (simulated),0.960439829623799
+ActionSense,S05,EarlyConcat_TCN,present,0.9072147175562293
+ActionSense,S05,EarlyConcat_TCN,removed (simulated),0.8307000496837544
+ActionSense,S05,Persistence (contact now),n/a,0.8679850613789755
+OpenTouch,all (zero-shot dataset),L3_GatedFusion,absent (no sensor),0.8190915208217056
+OpenTouch,all (zero-shot dataset),EarlyConcat_TCN,absent (no sensor),0.739897590439115
+OpenTouch,all,Persistence (contact now),n/a,0.7556953655152623
+EgoTouch,test_seen,L3_GatedFusion,absent (no sensor),0.8479689027248206
+EgoTouch,test_seen,EarlyConcat_TCN,absent (no sensor),0.8963781048532357
+EgoTouch,test_seen,Persistence (contact now),n/a,0.8275521548201163
+ActionSense,MEAN_LOSO,EarlyConcat_TCN,present,0.9450787631755979
+ActionSense,MEAN_LOSO,EarlyConcat_TCN,removed (simulated),0.9346465003054643
+ActionSense,MEAN_LOSO,L3_GatedFusion,present,0.9329054591023661
+ActionSense,MEAN_LOSO,L3_GatedFusion,removed (simulated),0.9579634361415245
+ActionSense,MEAN_LOSO,Persistence (contact now),n/a,0.8652690227325095

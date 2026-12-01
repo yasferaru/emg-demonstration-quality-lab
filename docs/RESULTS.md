@@ -156,3 +156,24 @@ Keep a fraction of the training pool, retrain, evaluate. Random is the mean of
 - **Clean pool:** random selection is hard to beat. On DB5 at 25% budget,
   random gets 0.7360 macro-F1 vs 0.5747 for quality + diversity; on ForceBand random has lower MAE than both
   quality-only and quality + diversity at the 10%, 25% and 50% budgets.
+
+## 6. Tactile gloves and egocentric video
+
+Full write-ups: [reports/actionsense_trimodal.md](../reports/actionsense_trimodal.md) and
+[reports/tactile_video_generalization.md](../reports/tactile_video_generalization.md), where every number is
+registered in [CLAIMS.md](CLAIMS.md).
+
+- **EMG vs hand motion for contact (ActionSense, 5 subjects, leave-one-subject-out).** Detecting right-hand
+  contact from EMG alone gives AUROC 0.886, against 0.773 from hand motion and 0.500 for the naive baseline;
+  fusing EMG with hand motion reaches 0.901. EMG mostly reads the current grip rather than anticipating it:
+  current glove pressure alone predicts contact 1.5 s ahead with AUROC 0.936.
+- **Cross-glove tactile quality gate.** Same glove 0.840, zero-shot to a new glove 0.491, retrained on 40 clean
+  windows of the new glove 0.755 (README finding 1).
+- **Missing-EMG fusion.** Trained on ActionSense and evaluated where EMG does not exist (OpenTouch, EgoTouch),
+  neither gated fusion nor early concatenation wins consistently; the sensor-dropout advantage in §4 does not
+  carry over when the glove, camera and task change too.
+- **Sync.** Hand motion precedes tactile contact on ActionSense; EgoTouch shows a systematic offset in the other
+  direction that this audit cannot attribute.
+- **Cross-dataset curation.** Episode quality scores find corrupted episodes, but curation does not improve a
+  shared contact task trained on mixed datasets.
+
