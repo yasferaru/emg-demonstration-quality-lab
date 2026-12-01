@@ -26,6 +26,8 @@ HAS_READER_SAMPLES = (READER_SAMPLES_DIR / "more" / "fetch_results.json").is_fil
 HAS_RESERVE_MANIFEST = RESERVE_MANIFEST.is_file()
 # ActionSense needs EMG_DATA_ROOT explicitly (no legacy default) plus modality_availability.csv.
 HAS_ACTIONSENSE = EMG_DATA_ROOT is not None and (EMG_DATA_ROOT / "actionsense" / "modality_availability.csv").is_file()
+HAS_OPENTOUCH = EMG_DATA_ROOT is not None and any((EMG_DATA_ROOT / "opentouch" / "data").glob("*.hdf5"))
+HAS_EGOTOUCH = EMG_DATA_ROOT is not None and (EMG_DATA_ROOT / "egotouch" / "split.json").is_file()
 
 # Development-workspace "preservation" checks hash the original agent workspace and the
 # per-stage Completion_Gate ledgers (archived on the archive/dev-log branch). They are only
@@ -46,6 +48,8 @@ NEEDS_RESERVE = "requires the private evaluation-reserve manifest (not redistrib
 NEEDS_READER_SAMPLES = "requires raw reader samples at $EMG_DATA_ROOT/reader_samples"
 NEEDS_ACTIONSENSE = ("requires ActionSense wearables at $EMG_DATA_ROOT/actionsense/wearables and "
                      "modality_availability.csv (scripts/actionsense_modality_availability.py)")
+NEEDS_OPENTOUCH = "requires OpenTouch HDF5 files at $EMG_DATA_ROOT/opentouch/data"
+NEEDS_EGOTOUCH = "requires EgoTouch (split.json + at least one scene) at $EMG_DATA_ROOT/egotouch"
 NEEDS_WORKSPACE = (
     "development-workspace preservation check: requires the original workspace snapshot "
     "and Completion_Gate ledgers (archived on archive/dev-log; not redistributed)"

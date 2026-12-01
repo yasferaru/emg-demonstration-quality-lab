@@ -1,0 +1,684 @@
+{
+ "glove": "OpenTouch FPC glove (right hand, 16x16 sensor matrix)",
+ "source": "handLayoutNewest_meshid.json in the OpenTouch repository (preprocess/scratch; MIT-licensed code): a 2D hand-outline position per taxel ('row-col'), the MANO mesh vertices each taxel covers, and a list of erased (unused) taxels.",
+ "method": "169 non-erased taxels form four straight finger strips, a compact cluster and a palm fan in the 2D layout. Finger identity was set from the MANO mesh, not from the drawing: for each strip, the mean 3D position of its MANO vertices (mano_right_neutral_subdiv.obj) was compared with the standard MANO fingertip vertices (thumb 744, index 320, middle 443, ring 555, little 672 on mano_right_neutral.obj). Nearest fingertips: cols 0-1 little (3.2 cm), cols 3-4 ring (3.7), cols 6-7 middle (4.0), cols 9-10 index (4.0), rows 11-15 x cols 11-15 thumb (3.4 cm; next nearest 10.8 cm). An earlier reading of the drawing alone had these mirrored. Tip = finger rows 0-2 (1.3-2.5 cm from the fingertip vertex; rows 6-8 are 4.6-6.7 cm) and thumb taxels with layout y < 275 (2.0-3.0 cm vs 4.5-5.6 cm). Palm = rows 9-15 x cols 0-10. Not confirmed by the glove authors.",
+ "verified_by_authors": false,
+ "taxels": {
+  "0-0": {
+   "region": "little",
+   "part": "tip"
+  },
+  "0-1": {
+   "region": "little",
+   "part": "tip"
+  },
+  "0-3": {
+   "region": "ring",
+   "part": "tip"
+  },
+  "0-4": {
+   "region": "ring",
+   "part": "tip"
+  },
+  "0-6": {
+   "region": "middle",
+   "part": "tip"
+  },
+  "0-7": {
+   "region": "middle",
+   "part": "tip"
+  },
+  "0-9": {
+   "region": "index",
+   "part": "tip"
+  },
+  "0-10": {
+   "region": "index",
+   "part": "tip"
+  },
+  "1-0": {
+   "region": "little",
+   "part": "tip"
+  },
+  "1-1": {
+   "region": "little",
+   "part": "tip"
+  },
+  "1-3": {
+   "region": "ring",
+   "part": "tip"
+  },
+  "1-4": {
+   "region": "ring",
+   "part": "tip"
+  },
+  "1-6": {
+   "region": "middle",
+   "part": "tip"
+  },
+  "1-7": {
+   "region": "middle",
+   "part": "tip"
+  },
+  "1-9": {
+   "region": "index",
+   "part": "tip"
+  },
+  "1-10": {
+   "region": "index",
+   "part": "tip"
+  },
+  "2-0": {
+   "region": "little",
+   "part": "tip"
+  },
+  "2-1": {
+   "region": "little",
+   "part": "tip"
+  },
+  "2-3": {
+   "region": "ring",
+   "part": "tip"
+  },
+  "2-4": {
+   "region": "ring",
+   "part": "tip"
+  },
+  "2-6": {
+   "region": "middle",
+   "part": "tip"
+  },
+  "2-7": {
+   "region": "middle",
+   "part": "tip"
+  },
+  "2-9": {
+   "region": "index",
+   "part": "tip"
+  },
+  "2-10": {
+   "region": "index",
+   "part": "tip"
+  },
+  "3-0": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "3-1": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "3-3": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "3-4": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "3-6": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "3-7": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "3-9": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "3-10": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "4-0": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "4-1": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "4-3": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "4-4": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "4-6": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "4-7": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "4-9": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "4-10": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "5-0": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "5-1": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "5-3": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "5-4": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "5-6": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "5-7": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "5-9": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "5-10": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "6-0": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "6-1": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "6-3": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "6-4": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "6-6": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "6-7": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "6-9": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "6-10": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "7-0": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "7-1": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "7-3": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "7-4": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "7-6": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "7-7": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "7-9": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "7-10": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "8-0": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "8-1": {
+   "region": "little",
+   "part": "proximal"
+  },
+  "8-3": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "8-4": {
+   "region": "ring",
+   "part": "proximal"
+  },
+  "8-6": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "8-7": {
+   "region": "middle",
+   "part": "proximal"
+  },
+  "8-9": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "8-10": {
+   "region": "index",
+   "part": "proximal"
+  },
+  "9-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "9-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "10-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "11-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "12-11": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "12-12": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "12-13": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "12-14": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "12-15": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "13-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "13-11": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "13-12": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "13-13": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "13-14": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "13-15": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "14-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "14-11": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "14-12": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "14-13": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "14-14": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "14-15": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "15-0": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-1": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-2": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-3": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-4": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-5": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-6": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-7": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-8": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-9": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-10": {
+   "region": "palm",
+   "part": "palm"
+  },
+  "15-11": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "15-12": {
+   "region": "thumb",
+   "part": "proximal"
+  },
+  "15-13": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "15-14": {
+   "region": "thumb",
+   "part": "tip"
+  },
+  "15-15": {
+   "region": "thumb",
+   "part": "tip"
+  }
+ }
+}
