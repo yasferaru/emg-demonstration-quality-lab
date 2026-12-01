@@ -193,7 +193,9 @@ def run_sync_audit(files: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                             "motion_source": "xsens_right_hand_speed (world video not used)"})
         ev = pd.DataFrame([r for r in ev_rows if r["file"] == f["file"]])
         row = {"subject": f["subject"], "file": f["file"], "n_contact_events": len(onsets),
-               "tactile_rate_hz": round((len(tt) - 1) / (tt[-1] - tt[0]), 3), **integ}
+               "tactile_rate_hz": round((len(tt) - 1) / (tt[-1] - tt[0]), 3),
+               "emg_right_rate_hz": round(float(rec["metadata"]["sampling_rate_hz"]["emg_right"]), 3),
+               "xsens_rate_hz": round(float(rec["metadata"]["sampling_rate_hz"].get("hand_speed", np.nan)), 3), **integ}
         for col in ("emg_minus_tactile_ms", "motion_minus_tactile_ms", "emg_minus_motion_ms"):
             v = ev[col].dropna().to_numpy() if len(ev) else np.array([])
             row[f"{col}_n"] = len(v)
@@ -442,9 +444,15 @@ def _seq_models(files: pd.DataFrame, train_subj: list[str], test_subj: str, kind
     net.eval()
 
     def predict(path, tq):
+        # Chunked causal inference: each 500-frame chunk sees the 500 frames before it (as in training);
+        # running attention over a whole recording at once is quadratic in length.
         g, x, a, _, _ = S[path]
+        o = np.empty((len(g), 2), dtype=np.float32)
         with torch.no_grad():
-            o = fwd(torch.from_numpy(x[None]), torch.from_numpy(a[None]))[0].numpy()
+            for s0 in range(0, len(g), L):
+                c0 = max(0, s0 - L)
+                out = fwd(torch.from_numpy(x[None, c0:s0 + L]), torch.from_numpy(a[None, c0:s0 + L]))[0].numpy()
+                o[s0:s0 + L] = out[s0 - c0:]
         idx = np.clip(np.searchsorted(g, tq, side="right") - 1, 0, None)
         return o[idx, 0] * sd + mu, o[idx, 1]
 
@@ -498,7 +506,9 @@ def run_emg_to_touch(files: pd.DataFrame, df: pd.DataFrame, seq_epochs: int = 8)
         # lead-time curve: features at t, contact at t + L
         for L in LEADS_S:
             y_tr, y_te = df.loc[tr, f"contact_lead{int(L * 1000)}"].to_numpy(), df.loc[te, f"contact_lead{int(L * 1000)}"].to_numpy()
-            for name, cols in (("EMG", emg_cols), ("MotionOnly", mot_cols)):
+            # "TactileNow" is a reference, not a competitor: it reads the current tactile pressure, so it shows
+            # how much of a future-contact AUROC is explained by contact simply persisting.
+            for name, cols in (("EMG", emg_cols), ("MotionOnly", mot_cols), ("TactileNow_reference", ["pressure_lead0"])):
                 if not cols or len(np.unique(y_te)) < 2 or len(np.unique(y_tr)) < 2:
                     continue
                 pr = _fit_clf(df.loc[tr, cols].to_numpy(), y_tr).predict_proba(df.loc[te, cols].to_numpy())[:, 1]

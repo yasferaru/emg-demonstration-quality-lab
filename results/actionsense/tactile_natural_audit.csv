@@ -1,0 +1,11 @@
+subject,hand,n_windows,flag_rate,dominant_mode,mode_counts,annotation_source
+S00,right,400,0.11,freeze_dropout,freeze_dropout=23; saturated=18; drift=3,natural_unverified_candidate
+S00,left,400,0.14,freeze_dropout,freeze_dropout=35; saturated=12; drift=8; crosstalk=1,natural_unverified_candidate
+S02,right,400,0.06,freeze_dropout,freeze_dropout=11; saturated=8; drift=5,natural_unverified_candidate
+S02,left,400,0.11,freeze_dropout,freeze_dropout=29; saturated=9; drift=6,natural_unverified_candidate
+S03,right,400,0.1375,freeze_dropout,freeze_dropout=39; saturated=12; drift=4,natural_unverified_candidate
+S03,left,400,0.16,freeze_dropout,freeze_dropout=27; saturated=21; drift=15; crosstalk=1,natural_unverified_candidate
+S04,right,400,0.0975,freeze_dropout,freeze_dropout=29; saturated=5; drift=5,natural_unverified_candidate
+S04,left,400,0.135,freeze_dropout,freeze_dropout=37; drift=14; crosstalk=3,natural_unverified_candidate
+S05,right,400,0.0175,freeze_dropout,freeze_dropout=4; drift=2; saturated=1,natural_unverified_candidate
+S05,left,400,0.0225,drift,drift=4; freeze_dropout=4; saturated=1,natural_unverified_candidate
