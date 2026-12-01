@@ -106,6 +106,9 @@ HTML_TEMPLATE = """<!doctype html>
     <div class="card">
       <h2>Tri-modal window: EMG, tactile gloves, world-camera frame, quality verdict</h2>
       <div class="controls">
+        <label>Dataset
+          <select id="tm-ds"><option value="actionsense">ActionSense (EMG + tactile)</option><option value="opentouch">OpenTouch (tactile + video, no EMG)</option>
+          <option value="egotouch">EgoTouch (tactile + video, no EMG)</option></select></label>
         <label>Window <input id="tm-idx" type="number" value="0" min="0" style="width:70px"></label>
         <label>Inject tactile fault
           <select id="tm-art"><option value="none">none</option><option>dead_line</option><option>stuck_saturated</option>
@@ -278,8 +281,8 @@ function heat(id, M) {
     ctx.fillRect(j * s, i * s, s, s); }
 }
 async function loadTrimodal() {
-  const idx = document.getElementById('tm-idx').value, art = document.getElementById('tm-art').value;
-  const d = await (await fetch(`/api/trimodal?window=${idx}&tactile_artifact=${art}`)).json();
+  const idx = document.getElementById('tm-idx').value, art = document.getElementById('tm-art').value, ds = document.getElementById('tm-ds').value;
+  const d = await (await fetch(`/api/trimodal?window=${idx}&tactile_artifact=${art}&dataset=${ds}`)).json();
   document.getElementById('tm-src').textContent = `${d.label} · window ${d.window} of ${d.n_inspectable} · ${d.fit_note}`;
   const pill = d.verdict === 'ACCEPT' ? 'pill' : 'pill warn';
   document.getElementById('tm-kpis').innerHTML = `
@@ -287,10 +290,12 @@ async function loadTrimodal() {
     <div class="card"><h3>Quality score</h3><div class="kpi">${d.quality_score}</div><div class="subtitle">1 = clean</div></div>
     <div class="card"><h3>Activity label</h3><div class="kpi" style="font-size:16px">${d.activity}</div></div>`;
   const c = document.getElementById('tm-emg'), ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
-  const h = c.height / d.emg.length;
+  if (!d.emg.length) { ctx.fillStyle = '#94a3b8'; ctx.font = '14px sans-serif'; ctx.fillText(d.emg_note || 'no EMG', 20, 40); }
+  const h = c.height / Math.max(1, d.emg.length);
   d.emg.forEach((ch, k) => { const mx = Math.max(1, ...ch.map(Math.abs)); ctx.beginPath(); ctx.strokeStyle = k < 8 ? '#4f9cff' : '#f47230';
     ch.forEach((v, i) => { const x = i * c.width / ch.length, y = h * (k + 0.5) - (v / mx) * h * 0.45; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); });
-  heat('tm-tl', d.tactile_left); heat('tm-tr', d.tactile_right);
+  if (d.tactile_left.length) heat('tm-tl', d.tactile_left); else document.getElementById('tm-tl').getContext('2d').clearRect(0, 0, 192, 192);
+  heat('tm-tr', d.tactile_right);
   const fr = document.getElementById('tm-frame');
   fr.innerHTML = d.frame && d.frame.image_jpeg_b64 ? `<img src="data:image/jpeg;base64,${d.frame.image_jpeg_b64}" width="320">`
     : `${d.frame_note}${d.frame ? ' (frame ' + d.frame.index + ')' : ''}`;
@@ -542,7 +547,10 @@ def create_app() -> Flask:
         from trimodal import inspect_window
 
         force_demo = os.environ.get("EMG_APP_FORCE_DEMO_MODE", "0") == "1"
-        return jsonify(inspect_window(int(request.args.get("window", 0)), str(request.args.get("tactile_artifact", "none")), force_demo))
+        ds = str(request.args.get("dataset", "actionsense"))
+        if ds not in ("actionsense", "opentouch", "egotouch"):
+            return jsonify({"error": f"unknown dataset {ds}"}), 400
+        return jsonify(inspect_window(int(request.args.get("window", 0)), str(request.args.get("tactile_artifact", "none")), force_demo, ds))
 
     @app.route("/api/inspect", methods=["GET", "POST"])
     def api_inspect() -> Response:
