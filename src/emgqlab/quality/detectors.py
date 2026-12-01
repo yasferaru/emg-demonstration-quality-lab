@@ -754,7 +754,7 @@ class DemonstrationQualityScorer:
         return 10.0 * nan_frac + z_tail
 
     def _compute_components(
-        self, X: np.ndarray, X_aux: np.ndarray | None = None
+        self, X: np.ndarray, X_aux: np.ndarray | None = None, T: np.ndarray | None = None
     ) -> tuple[dict[str, np.ndarray], dict[str, Any], dict[str, float]]:
         scores: dict[str, np.ndarray] = {}
         lat: dict[str, float] = {}
@@ -788,6 +788,16 @@ class DemonstrationQualityScorer:
         if aux_s is not None:
             scores["L3_Aux"] = aux_s
 
+        # Optional tactile branch (only when the scorer was fit with tactile windows).
+        if getattr(self, "tac_", None) is not None:
+            if T is None:
+                raise ValueError("scorer was fit with tactile windows; pass T to assess()")
+            t0 = time.perf_counter()
+            tac = self.tac_.score_detailed(T)
+            scores["Tactile"] = tac["prob"]
+            self._last_tactile_modes_ = tac["mode"]
+            lat["Tactile"] = (time.perf_counter() - t0) * 1000.0 / max(1, W)
+
         return scores, d1_det, lat
 
     def fit(
@@ -795,7 +805,9 @@ class DemonstrationQualityScorer:
         X_train_clean: np.ndarray,
         Y_train_clean: np.ndarray | None = None,
         X_aux_train_clean: np.ndarray | None = None,
+        T_train_clean: np.ndarray | None = None,
     ) -> "DemonstrationQualityScorer":
+        """``T_train_clean`` (optional, (N, F, R, C) tactile windows aligned with X) adds a tactile branch."""
         X_tr = np.asarray(X_train_clean, dtype=np.float64)
         self.is_waveform_ = X_tr.ndim == 3
         N_tr = len(X_tr)
@@ -809,9 +821,12 @@ class DemonstrationQualityScorer:
             A_fit = None if X_aux_train_clean is None else np.asarray(X_aux_train_clean)[:n_in]
             X_cal_pool = X_tr[n_in:]
             A_cal_pool = None if X_aux_train_clean is None else np.asarray(X_aux_train_clean)[n_in:]
+            T_fit = None if T_train_clean is None else np.asarray(T_train_clean)[:n_in]
+            T_cal_pool = None if T_train_clean is None else np.asarray(T_train_clean)[n_in:]
         else:
             X_fit, Y_fit, A_fit = X_tr, Y_train_clean, X_aux_train_clean
             X_cal_pool, A_cal_pool = X_tr, X_aux_train_clean
+            T_fit = T_cal_pool = None if T_train_clean is None else np.asarray(T_train_clean)
 
         if self.is_waveform_:
             if self.fs is None:
@@ -843,6 +858,12 @@ class DemonstrationQualityScorer:
             else None
         )
 
+        self.tac_ = None
+        if T_fit is not None:
+            from emgqlab.quality.tactile import TactileIntegrityDetector
+
+            self.tac_ = TactileIntegrityDetector(seed=self.seed).fit(T_fit)
+
         self.has_aux_ = A_fit is not None
         if self.has_aux_:
             A_arr = np.asarray(A_fit, dtype=np.float64)
@@ -855,6 +876,7 @@ class DemonstrationQualityScorer:
         cal_idx = np.sort(rng.choice(len(X_cal_pool), size=n_cal, replace=False))
         X_cal_clean = X_cal_pool[cal_idx]
         A_cal_clean = None if not self.has_aux_ else np.asarray(A_cal_pool)[cal_idx]
+        T_cal_clean = None if self.tac_ is None else np.asarray(T_cal_pool)[cal_idx]
 
         if self.is_waveform_:
             inj = inject_artifact_batch(
@@ -879,12 +901,20 @@ class DemonstrationQualityScorer:
             )
             A_cal_cor = A_cal_clean
 
-        comp_clean, _, _ = self._compute_components(X_cal_clean, A_cal_clean)
-        comp_cor, _, _ = self._compute_components(X_cal_cor, A_cal_cor)
+        comp_clean, _, _ = self._compute_components(X_cal_clean, A_cal_clean, T_cal_clean)
+        comp_cor, _, _ = self._compute_components(X_cal_cor, A_cal_cor, T_cal_clean)
 
         self.component_names_ = sorted(comp_clean.keys())
         M_clean = np.column_stack([comp_clean[k] for k in self.component_names_])
         M_cor = np.column_stack([comp_cor[k] for k in self.component_names_])
+        if self.tac_ is not None:
+            # Second corrupted set: clean EMG with train-only tactile corruptions.
+            from emgqlab.quality.tactile import inject_tactile_batch
+
+            T_cal_cor = inject_tactile_batch(T_cal_clean, corruption_fraction=1.0, seed=self.seed + 99,
+                                             train_noise=self.tac_.noise_).windows
+            comp_tc, _, _ = self._compute_components(X_cal_clean, A_cal_clean, T_cal_cor)
+            M_cor = np.vstack([M_cor, np.column_stack([comp_tc[k] for k in self.component_names_])])
         M_all = np.vstack([M_clean, M_cor])
         y_all = np.concatenate([np.zeros(len(M_clean), dtype=np.int64), np.ones(len(M_cor), dtype=np.int64)])
 
@@ -918,11 +948,12 @@ class DemonstrationQualityScorer:
         Z = np.clip((M - self.comp_med_) / self.comp_scale_, -2.0, 12.0)
         return self.calibrator_.predict_proba(Z)[:, 1].astype(np.float64)
 
-    def assess(self, X_eval: np.ndarray, X_aux_eval: np.ndarray | None = None) -> QualityAssessment:
+    def assess(self, X_eval: np.ndarray, X_aux_eval: np.ndarray | None = None,
+               T_eval: np.ndarray | None = None) -> QualityAssessment:
         if not self.fitted_:
             raise RuntimeError("DemonstrationQualityScorer must be fit() before assess()")
         t_start = time.perf_counter()
-        comp, d1_det, det_lat = self._compute_components(X_eval, X_aux_eval)
+        comp, d1_det, det_lat = self._compute_components(X_eval, X_aux_eval, T_eval)
         M = np.column_stack([comp[k] for k in self.component_names_])
         anom_prob = np.clip(self._predict_prob(M), 0.0, 1.0)
         quality = np.clip(1.0 - anom_prob, 0.0, 1.0)
@@ -938,6 +969,13 @@ class DemonstrationQualityScorer:
                 if comp["L3_Aux"][i] >= 2.5 and modes[i] == "none":
                     modes[i] = "desync_freeze_dropout"
 
+        # Tactile faults: attribute when EMG looks clean but the tactile branch fires.
+        if "Tactile" in comp:
+            for i in range(len(X_eval)):
+                tm = self._last_tactile_modes_[i]
+                if tm != "none" and modes[i] == "none":
+                    modes[i] = f"tactile_{tm}"
+
         triage: list[str] = []
         n_ch = cor_mask.shape[1]
         for i in range(len(X_eval)):
@@ -947,7 +985,7 @@ class DemonstrationQualityScorer:
                 triage.append("ACCEPT")
             elif p >= self.tau_quarantine_ and (frac_bad_ch >= 0.50 or modes[i] == "desync_freeze_dropout" or p >= 0.95):
                 triage.append("QUARANTINE_REJECT")
-            elif p >= self.tau_quarantine_ and modes[i] not in {"powerline_hum", "motion_drift_burst", "electrode_detachment", "rail_clipping"}:
+            elif p >= self.tau_quarantine_ and modes[i] not in {"powerline_hum", "motion_drift_burst", "electrode_detachment", "rail_clipping", "tactile_dead_line"}:
                 triage.append("QUARANTINE_REJECT")
             else:
                 triage.append("REPAIR_INTERVENE")

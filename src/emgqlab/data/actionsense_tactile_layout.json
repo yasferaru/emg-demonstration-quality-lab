@@ -1,0 +1,13 @@
+{
+  "description": "ActionSense tactile glove: 32x32 thread grid per hand, split into hand regions. Block sizes were provided by the project owner (2026-12-01). The position of each block inside the 32x32 grid is NOT documented in the ActionNet repository or on the dataset page, and could not be inferred reliably from the data, so row0/col0 are unset. region_pressure() refuses to run until placement_verified is true.",
+  "grid": [32, 32],
+  "placement_verified": false,
+  "regions": [
+    {"name": "palm",   "rows": 23, "cols": 19, "row0": null, "col0": null},
+    {"name": "thumb",  "rows": 5,  "cols": 9,  "row0": null, "col0": null},
+    {"name": "index",  "rows": 13, "cols": 4,  "row0": null, "col0": null},
+    {"name": "middle", "rows": 13, "cols": 4,  "row0": null, "col0": null},
+    {"name": "ring",   "rows": 13, "cols": 4,  "row0": null, "col0": null},
+    {"name": "little", "rows": 11, "cols": 4,  "row0": null, "col0": null}
+  ]
+}

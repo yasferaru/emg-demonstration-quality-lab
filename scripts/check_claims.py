@@ -20,6 +20,7 @@ import pandas as pd
 from emgqlab.paths import REPO_ROOT
 
 README = REPO_ROOT / "README.md"
+TRIMODAL = REPO_ROOT / "reports" / "actionsense_trimodal.md"
 RESULTS = REPO_ROOT / "docs" / "RESULTS.md"
 CLAIMS_MD = REPO_ROOT / "docs" / "CLAIMS.md"
 
@@ -35,6 +36,7 @@ RC = "results/quality/Risk_Coverage_Curves.csv"
 INT = "results/quality/Artifact_Detection_And_Intervention_Benchmark.csv"
 FUS = "results/fusion/Modality_Ablations.csv"
 CUR = "results/curation/Data_Selection_Benchmark.csv"
+AS = "results/actionsense/"
 
 
 @lru_cache(maxsize=None)
@@ -247,18 +249,114 @@ def build() -> None:
     CHECKS.append(("ForceBand clean pool: random beats quality-only and quality+diversity at 10/25/50% budgets", ok, "pivot of mae"))
 
 
+def build_trimodal() -> None:
+    """Numbers in reports/actionsense_trimodal.md (and the README's ActionSense finding)."""
+    T, BT = ("TRIMODAL",), ("README", "TRIMODAL")
+    el = _table(AS + "eligible_files.csv")
+    inc = el[el["included"]]
+    C("5", inc["subject"].nunique(), f(0), AS + "eligible_files.csv", "included == True", "distinct subject", T)
+    C("8", len(inc), f(0), AS + "eligible_files.csv", "included == True", "row count", T)
+    C("22", float(el.loc[el.subject == "S01", "covered_activity_s"].iloc[0]), f(0), AS + "eligible_files.csv", "subject=S01", "covered_activity_s", T)
+    sa = _table(AS + "sync_audit.csv")
+    for shown, v, col in [("157.1", sa.emg_right_rate_hz.min(), "min emg_right_rate_hz"), ("162.7", sa.emg_right_rate_hz.max(), "max emg_right_rate_hz"),
+                          ("5.86", sa.tactile_rate_hz.min(), "min tactile_rate_hz"), ("6.15", sa.tactile_rate_hz.max(), "max tactile_rate_hz"),
+                          ("60.0", sa.xsens_rate_hz.min(), "min xsens_rate_hz")]:
+        C(shown, v, f(len(shown.split(".")[1])), AS + "sync_audit.csv", "all rows", col, T)
+    C("437", sa.emg_minus_tactile_ms_mad.min(), f(0), AS + "sync_audit.csv", "all rows", "min emg_minus_tactile_ms_mad", T)
+    C("941", sa.emg_minus_tactile_ms_mad.max(), f(0), AS + "sync_audit.csv", "all rows", "max emg_minus_tactile_ms_mad", T)
+    CHECKS.append(("no recording flagged for abnormal lag/jitter", not sa.flag_abnormal_lag_or_jitter.any(), "sync_audit.csv"))
+    ev = _table(AS + "sync_events.csv")
+    lag = ev.emg_minus_tactile_ms.dropna()
+    C("442", len(ev), f(0), AS + "sync_events.csv", "all rows", "row count", T)
+    C("253", len(lag), f(0), AS + "sync_events.csv", "emg_minus_tactile_ms not null", "count", T)
+    C("251", ev.motion_minus_tactile_ms.notna().sum(), f(0), AS + "sync_events.csv", "motion_minus_tactile_ms not null", "count", T)
+    C("−27", lag.median(), f(0), AS + "sync_events.csv", "all rows", "median emg_minus_tactile_ms", T)
+    C("−502", lag.quantile(0.25), f(0), AS + "sync_events.csv", "all rows", "25th pct emg_minus_tactile_ms", T)
+    C("348", lag.quantile(0.75), f(0), AS + "sync_events.csv", "all rows", "75th pct emg_minus_tactile_ms", T)
+
+    tb = _table(AS + "tactile_artifact_benchmark.csv")
+    tm = tb[(tb.heldout_subject == "MEAN_LOSO") & (tb.hand == "right")]
+    for det, au, ms in [("QualityScorer_EMG_only", "0.501", "1.124"), ("Tactile_Integrity", "0.896", "0.105"), ("QualityScorer_EMG+Tactile", "0.875", "1.269")]:
+        d = tm[tm.detector == det]
+        C(au, d.auroc.mean(), f(3), AS + "tactile_artifact_benchmark.csv", f"MEAN_LOSO, right, detector={det}", "mean auroc over 15 cells", T)
+        C(ms, d.ms_per_window.mean(), f(3), AS + "tactile_artifact_benchmark.csv", f"MEAN_LOSO, right, detector={det}", "mean ms_per_window", T)
+    ti = tm[tm.detector == "Tactile_Integrity"].set_index(["artifact", "severity"]).auroc
+    C("1.000", ti.loc["dead_line"].min(), f(3), AS + "tactile_artifact_benchmark.csv", "Tactile_Integrity, dead_line", "min auroc over severities", T)
+    for shown, v, col in [("0.986", ti.loc["stuck_saturated"].min(), "stuck_saturated min"), ("0.990", ti.loc["stuck_saturated"].max(), "stuck_saturated max"),
+                          ("0.928", ti.loc["baseline_drift"].min(), "baseline_drift min"), ("0.983", ti.loc["baseline_drift"].max(), "baseline_drift max"),
+                          ("0.540", ti.loc[("crosstalk", "mild")], "crosstalk mild"), ("0.613", ti.loc[("crosstalk", "moderate")], "crosstalk moderate"),
+                          ("0.705", ti.loc[("crosstalk", "severe")], "crosstalk severe")]:
+        C(shown, v, f(3), AS + "tactile_artifact_benchmark.csv", "Tactile_Integrity, MEAN_LOSO", col, T)
+    na = _table(AS + "tactile_natural_audit.csv")
+    C("1.8%", na.flag_rate.min(), pct(1), AS + "tactile_natural_audit.csv", "all rows", "min flag_rate", T)
+    C("16.0%", na.flag_rate.max(), pct(1), AS + "tactile_natural_audit.csv", "all rows", "max flag_rate", T)
+
+    et = _table(AS + "emg_to_touch.csv")
+    folds = et[(et.heldout_subject != "MEAN_LOSO") & et.contact_rate.notna()]
+    C("3.8%", folds.groupby("heldout_subject").contact_rate.first().min(), pct(1), AS + "emg_to_touch.csv", "per held-out subject", "min contact_rate", T)
+    C("33.3%", folds.groupby("heldout_subject").contact_rate.first().max(), pct(1), AS + "emg_to_touch.csv", "per held-out subject", "max contact_rate", T)
+    em = et[et.heldout_subject == "MEAN_LOSO"].set_index("model")
+    for model, au, mae, docs in [("Naive_train_mean", "0.500", "0.487", BT), ("D5_ridge_logistic_MotionOnly", "0.773", "0.491", BT),
+                                 ("D5_ridge_logistic_EMG", "0.886", "0.422", BT), ("L2_CausalTCN_EMG", "0.873", "0.457", T),
+                                 ("L3_GatedFusion_EMG+Motion", "0.901", "0.376", BT)]:
+        C(au, em.loc[model, "contact_auroc"], f(3), AS + "emg_to_touch.csv", f"MEAN_LOSO, model={model}", "contact_auroc", docs)
+        C(mae, em.loc[model, "pressure_mae_log1p"], f(3), AS + "emg_to_touch.csv", f"MEAN_LOSO, model={model}", "pressure_mae_log1p", T)
+    pv = folds.pivot_table(index="heldout_subject", columns="model", values="contact_auroc")
+    CHECKS.append(("EMG (D5) beats hand motion for contact AUROC in every held-out subject",
+                   bool((pv["D5_ridge_logistic_EMG"] > pv["D5_ridge_logistic_MotionOnly"]).all()), "emg_to_touch.csv per fold"))
+    lc = _table(AS + "emg_lead_curve.csv")
+    lm = lc[lc.heldout_subject == "MEAN_LOSO"].set_index(["features", "lead_ms"]).contact_auroc
+    C("0.863", lm.loc[("EMG", 1500)], f(3), AS + "emg_lead_curve.csv", "MEAN_LOSO, EMG, lead 1500 ms", "contact_auroc", T)
+    C("0.936", lm.loc[("TactileNow_reference", 1500)], f(3), AS + "emg_lead_curve.csv", "MEAN_LOSO, TactileNow_reference, lead 1500 ms", "contact_auroc", BT)
+    cl = _table(AS + "contact_lead_events.csv")
+    v = cl.EMG_lead_ms.dropna()
+    C("154", len(v), f(0), AS + "contact_lead_events.csv", "EMG_lead_ms not null", "count", T)
+    C("520", v.median(), f(0), AS + "contact_lead_events.csv", "all rows", "median EMG_lead_ms", T)
+    C("200", v.quantile(0.25), f(0), AS + "contact_lead_events.csv", "all rows", "25th pct EMG_lead_ms", T)
+    C("1600", v.quantile(0.75), f(0), AS + "contact_lead_events.csv", "all rows", "75th pct EMG_lead_ms", T)
+    C("93", cl.MotionOnly_lead_ms.notna().sum(), f(0), AS + "contact_lead_events.csv", "MotionOnly_lead_ms not null", "count", T)
+
+    from sklearn.metrics import roc_auc_score
+    cu = _table(AS + "curation.csv")
+    cm = cu[cu.heldout_subject == "MEAN_LOSO"].set_index(["pool_regime", "budget_fraction", "strategy"])
+    eq = _table(AS + "episode_quality.csv")
+    eqc = eq[eq.pool_regime != "clean_pool"]
+    C("0.976", roc_auc_score(eqc.injected_corruption, -eqc.episode_quality), f(3), AS + "episode_quality.csv",
+      "corrupted pool, all folds", "AUROC(injected_corruption, -episode_quality)", T)
+    n_cls = 17
+    C("0.059", 1 / n_cls, f(3), AS + "curation.csv", "17 shared activities (eligible files)", "1 / n_classes", T)
+    for key, col, shown, fm in [(("corrupted_pool_40pct", 0.1, "Quality_TopK"), "clean_share", "99%", pct(0)),
+                                (("corrupted_pool_40pct", 0.1, "Random_Uniform"), "clean_share", "61%", pct(0)),
+                                (("clean_pool", 1.0, "Random_Uniform"), "macro_f1", "0.201", f(3)),
+                                (("corrupted_pool_40pct", 1.0, "Random_Uniform"), "macro_f1", "0.206", f(3)),
+                                (("clean_pool", 0.1, "Random_Uniform"), "macro_f1", "0.086", f(3)),
+                                (("clean_pool", 0.1, "Quality_Plus_Diversity"), "macro_f1", "0.051", f(3)),
+                                (("clean_pool", 0.1, "Quality_Plus_Diversity"), "class_coverage", "39%", pct(0)),
+                                (("clean_pool", 0.1, "Random_Uniform"), "class_coverage", "58%", pct(0))]:
+        C(shown, cm.loc[key, col], fm, AS + "curation.csv", f"MEAN_LOSO, {key}", col, T)
+
+
 # Numbers in README.md that are not results (ports, versions, counts of things in the repo).
 README_NON_RESULTS = {
     "8059", "3.11", "60",                       # port, Python version, "60 seconds"
     "10", "25", "40", "50",                      # budgets / corruption share (experiment settings)
     "2", "8", "19", "20", "21",                  # subject ids/counts, joint count, model count
     "156", "15",                                 # test counts: verified by scripts/run_tests.sh, not a results table
+    "1.5", "5",                                  # ActionSense prediction horizon (s), subject count (registered in the report)
+}
+# Numbers in reports/actionsense_trimodal.md that are settings or definitions, not results.
+TRIMODAL_NON_RESULTS = {
+    "0", "1", "2", "3", "4", "6", "8", "9", "10", "15", "17", "20", "32", "40", "50", "83", "100", "120", "167",
+    "300", "500", "1500", "2,500", "3.5", "5", "1",
 }
 
 
 def main() -> int:
     build()
-    texts = {"README": README.read_text(), "RESULTS": RESULTS.read_text()}
+    if (REPO_ROOT / AS / "sync_audit.csv").is_file():
+        build_trimodal()
+    texts = {"README": README.read_text(), "RESULTS": RESULTS.read_text(),
+             "TRIMODAL": TRIMODAL.read_text() if TRIMODAL.is_file() else ""}
     bad = []
     for c in CLAIMS:
         got = c.fmt(c.value)
@@ -270,21 +368,27 @@ def main() -> int:
     for text, holds, how in CHECKS:
         if not holds:
             bad.append(f"statement false: {text} ({how})")
-    readme_claims = {c.shown for c in CLAIMS if "README" in c.docs}
-    body = re.sub(r"```.*?```", "", texts["README"], flags=re.S)
-    body = re.sub(r"\(([^)]*\.(?:md|png|gif|svg|yml|csv)|https?://[^)]*)\)", "", body)
-    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-    body = re.sub(r"\b[DL][1-7](?:[–-][DL]?[1-7])?\b", "", body)
-    body = re.sub(r"\bDB\d+|\b\d+\.\d+\.\d+\b|EMG-1", "", body)  # dataset names and versions
-    for tok in re.findall(r"[−+]?\d[\d,]*(?:\.\d+)?[%×]?", body):
-        if tok in readme_claims or tok.strip("−+%×") in README_NON_RESULTS:
+    for doc, nonres in (("README", README_NON_RESULTS), ("TRIMODAL", TRIMODAL_NON_RESULTS)):
+        if not texts[doc]:
             continue
-        if any(tok in s for s in readme_claims):
-            continue
-        bad.append(f"README number {tok!r} is not a registered claim")
+        doc_claims = {c.shown for c in CLAIMS if doc in c.docs}
+        body = re.sub(r"```.*?```", "", texts[doc], flags=re.S)
+        body = re.sub(r"\(([^)]*\.(?:md|png|gif|svg|yml|csv)|https?://[^)]*)\)", "", body)
+        body = re.sub(r"`[^`]*`", "", body) if doc == "TRIMODAL" else body
+        body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+        body = re.sub(r"\b[DL][1-7](?:[–-][DL]?[1-7])?\b", "", body)
+        body = re.sub(r"\bDB\d+|\b\d+\.\d+\.\d+\b|EMG-1|\bS\d\d\b|32×32|\bint8\b|8-bit", "", body)  # names, versions, ids
+        for tok in re.findall(r"[−+]?\d[\d,]*(?:\.\d+)?[%×]?", body):
+            tok = tok.rstrip(",")
+            if tok in doc_claims or tok.strip("−+%×") in nonres:
+                continue
+            if any(tok in s for s in doc_claims):
+                continue
+            bad.append(f"{doc} number {tok!r} is not a registered claim")
 
     lines = ["# Claims", "",
-             "Every number quoted in [`README.md`](../README.md) and [`RESULTS.md`](RESULTS.md), where it comes from,",
+             "Every number quoted in [`README.md`](../README.md), [`RESULTS.md`](RESULTS.md) and",
+             "[`reports/actionsense_trimodal.md`](../reports/actionsense_trimodal.md), where it comes from,",
              "and the value recomputed from that file. Generated by `python scripts/check_claims.py`,",
              "which fails if any shown value no longer matches its source. Percentages follow the",
              "convention in RESULTS.md: `100 × (baseline − x) / baseline` for lower-is-better metrics.", "",
